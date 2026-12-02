@@ -1,0 +1,629 @@
+/* Kasse · Schritt 3 „Prüfen“ — Prototyp (v=0 Vorher · v=1 Empfehlung)
+   Only kit tokens, only rem. Kit parts used: page frame, .section, .container, .nx-flow__steps (Product page · Bar),
+   .fza-icon / .fza-body (Section 04 FAQ accordion), .nx-cart__back + .nx-csum + .nx-di (Cart page / Mini cart), .btn, .h4, .divider, .seg-tabs. */
+
+html { scrollbar-gutter: stable; }
+body { background: var(--color-white); }   /* white page (kit) — explicit, so a hosted preview never shows its own ground */
+
+/* ── Page grids. Header and body share the same columns, so every line starts on a column edge (set once here).
+   Vorher (v0, the live layout): content minmax(0, 1fr) | summary 25rem (≤ 75rem 22rem), gap 3.5rem (2.5rem).
+   Variante 1 (responsive pass, 2 Dec 2026) — user decisions, all held on every width from 64rem:
+     1  „it must be always far right“: the summary is a full-height paper pane flush with the window's right edge
+     2  „left and right paddings must be consistent“: equal padding inside the paper, left = right
+     3  „the paddings of the side window are too much“: that padding is moderate and fixed (3rem; ≤ 75rem 2.5rem)
+     4  „side paddings must be consistent“: the white left of the content column = the gap to the pane, always equal —
+        a fixed kit step (4rem; ≤ 75rem 2.5rem) while the content column grows to fill the white pane
+     5  no huge empty white on one side: the content column stops at a readable 52rem (the review card's label | value grid:
+        about 75 characters per value line); from there the extra width goes equally to the left margin and the gap, so the
+        column sits centred in the white pane (91rem window = 1456 px: 4 | 52 | 4 | 31rem)
+     6  very wide windows (from 120rem = 1920 px): the summary grows with the window from 25rem to 28rem (at 150rem = 2400 px),
+        padding unchanged — a little more weight on the paper side, the white either side of the column a little smaller
+   Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap minmax(gap, 1fr) | paper pane ── */
+@media (min-width: 64rem) {
+  :root { --chk-side: 25rem; --chk-gap: 3.5rem;
+          --v1-main: 52rem; --v1-side: 25rem; --v1-pad: 3rem; --v1-gap: 4rem;
+          --v1-pane: calc(var(--v1-side) + 2 * var(--v1-pad));
+          --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] minmax(var(--v1-gap), 1fr)
+                     [pane-start] var(--v1-pane) [pane-end]; }
+}
+@media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2.5rem; --v1-gap: 2.5rem; } }
+@media (min-width: 120rem) { :root { --v1-side: clamp(25rem, 25rem + (100vw - 120rem) / 10, 28rem); } }
+
+/* ── Checkout header (prototype element — not in the kit yet, proposed „Checkout header“): the live checkout and guideline 90 § 11
+   („Keep the checkout header minimal, with no mega menu“) — logo + the way back to the cart; no trust bar, search, menu or icons.
+   Kit page inset (.container), kit hairline, white, not sticky (nothing to reach while paying; the summary sticks instead).
+   One layout on every width, on the content column: logo on its left edge (= cards), the way back on its right edge (= card edge,
+   chevrons). No second centre axis: the step bar is the only centred item in the content column.
+   Phones: the kit mobile bar (3.125rem, logo 1.375rem), „Warenkorb“. From 48rem: the kit logo row (4.375rem, logo 2.375rem) ── */
+.chk-hdr { background: var(--color-white); border-bottom: 0.0625rem solid var(--color-graphite-200); }
+.chk-hdr__row { display: grid; grid-template-columns: minmax(0, 39rem); align-items: center; column-gap: var(--space-4); height: 3.125rem; }   /* the row grid sits in the kit .container */
+.chk-hdr__logo, .chk-hdr .nx-cart__back { grid-row: 1; grid-column: 1; }
+.chk-hdr__logo { justify-self: start; display: flex; align-items: center; min-height: 2.75rem; }
+.chk-hdr .nx-cart__back { justify-self: end; }
+.chk-hdr__logo img { display: block; width: auto; height: 1.375rem; }
+/* back link = kit .nx-cart__back (Cart page) as a small action link (v2.38): 500, teal; kit chevron NAV-09 at the page's icon size
+   (1.25rem, file stroke), same colour; its empty 24-grid edges pulled in so the glyph sits on the inset line, 0.5rem to the text */
+.chk-hdr .nx-cart__back { min-height: 2.75rem; margin: 0; gap: var(--space-1); font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--color-teal); text-decoration: none; }
+.chk-hdr .nx-cart__back svg { flex: none; width: 1.25rem; height: 1.25rem; margin: 0 calc(-1 * var(--space-1)) 0 -0.4375rem; }
+.chk-hdr .nx-cart__back:hover,
+.chk-hdr .nx-cart__back:focus-visible { outline: none; color: var(--color-teal-600); text-decoration: underline; text-decoration-thickness: auto; text-underline-offset: 0.2em; }
+.chk-hdr .nx-cart__back:active { color: var(--color-teal-700); }
+.chk-hdr__long { display: none; }
+.chk-hdr__logo:focus-visible { outline: none; opacity: 0.8; }   /* kit v2.35: no ring — the logo dims like a pressed image link */
+.chk-hdr__logo:hover { opacity: 0.8; }
+@media (min-width: 48rem) {
+  .chk-hdr__row { height: 4.375rem; }
+  .chk-hdr__logo img { height: 2.375rem; }
+  html[data-v="1"] .chk-hdr__logo img { height: 1.75rem; }   /* v1: logo in proportion to the page (tablets and desktop) */
+  .chk-hdr .nx-cart__back { font-size: 1rem; }
+  .chk-hdr__long { display: inline; }
+  .chk-hdr__short { display: none; }
+  /* Vorher = the live header, unchanged: „Zurück zum Warenkorb“ left, logo centred on the page */
+  html[data-v="0"] .chk-hdr__row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  html[data-v="0"] .chk-hdr__logo { grid-column: 2; }
+  html[data-v="0"] .chk-hdr .nx-cart__back { grid-column: 1; justify-self: start; }
+}
+/* desktop v1 (Shopify): no header strip — the logo row is the top of the white left pane: 2.5rem from the window top (Shopify 40 px),
+   on the main column: logo on its left edge (balances the way back on its right edge, = the cards' edges). No hairline; the paper
+   summary pane runs from the window top over the header's right part (see Frame) */
+@media (min-width: 64rem) {
+  html[data-v="1"] .chk-hdr { padding-top: var(--space-8); border-bottom: 0; }   /* 2rem: the pane's one head step (user: „make the top and bottom paddings consistent“) */
+  html[data-v="1"] .chk-hdr { container-type: inline-size; }   /* 100cqw = window width without the scrollbar */
+  html[data-v="1"] .chk-hdr__row { margin-inline: calc(-1 * (var(--page-inset) + max(0rem, (100cqw - var(--page-max)) / 2))); grid-template-columns: var(--v1-cols); column-gap: 0; height: 1.75rem; align-content: center; }   /* = .chk-grid: out of the kit container to the window edges; row = logo height (the 2.75rem tap areas overhang it evenly) */
+  /* logo in proportion to the page (user: „the logo size must be adjusted proportionally“): 1.75rem high (≈ 208 px wide) — one
+     step above the section titles' 1.125rem and the back link's 1rem, instead of the shop header's 2.375rem */
+  html[data-v="1"] .chk-hdr__logo img { height: 1.75rem; }
+  html[data-v="1"] .chk-hdr__logo, html[data-v="1"] .chk-hdr .nx-cart__back { grid-column: main; }
+}
+
+/* ── Variant switch: only the chosen variant is shown (set in <head> before first paint) ── */
+[data-variant] { display: none; }
+html[data-v="0"] [data-variant="0"],
+html[data-v="1"] [data-variant="1"] { display: block; }
+
+/* ── Vertical rhythm (kit v2.36 / v2.41, 4 px spacing tokens) — one system for the whole page:
+   page head → content       phones space-5 (1.25rem) · from 48rem space-8 (2rem)   kit: content 2rem under the page head, phones 1.25rem
+   block → block             phones 1.75rem · from 48rem space-10 (2.5rem)          kit content-column step: order data → legal → summary
+   card → card in one block  space-4 (1rem)                                         kit cart blocks (.nx-cset 1rem): AGB → label
+   inside a card or box      inset phones space-3 (0.75rem) · roomy space-4 / -5     one text edge in review card, Warenkorb and summary
+   table rows                row gap space-1 (0.25rem) · label | value gap space-2  review tables, Warenkorb rows, summary lines
+   last block → footer       kit .section bottom: phones 2.5rem · desktop space-16 (4rem)
+   ── Edges and type (v1, lead-design pass 2 Dec 2026) — few lines, used everywhere:
+   outer edge     the content column = logo, cards, AGB notice, label image; right: cards / back link (one column)
+   icon gutter    2.75rem cell at the card's left: every edit pencil on the page (review groups and Warenkorb)
+   title edge     gutter + 1rem (phones 0.75rem): all four section titles; on roomy cards also every body line (labels, items)
+   value edge     one per card: the review labels share one column (subgrid; the Warenkorb items follow the cart prototype) — phones: per group, to keep lines short
+   right edge     desktop summary content = amounts, order button, voucher chevron tip, header back link
+   type           section titles h4 1.125rem / 700 · content 1rem (labels 700) · details, sums, notes 0.875rem · total 1.25rem ── */
+
+/* ── Frame (kit v2.63): one grid — content column + summary column 25rem (≤ 75rem: 22rem), one column below 64rem ── */
+.chk-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.chk-grid > .chk-side { margin-top: 1.75rem; }   /* block step: content → summary box (one column) */
+@media (min-width: 48rem) and (max-width: 63.9375rem) {
+  .chk-grid > .chk-side { margin-top: var(--space-10); }
+}
+/* one column (phones, landscape phones, tablets): never wider than the desktop content column (39rem),
+   so lines and summary rows stay short on 600–1023 px; left-aligned on the logo line like the desktop frame.
+   The kit .nx-csum sticks from 62rem — in one column the summary always scrolls with the page */
+@media (max-width: 63.9375rem) {
+  .chk-grid { max-width: 39rem; }
+  .chk-sum { position: static; }
+}
+/* desktop = the live layout: content left on the logo line, the „Bestellübersicht“ is a full-height paper column at the far right
+   of the window — from the header down to the footer, flush with the window edge (live: 400 px). The section's own top / bottom
+   padding moves into the content column so the paper column touches header and footer; its contents stay sticky inside it */
+@media (min-width: 64rem) {
+  .chk-section.section--sm { padding-top: 0; padding-bottom: 0; overflow-x: clip; container-type: inline-size; }   /* clip: the paper runs to the window edge, no sideways scroll; sticky still works · container: 100cqw = window width without the scrollbar */
+  .chk-grid { grid-template-columns: minmax(0, 1fr) var(--chk-side); grid-template-rows: auto 1fr; column-gap: var(--chk-gap); }
+  /* the content fills its column (no 50rem cap): the white gutter before the paper is always one column gap, on every width
+     (was 3.5rem at 1440 but 12.5rem at 1920). The 100rem container caps the column at 59rem */
+  .chk-top, .chk-main { grid-column: 1; }
+  [data-variant="0"] .chk-top, [data-variant="0"] .chk-main { max-width: 50rem; }   /* Vorher keeps its earlier column */
+  .chk-top { padding-top: 2.5rem; }
+  .chk-main { padding-bottom: 4rem; }
+  .chk-grid > .chk-side { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; position: relative; margin-top: 0; background: var(--color-paper); }
+  .chk-side { isolation: isolate; }   /* the paper below paints under the summary, which reaches into the inset */
+  .chk-side::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 100%; width: 100vw; background: var(--color-paper); }   /* paper on through the page inset to the window edge */
+  /* side paddings: the visible paper = column + page inset (+ the free margin beyond 100rem) up to the window edge.
+     The summary spans all of it and sits centred: the content keeps the 25rem column width, the paper left and right of it
+     is equal, never less than 1.5rem (live: 24 px) — 1024: 1.5 | 1.5rem · 1280: 1.5625 | 1.5625rem · 1440: 3.125 | 3.125rem */
+  .chk-grid { --chk-out: calc(var(--page-inset) + max(0rem, (100cqw - var(--page-max)) / 2)); }   /* paper beyond the column, to the window edge */
+  .chk-side .chk-sum { margin-right: calc(-1 * var(--chk-out)); padding: 2.5rem max(1.5rem, (100% + var(--chk-out) - 25rem) / 2); background: none; }
+  /* sticky-safe: kit top 5.5rem clears the compact header (4.375rem); a window too low for the whole box
+     (order button + badges under that offset) gets data-unstick from pruefen.js → scrolls with the page (kit v2.60) */
+  .chk-side .chk-sum[data-unstick] { position: static; }
+  .chk-side .chk-sum { top: 0; }   /* the checkout header does not stick (kit 5.5rem assumed the sticky shop header) — the box's own 2.5rem top padding keeps the title 2.5rem under the window edge, as under the header */
+}
+@media (max-width: 47.9375rem) {
+  .chk-section.section--sm { padding-top: 1.25rem; }
+}
+
+/* ── Variante 1 desktop (≥ 64rem) = two panes (see Page grids): white pane (margin | content | gap, margin = gap) | paper pane
+   flush with the window's right edge, full height from the window top to the footer. The summary keeps the same padding left
+   and right on every width (3rem; ≤ 75rem 2.5rem) and sticks at the window top with 2.5rem padding top and bottom.
+   The grid spans the window (the 100rem container would leave white beyond the paper on wide screens).
+   Vertical rhythm of the summary head (user: „top / bottom paddings must be consistent“), measured from the TEXT (glyph box),
+   not from line boxes: 2.5rem from a pane edge to the text (top: „Bestellübersicht“; bottom: the last badge line) and 1.25rem
+   from text to every hairline, above and below (title → hairline → „Gutschein einlösen“ → divider) — one 2 : 1 ratio.
+   The left pane follows the same rhythm: the logo 2.5rem from the window top, the step bar one 1.25rem step under it.
+   The panes share two lines (no gap is stretched to force them):
+   row 1  logo top 2.5rem from the window top      |  „Bestellübersicht“ text top on the same line (top-aligned)
+   row 2  step bar 1.75rem, centre line            |  „Gutschein einlösen“ centred on it (± 1 px)
+   then   2rem page head → first card (kit v2.41)  |  1rem hairline → sums ── */
+@media (min-width: 64rem) {
+  [data-variant="1"] .chk-grid { margin-inline: calc(-1 * var(--chk-out)); grid-template-columns: var(--v1-cols); column-gap: 0; }   /* out of the kit container (page inset + the margin beyond 100rem) to the window edges */
+  [data-variant="1"] .chk-top, [data-variant="1"] .chk-main { grid-column: main; }
+  [data-variant="1"] .chk-top { padding-top: var(--space-5); }   /* logo → step bar = the pane's 1.25rem head step: row 2 shares the voucher row's centre line */
+  [data-variant="1"] .chk-grid > .chk-side { grid-column: pane; margin-top: -3.75rem; background: var(--color-paper); }   /* the pane itself is the paper, up through the logo row (2 + 1.75rem) to the window top */
+  [data-variant="1"] .chk-side::after { content: none; }   /* it already ends at the window edge */
+  /* equal padding left and right: 3rem (≤ 75rem 2.5rem); bottom 2.5rem to the last badge's text (its 1.4 line adds 0.125rem) */
+  [data-variant="1"] .chk-side .chk-sum { margin: 0; padding: var(--space-8) var(--v1-pad); }   /* 2rem to the title text above = 2rem under the last badge */
+  /* title left on the summary's text edge like every other line of the pane (it was the only centred text there).
+     Line 1.25 (its glyph box ≈ 1.1em sits 0.0625rem inside): pulled up by that, so the text starts 2.5rem under the pane top;
+     1.25rem from the text to its hairline (padding 1.25rem less the same 0.0625rem) */
+  [data-variant="1"] .chk-side .chk-sum__title { display: block; height: auto; margin: -0.0625rem 0 var(--space-4); padding: 0 0 calc(var(--space-8) - 0.1875rem); line-height: 1.25; text-align: left; }   /* title text → hairline 2rem = pane top → title text */
+  [data-variant="1"] .chk-side .chk-voucher__toggle { min-height: 1.75rem; }   /* as tall as the step markers */
+  [data-variant="1"] .chk-side .chk-sum__hr { margin-top: var(--space-4); }   /* 1rem above = 1rem below the voucher row */
+}
+
+/* ── Variante 1 phones and tablets (< 64rem) = Shopify mobile: white header, then directly under it a full-width paper band with
+   one button „Bestellübersicht ⌄ … Gesamtsumme“ (collapsed); it unfolds the whole summary in the same band (voucher, sums,
+   „Ihre Vorteile“). Then step bar and content. One deliberate difference: the order button stays in the fixed kit Kaufleiste
+   (user decision), on tablets too — so the total is always next to „Zahlungspflichtig bestellen“ (§ 312j BGB) ── */
+.chk-sumbar { display: none; }
+@media (max-width: 63.9375rem) {
+  html[data-v="1"] .chk-section.section--sm { padding-top: 0; }   /* the band sits directly under the header */
+  [data-variant="1"] .chk-grid { max-width: none; }   /* the band runs edge to edge; the content keeps the 39rem column */
+  [data-variant="1"] .chk-top, [data-variant="1"] .chk-main { max-width: 39rem; }
+  [data-variant="1"] .chk-top { padding-top: var(--space-5); }   /* band → step bar: page head step (phones 1.25rem, from 48rem 2rem) */
+  [data-variant="1"] .chk-grid > .chk-side { order: -1; margin: 0 calc(-1 * var(--page-inset)); padding: 0 var(--page-inset); background: var(--color-paper); border-bottom: 0.0625rem solid var(--color-graphite-200); }
+  /* toggle = the page's disclosure pair (voucher toggle, header back link): label 1rem / 500 teal + kit chevron 1.25rem;
+     the total right, h4 size bold; the whole row (4rem, Shopify 63 px) is the button */
+  .chk-sumbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); width: 100%; max-width: 39rem; min-height: 4rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--color-digital-black); cursor: pointer; }
+  .chk-sumbar__label { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--color-teal); transition: color 0.15s; }
+  .chk-sumbar__label svg { flex: none; width: 1.25rem; height: 1.25rem; transform: rotate(90deg); transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+  .chk-sumbar[aria-expanded="true"] .chk-sumbar__label svg { transform: rotate(-90deg); }
+  .chk-sumbar__total { margin-left: auto; font-size: 1.125rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }   /* too narrow for one line: the total wraps under the label, still right-aligned */
+  .chk-sumbar:hover .chk-sumbar__label,
+  .chk-sumbar:focus-visible .chk-sumbar__label { color: var(--color-teal-600); text-decoration: underline; text-underline-offset: 0.2em; }
+  .chk-sumbar:focus-visible { outline: none; }
+  .chk-sumbar:active .chk-sumbar__label { color: var(--color-teal-700); }
+  /* the panel opens by animating its real height (grid rows 0fr → 1fr, the page's voucher / kit accordion motion); closed = hidden
+     for focus and screen readers (visibility after the motion; pruefen.js also sets inert) */
+  .chk-sumpanel { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s linear 0.28s; }
+  .chk-side.is-open .chk-sumpanel { grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease 0.04s, visibility 0s; }
+  [data-variant="1"] .chk-sumpanel > .chk-sum.nx-csum { min-height: 0; max-width: 39rem; overflow: visible clip; padding: 0; background: none; }   /* clip only the height (collapse); the voucher chevron may sit 0.25rem past the edge */
+  .chk-sumpanel .chk-sum__title { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }   /* the toggle shows „Bestellübersicht“; the heading stays for screen readers */
+  .chk-sumpanel .chk-voucher { padding-top: var(--space-4); border-top: 0.0625rem solid var(--color-graphite-200); }
+  .chk-sumpanel .chk-perks { padding-bottom: var(--space-5); }   /* last badge text → band bottom = band top → label (1.375rem): one edge top and bottom */
+  [data-variant="1"] .chk-sum .chk-order { display: none; }   /* the Kaufleiste carries the order button below 64rem */
+  html[data-v="1"] body { padding-bottom: var(--chk-bar-h, 4.75rem); }
+}
+@media (min-width: 48rem) and (max-width: 63.9375rem) {
+  [data-variant="1"] .chk-top { padding-top: var(--space-8); }
+  /* the kit hides the Kaufleiste from 48rem (its desktop keeps the PDP bar); here the summary is folded below 64rem, so the bar stays,
+     its content on the 39rem column */
+  html[data-v="1"] [data-variant="1"] .chk-bar.kaufleiste { display: block !important; }
+  [data-variant="1"] .chk-bar { --kaufleiste-inset: var(--page-inset); }
+  [data-variant="1"] .chk-bar .kaufleiste__inner { max-width: calc(39rem + 2 * var(--page-inset)); margin: 0; }
+}
+@media (min-width: 64rem) { .chk-sumpanel { display: contents; } }   /* desktop: no wrapper box, so the summary sticks in the whole pane */
+@media (prefers-reduced-motion: reduce) {
+  .chk-sumpanel, .chk-sumbar__label svg { transition: none; }
+}
+
+/* ── v1 < 64rem: „Ihre Artikel“ — what is being bought, in the first screen: one tile per product in the band, under „Bestellübersicht
+   … total“ (kit MiniCart item: 3.5rem white image, 0.875rem title, price). The strip scrolls sideways and the next tile always peeks in;
+   the quantity sits on the image (Shopify). A tile jumps to the product's full entry in the Warenkorb group (pruefen.js). Opened, the
+   summary reads like Shopify's: products, then voucher and sums. Desktop: the Warenkorb is in the first screen, no strip ── */
+.chk-peek { display: none; }
+@media (max-width: 63.9375rem) {
+  .chk-peek { display: block; max-width: 39rem; padding-bottom: var(--space-4); }
+  .chk-peek__list { display: flex; gap: var(--space-2); margin: 0 calc(-1 * var(--page-inset)) 0 0; padding: 0.375rem var(--page-inset) 0 0; list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; contain: paint; }   /* runs to the window edge on the right, so the peeking tile is cut by the screen, not by the column · contain: paint — without it Chrome on phones widens the page by the off-screen tiles (320 → 337px) and the order bar loses its two-row fit */
+  .chk-peek__list::-webkit-scrollbar { display: none; }
+  .chk-peek__list > li { display: flex; flex: 0 0 min(17rem, calc(100% - 3rem)); scroll-snap-align: start; }
+  .chk-peek__list > li:only-child { flex-basis: 100%; }
+  .chk-peek__item { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-3); align-items: center; width: 100%; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+    border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-digital-black); text-decoration: none; transition: border-color 0.15s; }
+  .chk-peek__item:hover, .chk-peek__item:focus-visible { outline: none; border-color: var(--color-teal); }   /* kit: hover look, no ring */
+  .chk-peek__item:hover .chk-peek__name, .chk-peek__item:focus-visible .chk-peek__name { text-decoration: underline; text-underline-offset: 0.15em; }
+  .chk-peek__media { position: relative; width: 3.5rem; height: 3.5rem; border: 0.0625rem solid var(--color-graphite-100); border-radius: var(--radius); background: var(--color-white); }
+  .chk-peek__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .chk-peek__qty { position: absolute; top: -0.375rem; right: -0.375rem; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3125rem; border-radius: var(--radius-pill);
+    background: var(--color-graphite-700); color: var(--color-white); font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; text-align: center; font-variant-numeric: tabular-nums; }
+  .chk-peek__body { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+  .chk-peek__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-900); }   /* the full name stays in the Warenkorb entry */
+  .chk-peek__price { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chk-peek__price svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-teal); transform: rotate(90deg); }   /* „down to the entry“ — the page's chevron, teal like every disclosure */
+}
+/* the entry a tile jumped to: one teal-50 flash so the eye finds it, then it fades */
+.chk-ci { scroll-margin-top: 5rem; transition: background-color 0.8s ease, box-shadow 0.8s ease; }   /* kit v2.51: jump targets clear a sticky header */
+.chk-ci:focus { outline: none; }
+.chk-ci.is-peeked { background: var(--color-teal-50); box-shadow: 0 0 0 var(--space-2) var(--color-teal-50); transition: none; }
+@media (prefers-reduced-motion: reduce) { .chk-peek__item, .chk-ci { transition: none; } }
+
+/* ── Step bar (kit v2.49): same 3 steps on every checkout screen, earlier steps ticked + linked back ── */
+.chk-steps { margin: 0 0 var(--space-5); }   /* page head → content: phones 1.25rem … */
+@media (min-width: 48rem) { .chk-steps { margin-bottom: var(--space-8); } }   /* … from 48rem 2rem (kit v2.41) */
+/* centred over the content column with square markers, as on the live shop (the current step's halo follows the corners) */
+.chk-steps .nx-flow__steps { justify-content: center; gap: 0.5rem; }
+.chk-steps .nx-flow__steps > li:not(.nx-flow__line) { display: flex; }   /* no line box: a tick marker (no text) and the „3“ marker would sit on different baselines (3 px apart) */
+.chk-steps .nx-flow__line { flex: 0 0 2.5rem; min-width: 0; }
+.chk-steps .nx-flow__dot { border-radius: var(--radius); }
+/* tick in the done markers: kit STA-01-haekchen at the next kit size step (guideline 40 § 3) instead of the kit's 0.875rem
+   (12 px wide, 0.9 px line — read as a speck next to the bold labels): M 1.5rem in the 1.75rem marker (line 1.5 px, as heavy as the bold „3“),
+   S 1.25rem in the 1.5rem marker of narrow bars (line 1.25 px); both fill the marker's inner box exactly, about 55 % of the marker width.
+   The file stroke stays — the weight comes from the size. Optical centre: the drawing's box sits 0.25 grid units low and its ink
+   (vertex bottom left) about 1 unit low, so the tick is lifted 0.0625rem */
+.chk-steps .nx-flow__dot svg { position: relative; top: -0.0625rem; width: 1.5rem; height: 1.5rem; }
+@container (max-width: 36rem) { .chk-steps .nx-flow__dot svg { width: 1.25rem; height: 1.25rem; } }
+/* done steps are links back to steps 1 and 2 (kit v2.49) — they read as links at rest, like the live shop's step bar:
+   label = kit action link (v2.38): teal, 500, underlined (offset 0.2em); the whole step (marker + label) is the link, pointer cursor.
+   Hover and keyboard focus = the kit hover look (teal-600, 0.125rem underline, marker teal-600), no ring (v2.35); pressed teal-700.
+   The current step stays plain: black 700 label, no underline, white marker with the teal halo — „you are here“, not a link */
+.chk-steps a.nx-flow__step { cursor: pointer; }
+.chk-steps a.nx-flow__step .nx-flow__label { font-weight: 500; text-decoration: underline; text-decoration-thickness: 0.0625rem; text-underline-offset: 0.2em; transition: color 0.15s; }
+.chk-steps a.nx-flow__step .nx-flow__dot { transition: background-color 0.15s, border-color 0.15s; }
+.chk-steps a.nx-flow__step:hover .nx-flow__dot,
+.chk-steps a.nx-flow__step:focus-visible .nx-flow__dot { background: var(--color-teal-600); border-color: var(--color-teal-600); }
+.chk-steps a.nx-flow__step:focus-visible { outline: none; }
+.chk-steps a.nx-flow__step:hover .nx-flow__label,
+.chk-steps a.nx-flow__step:focus-visible .nx-flow__label { color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+.chk-steps a.nx-flow__step:active .nx-flow__dot { background: var(--color-teal-700); border-color: var(--color-teal-700); }
+.chk-steps a.nx-flow__step:active .nx-flow__label { color: var(--color-teal-700); }
+/* v1: all three labels on every width (v0 data). Kit container rule (≤ 36rem) puts the labels under the dots;
+   from 19.5rem the row stays inline with the kit's narrow sizes, so the bar is one line on 360–430 px phones */
+.chk-steps--all { container-type: inline-size; }
+@container (min-width: 19.5rem) and (max-width: 36rem) {
+  .chk-steps--all .nx-flow__steps { align-items: center; gap: 0.375rem; }
+  .chk-steps--all .nx-flow__step { flex-direction: row; gap: 0.375rem; }
+  .chk-steps--all .nx-flow__line { flex: 0 1 2rem; margin-top: 0; }   /* fixed length, shrinks only where it must — the bar stays centred */
+}
+@container (max-width: 19.4375rem) {
+  .chk-steps--all .nx-flow__steps { justify-content: center; }
+  .chk-steps--all .nx-flow__line { flex: 0 1 2rem; }
+}
+/* one bar size wherever the full bar fits (column ≥ 27rem: 768 px, 1024 px desktop, 1440 px …): the kit drops to its narrow
+   size at 36rem, so the 1024 px desktop column (32rem) showed a smaller bar (24 px markers, 13 px labels) than the tablet (28 px, 15 px).
+   Labels on the kit scale: body-sm 0.875rem (the kit's 15 px is off the scale) */
+@container (min-width: 27rem) {
+  .chk-steps--all .nx-flow__steps { gap: 0.5rem; }
+  .chk-steps--all .nx-flow__step { gap: 0.5rem; }
+  .chk-steps--all .nx-flow__line { flex: 0 0 2.5rem; }
+  .chk-steps--all .nx-flow__dot { width: 1.75rem; height: 1.75rem; font-size: 0.8125rem; }
+  .chk-steps--all .nx-flow__dot svg { width: 1.5rem; height: 1.5rem; }
+  .chk-steps--all .nx-flow__label { font-size: 0.875rem; }
+}
+
+/* v0 = live look: centred, labels under the square markers (kit container rule) */
+.chk-steps--v0 { container-type: inline-size; margin-bottom: 0.75rem; }
+.chk-steps--v0 .nx-flow__line { flex: 0 1 4rem; }
+
+.chk-free { font-weight: 700; color: var(--color-teal); }   /* kit v2.58: free shipping is teal */
+
+/* ── v1: one card, three groups (Liefer-, Rechnungsadresse, Versandart & Zahlungsart) as kit accordion rows ──
+   The card sits in columns of different width (phone, one column ≤ 39rem, desktop 32–39rem), so its parts
+   adapt to the card (container queries), not to the screen */
+.chk-card { container-type: inline-size; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); overflow: hidden; }
+.chk-grp + .chk-grp { border-top: 0.0625rem solid var(--color-graphite-200); }
+/* title row = paper band (kit v2.29 card language): pencil left, toggle (title | chevron cell) right — two separate 2.75rem targets,
+   each icon in its own 2.75rem cell behind a hairline, so the row reads pencil | title | chevron; DOM order = visual order */
+.chk-grp__hd { display: flex; align-items: stretch; background: var(--color-paper); }
+.chk-grp.is-open .chk-grp__hd { box-shadow: 0 0.0625rem 0 var(--color-graphite-200); }
+/* one heading level for the peer sections (Liefer-, Rechnungsadresse, Versandart & Zahlungsart, Warenkorb, Bestellübersicht):
+   kit h4, 1.125rem / 700 — the kit's size for block heads and accordion summaries (v2.47); was 16 · 18 · 20 px */
+.chk-grp__h { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 1.25; }
+.chk-grp__tg { display: flex; align-items: stretch; width: 100%; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; color: var(--color-digital-black); cursor: pointer; transition: color 0.18s, background-color 0.18s; }
+/* a title too long for one line (320 px, large text) wraps into two even lines („Versandart &“ / „Zahlungsart“); the band grows,
+   both icons stay centred in their cells — never cut, never under an icon */
+.chk-grp__t { flex: 1 1 auto; align-self: center; min-width: 0; padding: var(--space-2) var(--space-3); hyphens: manual; text-wrap: balance; }
+/* kit accordion chevron (Section 04 .fza-icon: chevron-right turned down, up when open) — teal like the pencil,
+   in a 2.75rem cell at the right end with the same hairline as the pencil cell (mirrored) */
+.chk-grp .fza-icon { width: 2.75rem; height: auto; border-left: 0.0625rem solid var(--color-graphite-200); color: var(--color-teal); }
+.chk-grp .fza-icon svg { width: 1.25rem; height: 1.25rem; }
+.chk-grp.is-open .fza-icon svg { transform: rotate(-90deg); }
+.chk-grp__tg:hover,
+.chk-grp__tg:focus-visible { outline: none; color: var(--color-teal); background: var(--color-teal-50); }
+/* edit = kit icon NAV-25-bearbeiten, teal; hit area 2.75rem; hover / focus = kit hover look */
+.chk-pen { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; min-height: 2.75rem; color: var(--color-teal); transition: color 0.15s, background-color 0.15s; }
+.chk-grp__hd .chk-pen { border-right: 0.0625rem solid var(--color-graphite-200); }
+.chk-pen svg { width: 1.25rem; height: 1.25rem; }
+.chk-pen:hover,
+.chk-pen:focus-visible { outline: none; color: var(--color-teal-600); background: var(--color-teal-100); }
+.chk-grp__bd { padding: var(--space-3); }   /* phone inset 0.75rem = Warenkorb card and summary box */
+.chk-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-2); margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
+/* one value edge for the whole review card (roomy card ≥ 30rem: tablets, desktop): the label column is shared by the three data groups
+   (CSS subgrid through the accordion parts), so „Adresse:“ and „Versanddatum:“ values start on one line — as wide as the widest label
+   in any font, open or folded. Narrow cards (phones) keep one label column per group: a shared one would push the address and
+   the e-mail to one more line each (+ about 7rem page height at 390 px) */
+.chk-card { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-2); }
+.chk-card > .chk-grp { grid-column: 1 / -1; }
+@container (min-width: 30rem) {
+  .chk-card > .chk-grp { display: grid; grid-template-columns: subgrid; }
+  .chk-grp > .chk-grp__hd, .chk-grp > .fza-body { grid-column: 1 / -1; }
+  .chk-grp > .fza-body { grid-template-columns: subgrid; }   /* kit accordion body keeps its row animation (0fr → 1fr) */
+  .chk-grp .fza-body-inner, .chk-grp .chk-grp__bd, .chk-grp .chk-kv { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+}
+.chk-kv dt { font-weight: 700; }
+/* values wrap only at their own break points (address after its commas, date after the dash — &nbsp; in the HTML),
+   in even lines: name · street · town, country — never „…“ */
+.chk-kv dd { margin: 0; overflow-wrap: break-word; text-wrap: balance; }
+.chk-mail { color: var(--color-digital-black); text-decoration: underline; text-underline-offset: 0.2em; }
+.chk-mail:hover,
+.chk-mail:focus-visible { outline: none; color: var(--color-teal); text-decoration-thickness: 0.125rem; }
+/* narrow card (320–360 px, large text): label over value once the value column gets narrower than the date range
+   (0.75 + „Versanddatum:“ 7.25 + 0.5 + „01.12.2026 – 03.12.2026“ 11.25 + 0.75 = 20.5rem, + 0.25rem for wider Mac fonts) —
+   values keep the full width; 375 px and up keep the label | value grid */
+/* narrow card (phones, < 30rem): ONE text edge — the body starts on the title edge (pencil cell 2.75rem + 0.75rem), like desktop.
+   Labels stand over full-width values in the kit .label style (0.8125rem / 600 — „13 px only for bold labels“), so the
+   address keeps ≤ 2 lines at 390 px (value 17.4rem wide instead of 15.8rem beside „Adresse:“) and nothing is cut at 320 px */
+@container (max-width: 29.99rem) {
+  .chk-grp__bd { padding-left: 3.5rem; }
+  .chk-card .chk-kv { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .chk-card .chk-kv dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-800); }
+  .chk-card .chk-kv dd + dt { margin-top: var(--space-2); }
+}
+/* roomy card (≥ 30rem): kit inset 1rem / 1.25rem, and the body starts on the title line (pencil cell 2.75rem incl. hairline + 1rem),
+   so labels and title share one left edge */
+@container (min-width: 30rem) {
+  .chk-grp__t { padding-left: var(--space-4); }
+  .chk-grp__bd { padding: var(--space-4) var(--space-5) var(--space-4) 3.75rem; }
+}
+
+/* ── Summary = the live „Bestellübersicht“ column (checked on the live shop, 2 Dec 2026): centred title over a hairline,
+   „Gutschein einlösen“, Versandkosten, Gesamtsumme, USt., order button, „Ihre Vorteile“ with the three live badges.
+   The items live in the main column („Warenkorb“), as on the live page. Kit .nx-csum parts ── */
+.chk-sum { container-type: inline-size; }   /* 320 px phone · one column · 22 / 25rem desktop column */
+.chk-sum__title { margin: 0 0 var(--space-4); padding-bottom: var(--space-4); border-bottom: 0.0625rem solid var(--color-graphite-200); text-align: center; text-wrap: balance; }
+/* Gutschein = the voucher panel of the cart prototype (Cross-sell/Warenkorb, .ck-voucher), on kit tokens and the kit chevron:
+   full-width toggle (label left, chevron right), the panel opens by animating its real height (grid rows 0fr → 1fr),
+   field with floating label + „Einlösen“; a code (demo: WILLKOMMEN10) adds a „Gutschein“ row and updates the totals */
+.chk-voucher { margin: 0; }
+/* hairline after the whole voucher block (under the open panel too) — kit .nx-csum__hr, one colour with the title hairline,
+   space-4 above and below like the title hairline: title | voucher | sums | total read as groups */
+.chk-sum .nx-csum__hr { margin: var(--space-4) 0; border-top-color: var(--color-graphite-200); color: var(--color-graphite-200); }
+/* label + chevron = one proportional pair, the page's „link + chevron“ pair (header back link): body 1rem / 500 (kit action link,
+   v2.38 — between the 14 px cost lines and the 20 px total), chevron at the kit S step 1.25rem (line 1.25 px, ≈ the label's cap
+   height) = the review-group chevrons, one size and colour for every open / close chevron. The glyph is pulled 0.25rem into the
+   box's empty edge so its tip ends on the amounts' right edge (and on the „Einlösen“ button edge when open) */
+.chk-voucher__toggle { position: relative; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 0; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--color-teal); cursor: pointer; }
+.chk-voucher__toggle svg { flex: none; width: 1.25rem; height: 1.25rem; margin-right: calc(-1 * var(--space-1)); transform: rotate(90deg); transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+.chk-voucher.is-open .chk-voucher__toggle svg { transform: rotate(-90deg); }
+.chk-voucher__toggle:hover,
+.chk-voucher__toggle:focus-visible { outline: none; color: var(--color-teal-600); text-decoration: underline; text-underline-offset: 0.2em; }
+.chk-voucher__panel { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s linear 0.28s; }
+.chk-voucher.is-open .chk-voucher__panel { grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease 0.04s, visibility 0s; }
+.chk-voucher__inner { min-height: 0; overflow: hidden; padding-top: 0; transition: padding-top 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+.chk-voucher.is-open .chk-voucher__inner { padding-top: 0.75rem; }   /* room for the floated label */
+/* field + button in one row: kit field (.form-control, 2.775rem, v2.38) + kit .btn .btn-secondary medium (2.625rem), centred on one line.
+   Secondary, not primary: the order button below is the one primary action of the box. The kit has no field + button pairing yet */
+.chk-voucher__row { display: flex; align-items: center; gap: var(--space-2); }
+.chk-voucher__field { position: relative; flex: 1; min-width: 0; }
+.chk-voucher__field .form-control { color: var(--color-digital-black); }   /* kit field: 2.775rem, graphite-300 hairline, teal on focus */
+.chk-voucher__field input:focus { border-color: var(--color-teal); }
+.chk-voucher__label { position: absolute; left: 0.9375rem; top: 50%; transform: translateY(-50%); padding: 0; font-size: 1rem; line-height: 1.4; color: var(--color-graphite-600); white-space: nowrap; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 50%, var(--color-white) 50%);
+  transition: top 0.2s cubic-bezier(0.4, 0, 0.2, 1), left 0.2s cubic-bezier(0.4, 0, 0.2, 1), font-size 0.2s cubic-bezier(0.4, 0, 0.2, 1), padding 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s; }
+.chk-voucher__field input:focus + .chk-voucher__label,
+.chk-voucher__field input:not(:placeholder-shown) + .chk-voucher__label { top: -0.5625rem; left: 0.6875rem; transform: none; padding: 0 0.3125rem; font-size: 0.75rem; color: var(--color-digital-black); }
+.chk-voucher__field input:focus + .chk-voucher__label { color: var(--color-teal); }
+.chk-voucher__field input[aria-invalid="true"] { border-color: var(--color-red); }
+.chk-voucher__field input[aria-invalid="true"] + .chk-voucher__label { color: var(--color-red); }
+.chk-voucher__apply { flex: none; }   /* kit .btn .btn-secondary (medium, 2.625rem) — hover / focus: the kit teal-100 fill */
+.chk-voucher__msg { margin: 0.5rem 0 0; font-size: 0.75rem; line-height: 1.4; }
+.chk-voucher__msg:empty { display: none; }
+.chk-voucher__msg.is-ok { color: var(--color-green); }
+.chk-voucher__msg.is-err { color: var(--color-red); }
+.chk-sum__disc > :last-child { font-weight: 700; color: var(--color-green); }
+.chk-sum__disc[hidden] { display: none; }
+/* free-shipping progress from the cart prototype (Cross-sell/Warenkorb, .ck-shipalert), right under the cost lines: kit compact
+   flat alert — 1.875rem icon box with the 1.125rem kit icon, title body-sm 0.875rem (kit v2.39) in proportion to it; green and a
+   full track once free shipping is reached (ab 99 € DE + AT — always, for this cart) */
+.chk-shipalert { margin-top: var(--space-2); }
+.chk-shipalert.is-reached { --a: var(--color-green); --a-title: color-mix(in srgb, var(--color-green) 72%, black); }
+.chk-shipalert .alert__title { font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+.chk-shipalert__track { height: 0.3125rem; margin-top: 0.375rem; border-radius: var(--radius-pill); background: var(--a-chip); overflow: hidden; }
+.chk-shipalert__fill { width: 100%; height: 100%; border-radius: var(--radius-pill); background: var(--a); }   /* the kit row's display: flex would otherwise beat [hidden] */
+@media (prefers-reduced-motion: reduce) {
+  .chk-voucher__toggle svg, .chk-voucher__panel, .chk-voucher__inner, .chk-voucher__label { transition: none; }
+}
+.chk-sum__line { font-size: 0.875rem; }
+.chk-sum__line + .chk-sum__line { margin-top: var(--space-1); }   /* cost lines: Versandkosten, Gutschein */
+.chk-sum .nx-csum__row--total { margin-top: var(--space-3); }    /* the total is its own group under the cost lines */
+.chk-sum .nx-link:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+@media (max-width: 47.9375rem) {
+  .chk-sum.nx-csum { padding: var(--space-5) var(--space-3); }   /* same 0.75rem text edge as the cards above */
+}
+/* sum rows: the label takes the free width and wraps inside itself („Versand (Deutschland, DHL)“); only when a single word
+   plus the amount no longer fit (very large text) the amount moves to its own line, right-aligned — never past the box */
+.chk-sum .nx-csum__row { flex-wrap: wrap; row-gap: 0; }
+.chk-sum .nx-csum__row > :first-child { flex: 1 1 0; }
+.chk-sum .nx-csum__row > :last-child { margin-left: auto; }
+/* „Gesamtsumme:“ + amount need ≈ 16.5rem at 20 px: narrower (320 px) → body-lg 18 px, like the kit drawer steps its total down under 30rem */
+@container (max-width: 16.4375rem) {
+  .chk-sum .nx-csum__row--total { font-size: 1.125rem; }
+}
+/* „Zahlungspflichtig bestellen“ in full (§ 312j BGB): where one line does not fit (large text on 320 px) it wraps into
+   two even lines and the button grows — never cut, never past the box */
+@container (max-width: 15.4375rem) {
+  .chk-order { height: auto; min-height: 3.125rem; white-space: normal; text-wrap: balance; }
+}
+
+.chk-order { margin-top: var(--space-5); }
+/* v1 summary ladder — 4 rows of one pair (total + USt.) · 12 cost lines → total · 16 around every hairline and between badges ·
+   24 around the order button · 40 box padding: the button gets the largest step inside the box, „Ihre Vorteile“ reads as its own group */
+[data-variant="1"] .chk-order { margin-top: var(--space-6); }
+[data-variant="1"] .chk-perks__h { margin-top: var(--space-6); }
+[data-variant="1"] .chk-perks { gap: var(--space-4); }
+/* kit Button › Sizes: .btn-lg is 50 px (3.125rem). The kit CSS only sets .btn { height: 2.625rem }, so .btn-lg rendered at 42 px — set here.
+   Its text 1.1rem (17.6 px) is off the kit type scale (12 · 14 · 16 · 18): body-lg 1.125rem / 600 here. Both are kit issues to report */
+.chk-sum .btn-lg { height: 3.125rem; font-size: 1.125rem; font-weight: 600; }
+
+/* ── Phones (< 48rem): the order button is fixed to the bottom — kit „Product page · Kaufleiste“ (fixed, safe-area inset,
+   hidden by the kit from 48rem) without the product thumb: Gesamtsumme | „Zahlungspflichtig bestellen“ in full (§ 312j BGB).
+   The summary keeps its totals and badges; its own button is not repeated on phones ── */
+.chk-bar .kaufleiste__inner { grid-template-columns: max-content minmax(0, 1fr); grid-template-areas: "info cta"; }
+.chk-bar .kaufleiste__cta span { text-wrap: balance; }
+.chk-bar .kaufleiste__cta:focus-visible { outline: none; background: var(--color-teal-600); }   /* kit v2.33: hover look, no ring */
+/* v1: the total is on screen once. While the band's total (or the open summary's Gesamtsumme) is visible, the bar shows only
+   „Zahlungspflichtig bestellen“ full width; when it scrolls away, „Gesamtsumme … inkl. USt.“ fades back next to the button
+   (pruefen.js, IntersectionObserver). The hidden total keeps its place in the grid, so the bar never changes height */
+.chk-bar .kaufleiste__info { transition: opacity 0.2s ease, visibility 0s linear 0s; }
+.chk-bar.is-cta-only .kaufleiste__info { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
+.chk-bar.is-cta-only .kaufleiste__cta { grid-row: 1; grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .chk-bar .kaufleiste__info, .chk-bar.is-cta-only .kaufleiste__info { transition: none; } }
+/* Phones on their side (window ≤ 30rem high): every word stays, the bar gets lower — „Gesamtsumme“ over „1.088,99 € inkl. USt.“
+   (two lines instead of three) and 0.5rem above and below the 2.75rem button: 83 → 61 px of a 375 px window */
+@media (max-height: 30rem) and (min-width: 36rem) {
+  .chk-bar .kaufleiste__inner { padding-top: var(--space-2); padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0rem)); }
+  .chk-bar .kaufleiste__info { grid-template-columns: auto auto; column-gap: 0.375rem; align-items: baseline; }
+  .chk-bar .kaufleiste__info > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 47.9375rem) {
+  .chk-sum .chk-order { display: none; }
+  body { padding-bottom: var(--chk-bar-h, 4.75rem); }   /* the page end (footer) scrolls clear of the bar */
+}
+
+/* „Ihre Vorteile“ = kit „Oder“ divider (.nx-csum__or), then the live badges: 45 px seal / icon + bold title + one line of text */
+.chk-perks__h { margin: var(--space-5) 0 var(--space-4); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--color-graphite-600); }   /* a heading, so caption grey (≈ 5 : 1 on paper) — the kit „Oder“ grey-500 is for placeholders (≈ 2.4 : 1) */
+.chk-perks { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.chk-perk { display: flex; align-items: flex-start; gap: 1rem; }
+.chk-perk__img { flex: none; width: 2.8125rem; height: 2.8125rem; }
+.chk-perk__txt { min-width: 0; margin: 0; font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-800); }
+.chk-perk__txt strong { display: block; font-weight: 700; color: var(--color-digital-black); }
+.chk-perk__txt a { color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }   /* the number never splits */
+.chk-perk__txt a:hover,
+.chk-perk__txt a:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+
+/* ── Warenkorb (main column, as on the live page): photo left, name + the live fields (Artikelnummer, Hersteller, Farbe,
+   Stückpreis, Anzahl, Zwischensumme) in the same label | value grid as the other sections, at body-sm ── */
+.chk-items { margin: 0; padding: 0; list-style: none; }
+.chk-item { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 0.75rem; align-items: start; }
+.chk-item + .chk-item { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 0.0625rem solid var(--color-graphite-200); }
+.chk-item__img { width: 3.5rem; height: 3.5rem; border-radius: var(--radius); }
+.chk-item__t { margin: 0 0 0.25rem; font-size: 1rem; line-height: 1.4; color: var(--color-digital-black); }
+.chk-kv--sm { font-size: 0.875rem; line-height: 1.5; }
+.chk-kv__sum { font-weight: 700; }
+
+/* ── Warenkorb (v1) = the fourth review group: the group frame is the review pattern (paper band, pencil cell, title on the
+   title edge, chevron, collapsible — user: „no consistency! …“); its BODY is the item row of the team's cart prototype
+   (Cross-sell/Warenkorb, .ck-item — user: „consistent with the warenkorb prototype as much as possible“), on kit tokens:
+     image      white tile, graphite-100 hairline, radius-lg, the default packshot contained (no crop)
+     name       h4 1.125rem / 700, line 1.3 (phones 1rem) — plain text here: the review step does not leave the checkout
+     price box  right of the specs: Stückpreis / Anzahl rows at 0.875rem, labels graphite-700, values 700 tabular,
+                „Stückpreis“ on the „Artikelnummer“ line
+     specs      one list, label column 7rem, 0.875rem: labels regular graphite-700, values 600 graphite-900
+     total      own row closing the item: hairline graphite-300, right-aligned „Zwischensumme:“ 0.875rem / 700 + amount h4
+     rows       1.5rem apart with a graphite-100 hairline (phones 1rem)
+   Not mirrored (review step, editing via the pencil): „Ändern“ / „Entfernen“, the quantity stepper, hover tints.
+   Three steps by card width, like the prototype's three steps by window: wide ≥ 44rem (104 px image, price box beside),
+   medium (80 px image, price box under the name), phones < 30rem (64 px image beside name + prices, the rest full width) ── */
+.chk-ci-list { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
+.chk-ci { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.chk-ci + .chk-ci { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 0.0625rem solid var(--color-graphite-100); }
+.chk-ci__media { display: block; width: 5rem; height: 5rem; overflow: hidden; background: var(--color-white); border: 0.0625rem solid var(--color-graphite-100); border-radius: var(--radius-lg); }
+.chk-ci__media .nx-di__img { display: block; width: 100%; height: 100% !important; object-fit: contain; background: none; }   /* kit v2.50: fill images need height 100 % !important */
+.chk-ci__main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.chk-ci__head { display: flex; flex-direction: column; gap: var(--space-2); }
+.chk-ci__name { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: pretty; }
+.chk-ci__price, .chk-ci__specs { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+.chk-ci__price > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-2); padding-block: 0.125rem; }   /* label left, price right; 0.5rem at least (one line in a 320px window) — narrower still, the price wraps under its label, right-aligned */
+.chk-ci__price dt { color: var(--color-graphite-700); white-space: nowrap; }
+.chk-ci__price dd { margin: 0 0 0 auto; font-weight: 700; color: var(--color-digital-black); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.chk-ci__specs > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-3); padding-block: 0.125rem; }
+.chk-ci__specs dt { font-weight: 400; color: var(--color-graphite-700); }
+.chk-ci__specs dd { margin: 0; min-width: 0; font-weight: 600; color: var(--color-graphite-900); overflow-wrap: anywhere; hyphens: auto; font-variant-numeric: tabular-nums; }
+.chk-ci__sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: var(--space-1) var(--space-4); margin: 0; padding-top: var(--space-4); border-top: 0.0625rem solid var(--color-graphite-300); }
+.chk-ci__sum-label { font-size: 0.875rem; font-weight: 700; color: var(--color-digital-black); }
+.chk-ci__total { font-size: 1.125rem; font-weight: 700; color: var(--color-digital-black); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container (min-width: 44rem) {   /* wide card (from 1366 px): the prototype's desktop entry — price box beside name and specs */
+  .chk-ci { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-5); }
+  .chk-ci__media { width: 6.5rem; height: 6.5rem; }
+  .chk-ci__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-5); align-items: start; }
+  .chk-ci__head { display: contents; }
+  .chk-ci__name { grid-column: 1 / -1; grid-row: 1; }   /* the name spans the price column too (row 1 is free there): one line where it fits, not stacked */
+  .chk-ci__price { grid-column: 2; grid-row: 2; min-width: 12.5rem; }
+  .chk-ci__specs { grid-column: 1; grid-row: 2; }
+  .chk-ci__sum { grid-column: 1 / -1; }
+}
+@container (max-width: 29.99rem) {   /* phones: the prototype's compact entry, on the card's text edge */
+  .chk-ci { grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-2) var(--space-3); }
+  .chk-ci + .chk-ci { margin-top: var(--space-4); padding-top: var(--space-4); }
+  .chk-ci__media { width: 4rem; height: 4rem; }
+  .chk-ci__main { display: contents; }
+  .chk-ci__main > * { grid-column: 1 / -1; }
+  .chk-ci__main > .chk-ci__head { grid-column: 2; grid-row: 1; }
+  .chk-ci__name, .chk-ci__total { font-size: 1rem; }
+  .chk-ci__specs > div { grid-template-columns: 6.125rem minmax(0, 1fr); column-gap: var(--space-2); }   /* „Artikelnummer:“ fits, „Anthrazitgrau“ keeps one line at 320px */
+}
+@container (max-width: 16rem) {   /* very narrow card (window under 18rem, e.g. a side pane): image on top, every line full width, spec labels over values */
+  .chk-ci { grid-template-columns: minmax(0, 1fr); }
+  .chk-ci__main > .chk-ci__head { grid-column: 1; grid-row: auto; }
+  .chk-ci__name { overflow-wrap: break-word; hyphens: auto; }
+  .chk-ci__specs > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Kit footer (v2.57) under 20rem: „4,71 Sehr gut“ + „36.785 Bewertungen“ cannot wrap and push the page 0.75rem sideways
+   at a 253px window — let the count wrap; 20rem and up the kit look is untouched (report to the kit owner) */
+@media (max-width: 19.99rem) {
+  .ft-rating__meta { flex-wrap: wrap; }
+  .chk-hdr__logo img { height: 1.125rem; }   /* page header: logo and „‹ Warenkorb“ share one cell — a smaller logo keeps them apart */
+}
+
+/* AGB notice under the review blocks — live wording, kit compact flat info alert */
+.chk-terms { margin-top: var(--space-4); }
+.chk-card + .chk-terms { margin-top: 1.75rem; }   /* block step: order data → legal (phones) … */
+@media (min-width: 48rem) { .chk-card + .chk-terms { margin-top: var(--space-10); } }   /* … from 48rem 2.5rem */
+/* EU label „Gesetzliche Gewährleistung“ right after the AGB notice, as on the live page (live file, 420 px wide there) */
+.chk-warranty { display: block; width: 100%; max-width: 26.25rem; height: auto; margin-top: var(--space-4); }
+.chk-terms .alert__title a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.chk-terms .alert__title a:hover,
+.chk-terms .alert__title a:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }   /* kit link hover look, no ring */
+
+/* ── Tap targets ≥ 2.75rem on every width, look unchanged: a transparent hit area centred on the control
+   (kit pattern .nx-hint > .btn::after). Links inside sentences (AGB notice, hotline, „Versandkosten“) and the e-mail value stay text links ── */
+.chk-steps a.nx-flow__step, .chk-order, .chk-voucher__apply, .v0-link, .proto-switch .seg-tabs__tab { position: relative; }
+.chk-steps a.nx-flow__step::after, .chk-voucher__toggle::after, .chk-voucher__apply::after, .chk-order::after, .v0-link::after,
+.proto-switch .seg-tabs__tab::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.375rem); height: 2.75rem; }
+
+/* ── v0: the live layout (one fact per line, every block with its own edit link) ── */
+.v0-h { margin: 0 0 0.375rem; }
+.v0-line { margin: 0; line-height: 1.625; }
+.v0-edit { margin: 0.5rem 0 0; }
+.v0-link, .v0-mail { color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
+.v0-link:hover, .v0-link:focus-visible,
+.v0-mail:hover, .v0-mail:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+.v0-mail { color: var(--color-digital-black); }
+.v0-hr.divider { margin: 1.25rem 0; color: var(--color-graphite-200); }
+.v0-cart { margin-top: 1.25rem; }
+.v0-cart__hd { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.v0-cart__hd .v0-h { margin: 0; }
+
+/* ── Prototype switch (not part of the shop) — kit segment tabs, the last item of the page grid. It never covers or floats over
+   content (it sat fixed bottom left over the cards and the Warenkorb title): one column (phones, tablets) → in the page flow at the
+   end of the content, one block step below it; desktop → the foot of the paper pane, centred under the summary, its bottom on the
+   content's last line (label image). Deep links: #vorher · #variante-1 ── */
+.proto-switch { margin-top: 1.75rem; }
+@media (min-width: 48rem) { .proto-switch { margin-top: var(--space-10); } }
+.proto-switch__bar { width: max-content; max-width: 100%; padding: 0.25rem; gap: 0.25rem; box-shadow: var(--shadow-card); }
+.proto-switch .seg-tabs__tab { flex: 0 0 auto; padding: 0.5rem 0.875rem; font-size: 0.875rem; }
+.proto-switch .seg-tabs__tab:focus-visible { outline: none; color: var(--color-digital-black); background: var(--color-paper); }
+.proto-switch .seg-tabs__tab.is-active:focus-visible { background: var(--color-graphite-100); color: var(--color-teal); }
+@media (max-width: 22.5rem) {
+  .proto-switch .seg-tabs__tab { padding: 0.5rem 0.625rem; }
+}
+@media (min-width: 64rem) {
+  .chk-grid > .proto-switch { grid-row: 2; align-self: end; justify-self: center; position: relative; z-index: 1; margin: 0 0 var(--space-16); }   /* bottom = .chk-main's 4rem end */
+  .chk-grid > .chk-side { padding-bottom: calc(var(--space-16) + 2.875rem + var(--space-6)); }   /* the switch's zone (4rem + its 2.875rem bar + 1.5rem): the sticky summary stops above it, never under it */
+  [data-variant="0"] .chk-grid > .proto-switch { grid-column: 2; margin-right: calc(-1 * var(--chk-out)); }   /* centred on the visible paper */
+  /* v1: on the summary's text edge, sticky 1rem above the window's bottom edge — always in reach, only over empty paper:
+     pruefen.js unsticks it (data-unstick → it rests at the pane foot) when the window is too low to keep 1rem clear of the
+     summary's last line (also with the voucher open). At the page end it rests in the reserved zone under the summary */
+  [data-variant="1"] .chk-grid > .proto-switch { grid-column: pane; justify-self: start; position: sticky; bottom: var(--space-4); margin-left: var(--v1-pad); }   /* on the summary's text edge */
+  [data-variant="1"] .chk-grid > .proto-switch[data-unstick] { position: relative; }
+}

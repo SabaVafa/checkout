@@ -1,0 +1,13 @@
+# kit-check output (reports + screenshots), regenerate with kit-check.mjs
+_kit-check/
+_kit-check-v0/
+
+# local Claude Code permissions (personal)
+.claude/settings.local.json
+
+# Metzler UI Kit download: guidelines, component docs, kit tools and the asset library stay local.
+# Only what index.html loads at runtime is tracked.
+/metzler/*
+!/metzler/project/
+/metzler/project/*
+!/metzler/project/claude-code/
