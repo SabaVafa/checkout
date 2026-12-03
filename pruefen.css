@@ -393,7 +393,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
    Labels stand over full-width values in the kit .label style (0.8125rem / 600 — „13 px only for bold labels“), so the
    address keeps ≤ 2 lines at 390 px (value 17.4rem wide instead of 15.8rem beside „Adresse:“) and nothing is cut at 320 px */
 @container (max-width: 29.99rem) {
-  .chk-grp__bd { padding-left: 3.5rem; }
+  .chk-grp__bd { --chk-bd-in: 3.5rem; padding-left: var(--chk-bd-in); }
   .chk-card .chk-kv { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .chk-card .chk-kv dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-800); }
   .chk-card .chk-kv dd + dt { margin-top: var(--space-2); }
@@ -402,7 +402,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
    so labels and title share one left edge */
 @container (min-width: 30rem) {
   .chk-grp__t { padding-left: var(--space-4); }
-  .chk-grp__bd { padding: var(--space-4) var(--space-5) var(--space-4) 3.75rem; }
+  .chk-grp__bd { --chk-bd-in: 3.75rem; padding: var(--space-4) var(--space-5) var(--space-4) var(--chk-bd-in); }
 }
 
 /* ── Summary = the live „Bestellübersicht“ column (checked on the live shop, 2 Dec 2026): centred title over a hairline,
@@ -690,17 +690,9 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-legal .btn { min-height: 2.75rem; }   /* tap target */
 .chk-legal__frame { display: block; width: 100%; height: 60vh; border: 0; }
 
-/* 5 minimal checkout footer (Variante 1): policy links only — the shop footer stays on „Vorher“ */
-.chk-ft { display: none; }
-html[data-v="1"] .ft, html[data-v="1"] [data-metzler-footer] { display: none; }
-html[data-v="1"] .chk-ft { display: block; padding: var(--space-6) 0; border-top: 0.0625rem solid var(--color-graphite-200); background: var(--color-white); }
-.chk-ft__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
-.chk-ft__links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; font-size: 0.875rem; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
-.chk-ft__links a:hover, .chk-ft__links a:focus-visible { outline: none; color: var(--color-teal-600); }
-.chk-ft__copy { margin: var(--space-3) 0 0; font-size: 0.75rem; color: var(--color-graphite-700); }
-
-/* 6 payment and carrier logos in the review (the kit footer's tiles, on white: graphite hairline) */
-.chk-kv__logo { display: flex; align-items: center; gap: var(--space-2); }
+/* 6 payment and carrier logos in the review (the kit footer's tiles, on white: graphite hairline) — right after the value
+   (user's arrow), so every value still starts on one edge */
+.chk-kv__logo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem var(--space-2); }
 .chk-logo { display: inline-flex; margin: 0; padding: 0; }
 .chk-logo > span { display: block; width: 2.5rem; height: 1.5625rem; border-radius: var(--radius); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 
