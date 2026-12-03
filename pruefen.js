@@ -63,22 +63,97 @@
     }, wait);
   });
 
+  /* ── „Konfiguration ansehen“ on a configured product (cart drawer entry): shows or hides its breakdown. An opened box that ends
+     below the visible part (desktop: the scrolling product list; phones: the order bar) is scrolled up until the box and the
+     price line under it are in view — never so far that the toggle itself leaves the top (user: „scroll … to make the full
+     dropdown box visible“) ── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.ck-mini__cfg-toggle');
+    if (!btn) return;
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (panel._anim) { var run = panel._anim; panel._anim = null; run.cancel(); panel.style.overflow = ''; }
+    if (open) { panel.hidden = false; reveal(btn, panel); }   /* measured at the final height, scrolls while the box opens */
+    disclose(panel, open, scrollable);
+  });
+  /* height + fade in the page's one motion (0.28s, ease-out); the grid's row gap is part of it, so nothing below jumps */
+  var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  function disclose(panel, open, done) {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !panel.animate) { panel.hidden = !open; if (done) done(); return; }
+    panel.hidden = false;
+    var cs = getComputedStyle(panel), gap = parseFloat(getComputedStyle(panel.parentElement.parentElement).rowGap) || 0;
+    var full = { height: panel.offsetHeight + 'px', opacity: 1, marginTop: cs.marginTop, borderTopWidth: cs.borderTopWidth, borderBottomWidth: cs.borderBottomWidth };
+    var shut = { height: '0px', opacity: 0, marginTop: (parseFloat(cs.marginTop) - gap) + 'px', borderTopWidth: '0px', borderBottomWidth: '0px' };
+    panel.style.overflow = 'hidden';
+    var a = panel.animate(open ? [shut, full] : [full, shut], { duration: 280, easing: EASE });
+    panel._anim = a;
+    /* the promise, not the finish event: it settles even where no frame is painted (background tab); a cancelled run stays silent */
+    a.finished.then(function () {
+      if (panel._anim !== a) return;
+      panel._anim = null; panel.style.overflow = ''; if (!open) panel.hidden = true; if (done) done();
+    }, function () {});
+  }
+  function reveal(btn, panel) {
+    var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var price = panel.nextElementSibling && panel.nextElementSibling.classList.contains('ck-mini__price') ? panel.nextElementSibling : panel;
+    var end = price.getBoundingClientRect().bottom + rem;                    /* 1rem clear of the edge (and its shadow) */
+    var list = btn.closest('.ck-drawer__list');
+    var inList = list && list.scrollHeight > list.clientHeight + 1 && getComputedStyle(list).overflowY !== 'visible';
+    var box = inList ? list.getBoundingClientRect() : { top: 0, bottom: window.innerHeight - (document.querySelector('.chk-bar') && getComputedStyle(document.querySelector('.chk-bar')).display !== 'none' ? document.querySelector('.chk-bar').offsetHeight : 0) };
+    var over = end - box.bottom;
+    if (over <= 0) return;
+    var room = btn.getBoundingClientRect().top - box.top - (inList ? 0.5 * rem : 5 * rem);   /* the toggle stays in view */
+    var by = Math.min(over, Math.max(room, 0));
+    if (by <= 0) return;
+    (inList ? list : window).scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' });
+  }
+
+  /* ── desktop: the product list scrolls inside the pane past ~3 products, like the side cart's body — only then it is a Tab stop
+     (so the keyboard can scroll it), and the drawer's white fade shows over the bottom edge while more items sit below ── */
+  var cartList = document.querySelector('.chk-sum .ck-drawer__list');
+  function scrollable() {
+    if (!cartList) return;
+    cartList.classList.toggle('has-more', cartList.scrollTop + cartList.clientHeight < cartList.scrollHeight - 4);
+    cartList.classList.toggle('is-scrolled', cartList.scrollTop > 2);
+    if (cartList.scrollHeight > cartList.clientHeight + 1) {
+      cartList.tabIndex = 0;
+      cartList.setAttribute('aria-label', 'Ihre Artikel, scrollbar');
+    } else {
+      cartList.removeAttribute('tabindex');
+      cartList.removeAttribute('aria-label');
+    }
+  }
+  window.addEventListener('resize', scrollable);
+  if (cartList) cartList.addEventListener('scroll', scrollable, { passive: true });
+  scrollable();
+
   /* ── Gutschein (voucher panel of the cart prototype, .ck-voucher): the toggle opens the panel and focuses the field;
      demo code WILLKOMMEN10 = 10 % — shows the „Gutschein“ row and recalculates Gesamtsumme + USt.; a wrong code removes it ── */
   var ICON_INFO = '<svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg>';
   var ICON_X = '<svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  var BASE = 1088.99;   /* Gesamtsumme incl. 19 % USt., shipping free */
+  var BASE = 3393.99;   /* Gesamtsumme incl. 19 % USt., shipping free */
   var eur = function (n) { return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
   [].forEach.call(document.querySelectorAll('[data-voucher]'), function (wrap) {
     var toggle = wrap.querySelector('.chk-voucher__toggle');
     var field = wrap.querySelector('input');
     var apply = wrap.querySelector('.chk-voucher__apply');
     var msg = wrap.querySelector('.chk-voucher__msg');
-    var sum = wrap.closest('.chk-sum');
+    var scope = wrap.closest('.chk');   /* the voucher may sit in the summary pane or (phones) in the order bar */
     toggle.addEventListener('click', function () {
       var open = wrap.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open) setTimeout(function () { field.focus({ preventScroll: true }); }, 60);   /* ready to type */
+      /* the product list gives or takes the panel's final height in the same motion, so the fixed part never moves
+         (user: „opening the gutschein, the sticky section jumps“) */
+      var panel = wrap.querySelector('.chk-voucher__panel'), inner = wrap.querySelector('.chk-voucher__inner');
+      var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      var target = open ? inner.scrollHeight - parseFloat(getComputedStyle(inner).paddingTop) + 0.75 * rem : 0;   /* .is-open inner: 0.75rem top */
+      holdFit(340);
+      fitList(target - panel.offsetHeight, true);
     });
     field.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); apply.click(); }
@@ -99,17 +174,18 @@
           msg.className = 'chk-voucher__msg is-ok sr-only';
           msg.textContent = 'Gutschein ' + code + ' entfernt.';
           field.focus({ preventScroll: true });
+          fitSummary();
         });
         chips.appendChild(c);
       }
       var disc = Math.round(BASE * pct * 100) / 100;
       var total = Math.round((BASE - disc) * 100) / 100;
-      var row = sum.querySelector('.chk-sum__disc');
+      var row = scope.querySelector('.chk-sum__disc');
       row.hidden = !pct;
       row.querySelector('[data-disc-label]').textContent = pct ? 'Gutschein (' + code + ')' : 'Gutschein';
       row.querySelector('[data-disc]').textContent = '−' + eur(disc);
-      [].forEach.call(wrap.closest('.chk').querySelectorAll('[data-total]'), function (el) { el.textContent = eur(total); });   /* summary + order bar */
-      sum.querySelector('[data-tax]').textContent = eur(Math.round((total - total / 1.19) * 100) / 100);
+      [].forEach.call(scope.querySelectorAll('[data-total]'), function (el) { el.textContent = eur(total); });   /* summary + order bar */
+      scope.querySelector('[data-tax]').textContent = eur(Math.round((total - total / 1.19) * 100) / 100);
     }
     apply.addEventListener('click', function () {
       var code = (field.value || '').trim().toUpperCase();
@@ -125,6 +201,7 @@
         msg.innerHTML = '<span class="sr-only">Fehler: </span>' + (code ? 'Code ungültig. Bitte prüfen Sie die Schreibweise. Tipp: WILLKOMMEN10' : 'Bitte einen Code eingeben.');
         field.setAttribute('aria-invalid', 'true');
       }
+      fitSummary();   /* chip, Gutschein row or error line change the height: the summary still ends on the window bottom */
     });
   });
 
@@ -173,10 +250,12 @@
   var LEGAL = { agb: 'Allgemeine Geschäftsbedingungen', widerruf: 'Widerrufsrecht', versand: 'Zahlung und Versand', datenschutz: 'Datenschutz', impressum: 'Impressum', barrierefreiheit: 'Barrierefreiheit' };
   var sameShop = /(^|\.)edelstahl-tuerklingel\.de$/.test(location.hostname);
   var legalBack = null;
-  function closeLegal() {
-    var o = document.querySelector('.chk-legal');
+  function closeLegal(now) {
+    var o = document.querySelector('.chk-legal:not(.is-closing)');
     if (!o) return;
-    o.remove();
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (now === true || still) o.remove();
+    else { o.classList.add('is-closing'); setTimeout(function () { o.remove(); }, 180); }   /* backdrop and dialog fade out (CSS) */
     document.removeEventListener('keydown', legalKeys);
     if (legalBack) legalBack.focus({ preventScroll: true });
   }
@@ -190,7 +269,7 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
   function openLegal(a) {
-    closeLegal();
+    closeLegal(true);
     legalBack = a;
     var title = LEGAL[a.getAttribute('data-legal')] || a.textContent.trim();
     var o = document.createElement('div');
@@ -272,6 +351,27 @@
   }
   window.addEventListener('resize', barHeight);
 
+  /* ── phones: the summary's foot (Gutschein einlösen, Versandkosten, Gesamtsumme, USt.) sits in the sticky order bar above the
+     button (user, 3 Dec 2026), the top drop-down then lists the products only (as the live checkout); from 64rem it goes back
+     into the pane, right before the order button. One element moved, never copied, so the voucher keeps one state ── */
+  var foot = document.getElementById('sum-foot-v1');
+  var footHome = foot && foot.parentNode, footNext = foot && foot.nextElementSibling;
+  var barEl = document.querySelector('.chk-bar');
+  var phoneMq = window.matchMedia ? window.matchMedia('(max-width: 63.9375rem)') : null;
+  var lowMq = window.matchMedia ? window.matchMedia('(max-height: 37.5rem)') : null;   /* landscape phones: the bar would cover most of the screen */
+  function placeFoot() {
+    if (!foot || !barEl) return;
+    var inBar = !!(phoneMq && phoneMq.matches) && !(lowMq && lowMq.matches);
+    if (inBar && foot.parentNode !== barEl) barEl.insertBefore(foot, barEl.firstChild);
+    if (!inBar && foot.parentNode !== footHome) footHome.insertBefore(foot, footNext);   /* pane (desktop) or the top drop-down (low phones) */
+    barEl.classList.toggle('has-foot', inBar);
+    barHeight();
+  }
+  if (phoneMq && phoneMq.addEventListener) phoneMq.addEventListener('change', placeFoot);
+  if (lowMq && lowMq.addEventListener) lowMq.addEventListener('change', placeFoot);
+  placeFoot();
+  if ('ResizeObserver' in window && barEl) new ResizeObserver(function () { barHeight(); }).observe(barEl);   /* the bar grows with the voucher */
+
   function watchOrderButton() {
     barHeight();
     fitSummary();
@@ -280,7 +380,44 @@
 
   /* ── sticky-safe summary (desktop): the summary sticks at its CSS top (0 under the non-sticky checkout header); a window too low to show the whole box under that offset
      (large text, low laptop window, zoom) marks it data-unstick → it scrolls with the page, the order button is never cut off ── */
+  /* ── desktop: the summary fills the window like the side cart — the product list takes the height the rest leaves, so voucher,
+     totals and the order button sit on the window bottom (user: no blank space under them). „Ihre Vorteile“ was removed
+     (user), which leaves the list room for about 3 products on a 768px laptop (user: „the product list is not visible
+     enough“). At least 12rem for the list; a window too low for that falls back to fitSummary below ── */
+  /* `extra`: height the summary is about to gain (a panel opening, negative when closing); `animate`: the list follows in the
+     panel's own motion (0.28s, same curve) instead of jumping */
+  var deskMq = window.matchMedia ? window.matchMedia('(min-width: 64rem)') : null;
+  function fitList(extra, animate) {
+    if (!cartList) return;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var from = cartList.offsetHeight;
+    cartList.style.transition = 'none';
+    cartList.style.height = '';
+    cartList.style.maxHeight = '';
+    if (deskMq && deskMq.matches) {
+      var s = cartList.closest('.chk-sum');
+      var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      cartList.style.maxHeight = 'none';
+      cartList.style.height = '0px';
+      var h = Math.max(window.innerHeight - s.offsetHeight - (extra || 0), 12 * rem);
+      if (animate && !still) {
+        cartList.style.height = from + 'px';
+        void cartList.offsetHeight;   /* start from the current height */
+        cartList.style.transition = 'height 0.28s cubic-bezier(0.4, 0, 0.2, 1)';
+      }
+      cartList.style.height = h + 'px';
+    }
+    scrollable();
+  }
+  /* while a panel moves, the resize watchers wait (they would refit mid-motion); one refit after it */
+  var fitHold = 0;
+  function holdFit(ms) {
+    fitHold = Date.now() + ms;
+    setTimeout(fitSummary, ms + 20);
+  }
   function fitSummary() {
+    fitList();
+    barHeight();   /* phones: the order bar holds the voucher, so its height (= the room kept free at the page end) changes with it */
     [].forEach.call(document.querySelectorAll('.chk-sum'), function (s) {
       s.removeAttribute('data-unstick');
       s.style.top = '';
@@ -294,7 +431,7 @@
   var fitTimer = null;
   window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitSummary, 100); });
   if ('ResizeObserver' in window) {   /* the box grows with larger text or a narrower column */
-    var ro = new ResizeObserver(function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitSummary, 100); });
+    var ro = new ResizeObserver(function () { clearTimeout(fitTimer); if (Date.now() < fitHold) return; fitTimer = setTimeout(fitSummary, 100); });
     [].forEach.call(document.querySelectorAll('.chk-sum'), function (s) { ro.observe(s); });
   }
   if (oneCol && oneCol.addEventListener) oneCol.addEventListener('change', watchOrderButton);
