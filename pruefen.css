@@ -219,7 +219,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 }
 
 /* ── v1 „Ihre Artikel“ — what is being bought, next to the total (Shopify). One product tile (kit MiniCart item: 3.5rem white image,
-   0.875rem title, price; the quantity sits on the image), two places:
+   0.875rem title, „1 × price“), two places:
    · < 64rem: a strip in the band under „Bestellübersicht … total“ — in the first screen; it scrolls sideways and the next tile always
      peeks in. Opened, the summary reads like Shopify's: products, then voucher and sums.
    · from 64rem: the first block of the summary pane, under its title, as borderless rows (Shopify's right pane).
@@ -230,8 +230,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-peek__item:hover .chk-peek__name, .chk-peek__item:focus-visible .chk-peek__name { text-decoration: underline; text-underline-offset: 0.15em; }
 .chk-peek__media { position: relative; width: 3.5rem; height: 3.5rem; border: 0.0625rem solid var(--color-graphite-100); border-radius: var(--radius); background: var(--color-white); }
 .chk-peek__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.chk-peek__qty { position: absolute; top: -0.375rem; right: -0.375rem; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3125rem; border-radius: var(--radius-pill);
-  background: var(--color-graphite-700); color: var(--color-white); font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; text-align: center; font-variant-numeric: tabular-nums; }
+.chk-peek__qty { font-weight: 400; color: var(--color-graphite-700); }   /* „1 ×“ before the price (user: the badge on the image was unclear) */
 .chk-peek__body { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
 .chk-peek__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-900); }   /* the full name stays in the Warenkorb entry */
 .chk-peek__price { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -239,14 +238,14 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-peek, .chk-sum__items { display: none; }
 @media (max-width: 63.9375rem) {
   .chk-peek { display: block; max-width: 39rem; padding-bottom: var(--space-4); }
-  .chk-peek__list { display: flex; gap: var(--space-2); margin: 0 calc(-1 * var(--page-inset)) 0 0; padding: 0.375rem var(--page-inset) 0 0; list-style: none;
+  .chk-peek__list { display: flex; gap: var(--space-2); margin: 0 calc(-1 * var(--page-inset)) 0 0; padding: 0 var(--page-inset) 0 0; list-style: none;
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; contain: paint; }   /* runs to the window edge on the right, so the peeking tile is cut by the screen, not by the column · contain: paint — without it Chrome on phones widens the page by the off-screen tiles (320 → 337px) and the order bar loses its two-row fit */
   .chk-peek__list::-webkit-scrollbar { display: none; }
   .chk-peek__list > li { display: flex; flex: 0 0 min(17rem, calc(100% - 3rem)); scroll-snap-align: start; }
   .chk-peek__list > li:only-child { flex-basis: 100%; }
 }
 @media (min-width: 64rem) {   /* title hairline → 1rem → products → 1rem → hairline → voucher: the pane's 1rem block step */
-  [data-variant="1"] .chk-sum__items { display: grid; gap: var(--space-4); margin: 0 0 var(--space-4); padding: 0.375rem 0 var(--space-4); list-style: none; border-bottom: 0.0625rem solid var(--color-graphite-200); }
+  [data-variant="1"] .chk-sum__items { display: grid; gap: var(--space-4); margin: 0 0 var(--space-4); padding: 0 0 var(--space-4); list-style: none; border-bottom: 0.0625rem solid var(--color-graphite-200); }
   .chk-sum__items .chk-peek__item { padding: 0; border: 0; border-radius: 0; background: none; }   /* rows on the paper, not cards */
 }
 
@@ -447,21 +446,21 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-voucher__field input:focus + .chk-voucher__label { color: var(--color-teal); }
 .chk-voucher__field input[aria-invalid="true"] { border-color: var(--color-red); }
 .chk-voucher__field input[aria-invalid="true"] + .chk-voucher__label { color: var(--color-red); }
-.chk-voucher__apply { flex: none; }   /* kit .btn .btn-secondary (medium, 2.625rem) — hover / focus: the kit teal-100 fill */
+/* „Einlösen“ = the cart prototype's button (user: „cta must be consistent with the cart version“): solid digital black, white
+   bold 0.875rem, as tall as the field (2.75rem); a 1px transparent border clips the fill to the field's inner height. Hover /
+   focus: graphite-800 (kit: hover look, no ring) */
+.chk-voucher__apply { flex: none; box-sizing: border-box; height: 2.75rem; padding: 0 var(--space-5); border: 0.0625rem solid transparent; background-clip: padding-box; border-radius: var(--radius); background-color: var(--color-digital-black); color: var(--color-white); font: inherit; font-size: 0.875rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color 0.15s; }
+.chk-voucher__apply:hover, .chk-voucher__apply:focus-visible { outline: none; background-color: var(--color-graphite-800); }
 .chk-voucher__msg { margin: 0.5rem 0 0; font-size: 0.75rem; line-height: 1.4; }
 .chk-voucher__msg:empty { display: none; }
 .chk-voucher__msg.is-ok { color: var(--color-green); }
 .chk-voucher__msg.is-err { color: var(--color-red); }
 .chk-sum__disc > :last-child { font-weight: 700; color: var(--color-green); }
 .chk-sum__disc[hidden] { display: none; }
-/* free shipping in the Versandkosten row (user's choice: Shopify / Amazon — no box, no progress bar at the review step; the
-   bar belongs to the cart, where the threshold may not be reached yet): kit teal check + „Versandkostenfrei“, under it a
-   quiet caption on the value's edge */
-.chk-sum__ship { align-items: flex-start; }
-.chk-sum__shipval { display: grid; justify-items: end; gap: 0.125rem; text-align: right; }
+/* free shipping in the Versandkosten row (user's choice: Shopify / Amazon — no box, no progress bar, no caption at the review
+   step; the bar belongs to the cart, where the threshold may not be reached yet): kit teal check + „Versandkostenfrei“ */
 .chk-free svg { flex: none; width: 1rem; height: 1rem; }
 .chk-sum__ship .chk-free { display: inline-flex; align-items: center; gap: var(--space-1); }
-.chk-sum__note { font-size: 0.75rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); }
 @media (prefers-reduced-motion: reduce) {
   .chk-voucher__toggle svg, .chk-voucher__panel, .chk-voucher__inner, .chk-voucher__label { transition: none; }
 }
