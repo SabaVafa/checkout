@@ -687,14 +687,15 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-legal__x svg { width: 1.125rem; height: 1.125rem; }
 .chk-legal__x:hover, .chk-legal__x:focus-visible { outline: none; background: var(--color-graphite-100); }
 .chk-legal__proto { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-paper); font-size: 0.875rem; color: var(--color-graphite-700); }
+.chk-legal .btn { min-height: 2.75rem; }   /* tap target */
 .chk-legal__frame { display: block; width: 100%; height: 60vh; border: 0; }
 
 /* 5 minimal checkout footer (Variante 1): policy links only — the shop footer stays on „Vorher“ */
 .chk-ft { display: none; }
 html[data-v="1"] .ft, html[data-v="1"] [data-metzler-footer] { display: none; }
 html[data-v="1"] .chk-ft { display: block; padding: var(--space-6) 0; border-top: 0.0625rem solid var(--color-graphite-200); background: var(--color-white); }
-.chk-ft__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }
-.chk-ft__links a { display: inline-block; padding: 0.375rem 0; font-size: 0.875rem; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
+.chk-ft__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
+.chk-ft__links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; font-size: 0.875rem; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
 .chk-ft__links a:hover, .chk-ft__links a:focus-visible { outline: none; color: var(--color-teal-600); }
 .chk-ft__copy { margin: var(--space-3) 0 0; font-size: 0.75rem; color: var(--color-graphite-700); }
 
