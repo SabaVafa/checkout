@@ -26,7 +26,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
           --v1-main: 52rem; --v1-side: 25rem; --v1-pad: 3rem; --v1-gap: 4rem;
           --v1-pane: calc(var(--v1-side) + 2 * var(--v1-pad));
           --v1-cap: 6rem;
-          --v1-free: calc(100cqw - var(--v1-main) - var(--v1-pane));   /* margin + gap when the column is at 52rem (100cqw = window) */
+          --v1-free: calc(100% - var(--v1-main) - var(--v1-pane));   /* margin + gap when the column is at 52rem — 100% = the grid's own width (the window): a track percentage, so it can never disagree with the grid (100cqw did in one browser) */
           --v1-gx: clamp(var(--v1-gap), var(--v1-free) / 2, var(--v1-cap));
           --v1-px: max(0rem, var(--v1-free) / 2 - var(--v1-cap));   /* the pane's share of what is beyond the 6rem gap */
           --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] var(--v1-gx)
@@ -168,6 +168,10 @@ html[data-v="1"] [data-variant="1"] { display: block; }
      Line 1.25 (its glyph box ≈ 1.1em sits 0.0625rem inside): pulled up by that, so the text starts 2.5rem under the pane top;
      1.25rem from the text to its hairline (padding 1.25rem less the same 0.0625rem) */
   [data-variant="1"] .chk-side .chk-sum__title { display: block; height: auto; margin: -0.0625rem 0 var(--space-4); padding: 0 0 calc(var(--space-8) - 0.1875rem); line-height: 1.25; text-align: left; }   /* title text → hairline 2rem = pane top → title text */
+  /* its hairline meets the header divider (user: „gap between borders“): drawn from the pane's left edge to the window edge
+     (the section clips it), on the title's own 1px border line, which stays transparent so nothing below moves */
+  [data-variant="1"] .chk-side .chk-sum__title { position: relative; border-bottom-color: transparent; }
+  [data-variant="1"] .chk-side .chk-sum__title::after { content: ""; position: absolute; left: calc(-1 * var(--v1-pad)); right: -100vw; bottom: -0.0625rem; height: 0.0625rem; background: var(--color-graphite-200); }
   [data-variant="1"] .chk-side .chk-voucher__toggle { min-height: 1.75rem; }   /* as tall as the step markers */
   [data-variant="1"] .chk-side .chk-sum__hr { margin-top: var(--space-4); }   /* 1rem above = 1rem below the voucher row */
 }
@@ -565,7 +569,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-ci__media .nx-di__img { display: block; width: 100%; height: 100% !important; object-fit: contain; background: none; }   /* kit v2.50: fill images need height 100 % !important */
 .chk-ci__main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .chk-ci__head { display: flex; flex-direction: column; gap: var(--space-2); }
-.chk-ci__name { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: pretty; }
+.chk-ci__name { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: pretty; }
 .chk-ci__price, .chk-ci__specs { margin: 0; font-size: 0.875rem; line-height: 1.5; }
 .chk-ci__price > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-2); padding-block: 0.125rem; }   /* label left, price right; 0.5rem at least (one line in a 320px window) — narrower still, the price wraps under its label, right-aligned */
 .chk-ci__price dt { color: var(--color-graphite-700); white-space: nowrap; }
@@ -575,7 +579,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-ci__specs dd { margin: 0; min-width: 0; font-weight: 600; color: var(--color-graphite-900); overflow-wrap: anywhere; hyphens: auto; font-variant-numeric: tabular-nums; }
 .chk-ci__sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: var(--space-1) var(--space-4); margin: 0; padding-top: var(--space-4); border-top: 0.0625rem solid var(--color-graphite-300); }
 .chk-ci__sum-label { font-size: 0.875rem; font-weight: 700; color: var(--color-digital-black); }
-.chk-ci__total { font-size: 1.125rem; font-weight: 700; color: var(--color-digital-black); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chk-ci__total { font-size: 1rem; font-weight: 700; color: var(--color-digital-black); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @container (min-width: 44rem) {   /* wide card (from 1366 px): the prototype's desktop entry — price box beside name and specs */
   .chk-ci { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-5); }
   .chk-ci__media { width: 6.5rem; height: 6.5rem; }
@@ -593,7 +597,6 @@ html[data-v="1"] [data-variant="1"] { display: block; }
   .chk-ci__main { display: contents; }
   .chk-ci__main > * { grid-column: 1 / -1; }
   .chk-ci__main > .chk-ci__head { grid-column: 2; grid-row: 1; }
-  .chk-ci__name, .chk-ci__total { font-size: 1rem; }
   .chk-ci__specs > div { grid-template-columns: 6.125rem minmax(0, 1fr); column-gap: var(--space-2); }   /* „Artikelnummer:“ fits, „Anthrazitgrau“ keeps one line at 320px */
 }
 @container (max-width: 16rem) {   /* very narrow card (window under 18rem, e.g. a side pane): image on top, every line full width, spec labels over values */
