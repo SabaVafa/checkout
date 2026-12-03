@@ -247,9 +247,27 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 }
 
 /* ── Lieferadresse closed: its header says whether it matches the Rechnungsadresse (Shopify „Same as shipping address“), so the
-   closed group still answers „where does it go?“; pruefen.js shows the address itself when the two differ ── */
-.chk-grp__note { display: block; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); overflow-wrap: break-word; }
+   closed group still answers „where does it go?“; pruefen.js shows the address itself when the two differ.
+   The note stays on the title line, so every group head keeps one height (2.75rem): „Gleich wie Rechnungsadresse“ on wide cards,
+   „wie oben“ on phone cards (the Rechnungsadresse is the group right above; screen readers still get the full sentence);
+   a longer text (the differing address) ends in „…“ ── */
+.chk-grp__t--note { display: flex; align-items: baseline; gap: var(--space-2); }
+.chk-grp__tt { flex: 0 0 auto; max-width: 100%; }
+.chk-grp__note { flex: 0 1 auto; min-width: 0; overflow: hidden; font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); white-space: nowrap; text-overflow: ellipsis; }
+.chk-grp__note-s { display: none; }
 .chk-grp.is-open .chk-grp__note { display: none; }   /* open: the address itself is right below */
+@container (max-width: 26.99rem) {
+  .chk-grp__note-l { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }   /* sr-only */
+  .chk-grp__note-s { display: inline; }
+}
+/* one head height on every card: narrow phone cards (window under ~375px) set the titles at 1rem, so „Versandart & Zahlungsart“
+   keeps one line at 360px; on the narrowest (320px window) it needs two lines at any readable size — there every head gets that
+   two-line height and the Lieferadresse note sits under its title */
+@container (max-width: 20.49rem) { .chk-grp__t { font-size: 1rem; } }
+@container (max-width: 18.74rem) {
+  .chk-grp__hd { min-height: 3.625rem; }
+  .chk-grp__t--note { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
+}
 /* the entry a tile jumped to: one teal-50 flash so the eye finds it, then it fades */
 .chk-ci { scroll-margin-top: 5rem; transition: background-color 0.8s ease, box-shadow 0.8s ease; }   /* kit v2.51: jump targets clear a sticky header */
 .chk-ci:focus { outline: none; }
