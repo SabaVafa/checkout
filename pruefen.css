@@ -14,20 +14,16 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
      4  „side paddings must be consistent“: the white left of the content column = the gap to the pane, always equal —
         a fixed kit step (4rem; ≤ 75rem 2.5rem) while the content column grows to fill the white pane
      5  no huge empty white on one side: the content column stops at a readable 52rem (the review card's label | value grid:
-        about 75 characters per value line); from there the extra width goes equally to the left margin and the gap, up to a
-        6rem gap. Big screens are anchored to the right (user's choice, 3 Dec 2026 — not a wide gap, not empty paper, not a
-        grown page): content and summary keep their size and stay together at the right, the pane flush with the window
-        edge, and all spare width is white on the left
+        about 75 characters per value line); from there the extra width goes equally to the left margin and the gap, so the
+        column sits centred in the white area on every width (user, 3 Dec 2026: „the gray side section must anchor right
+        with consistent padding“ — the pane keeps its width, flush right, equal padding inside, no empty paper)
      6  very wide windows (from 120rem = 1920 px): the summary grows with the window from 25rem to 28rem (at 150rem = 2400 px)
-   Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap (gap … 6rem) | paper pane ── */
+   Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap minmax(gap, 1fr) | paper pane ── */
 @media (min-width: 64rem) {
   :root { --chk-side: 25rem; --chk-gap: 3.5rem;
           --v1-main: 52rem; --v1-side: 25rem; --v1-pad: 3rem; --v1-gap: 4rem;
           --v1-pane: calc(var(--v1-side) + 2 * var(--v1-pad));
-          --v1-cap: 6rem;
-          --v1-free: calc(100% - var(--v1-main) - var(--v1-pane));   /* margin + gap when the column is at 52rem — 100% = the grid's own width (the window): a track percentage, so it can never disagree with the grid (100cqw did in one browser) */
-          --v1-gx: clamp(var(--v1-gap), var(--v1-free) / 2, var(--v1-cap));
-          --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] var(--v1-gx)
+          --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] minmax(var(--v1-gap), 1fr)
                      [pane-start] var(--v1-pane) [pane-end]; }
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2.5rem; --v1-gap: 2.5rem; } }
@@ -458,14 +454,14 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-voucher__msg.is-err { color: var(--color-red); }
 .chk-sum__disc > :last-child { font-weight: 700; color: var(--color-green); }
 .chk-sum__disc[hidden] { display: none; }
-/* free-shipping progress from the cart prototype (Cross-sell/Warenkorb, .ck-shipalert), right under the cost lines: kit compact
-   flat alert — 1.875rem icon box with the 1.125rem kit icon, title body-sm 0.875rem (kit v2.39) in proportion to it; green and a
-   full track once free shipping is reached (ab 99 € DE + AT — always, for this cart) */
-.chk-shipalert { margin-top: var(--space-2); }
-.chk-shipalert.is-reached { --a: var(--color-green); --a-title: color-mix(in srgb, var(--color-green) 72%, black); }
-.chk-shipalert .alert__title { font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
-.chk-shipalert__track { height: 0.3125rem; margin-top: 0.375rem; border-radius: var(--radius-pill); background: var(--a-chip); overflow: hidden; }
-.chk-shipalert__fill { width: 100%; height: 100%; border-radius: var(--radius-pill); background: var(--a); }   /* the kit row's display: flex would otherwise beat [hidden] */
+/* free shipping in the Versandkosten row (user's choice: Shopify / Amazon — no box, no progress bar at the review step; the
+   bar belongs to the cart, where the threshold may not be reached yet): kit teal check + „Versandkostenfrei“, under it a
+   quiet caption on the value's edge */
+.chk-sum__ship { align-items: flex-start; }
+.chk-sum__shipval { display: grid; justify-items: end; gap: 0.125rem; text-align: right; }
+.chk-free svg { flex: none; width: 1rem; height: 1rem; }
+.chk-sum__ship .chk-free { display: inline-flex; align-items: center; gap: var(--space-1); }
+.chk-sum__note { font-size: 0.75rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); }
 @media (prefers-reduced-motion: reduce) {
   .chk-voucher__toggle svg, .chk-voucher__panel, .chk-voucher__inner, .chk-voucher__label { transition: none; }
 }
