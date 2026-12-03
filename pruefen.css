@@ -15,12 +15,10 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
         a fixed kit step (4rem; ≤ 75rem 2.5rem) while the content column grows to fill the white pane
      5  no huge empty white on one side: the content column stops at a readable 52rem (the review card's label | value grid:
         about 75 characters per value line); from there the extra width goes equally to the left margin and the gap, up to a
-        6rem gap; beyond that the rest is white on the left. The pane keeps its width: no empty paper beside the summary
-        (user: „huge gap“, twice — neither a wide gap nor empty paper)
-     6  big screens grow the page (user's choice, 3 Dec 2026): from 90rem (1440 px) the root size scales smoothly from 16 px
-        to 20 px at 2560 px, so text, columns, gaps and the summary grow together like a gentle zoom; from 1920 px to 2560 px
-        the column also widens from 52rem to 56rem and the summary from 25rem to 28rem (window-based, so the grown rem does not
-        slow them down)
+        6rem gap. Big screens are anchored to the right (user's choice, 3 Dec 2026 — not a wide gap, not empty paper, not a
+        grown page): content and summary keep their size and stay together at the right, the pane flush with the window
+        edge, and all spare width is white on the left
+     6  very wide windows (from 120rem = 1920 px): the summary grows with the window from 25rem to 28rem (at 150rem = 2400 px)
    Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap (gap … 6rem) | paper pane ── */
 @media (min-width: 64rem) {
   :root { --chk-side: 25rem; --chk-gap: 3.5rem;
@@ -33,8 +31,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
                      [pane-start] var(--v1-pane) [pane-end]; }
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2.5rem; --v1-gap: 2.5rem; } }
-@media (min-width: 90rem) { html[data-v="1"] { font-size: clamp(1rem, 1rem + (100vw - 90rem) / 280, 1.25rem); } }   /* 16 px at 1440 → 20 px at 2560 (+4 px over 1120 px); media-query rem stay 16 px */
-@media (min-width: 120rem) { :root { --v1-main: clamp(52rem, 52rem + (100vw - 1920px) / 8, 56rem); --v1-side: clamp(25rem, 25rem + (100vw - 1920px) / 10, 28rem); } }   /* the window beyond 1920 px in px: the rem here are already the grown root size */
+@media (min-width: 120rem) { :root { --v1-side: clamp(25rem, 25rem + (100vw - 120rem) / 10, 28rem); } }
 
 /* ── Checkout header (prototype element — not in the kit yet, proposed „Checkout header“): the live checkout and guideline 90 § 11
    („Keep the checkout header minimal, with no mega menu“) — logo + the way back to the cart; no trust bar, search, menu or icons.
