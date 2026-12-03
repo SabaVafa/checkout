@@ -16,7 +16,7 @@
   </script>
   <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
   <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
-  <link rel="stylesheet" href="pruefen.css?v=24">
+  <link rel="stylesheet" href="pruefen.css?v=26">
 </head>
 <body>
   <header class="chk-hdr">
@@ -186,7 +186,7 @@
               <section class="chk-grp" aria-labelledby="v1-ship-t">
                 <div class="chk-grp__hd">
                   <a class="chk-pen" href="?v=1&amp;schritt=adresse" data-goto="adresse" aria-label="Lieferadresse bearbeiten"><svg aria-hidden="true" data-icon="NAV-25-bearbeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 5.75l3.5 3.5"/><path d="M4.5 19.5l.85-4.1 10.6-10.6a2 2 0 0 1 2.8 0l.45.45a2 2 0 0 1 0 2.8L8.6 18.65z"/></svg></a>
-                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-ship-t" aria-expanded="false" aria-controls="v1-ship-b" data-acc><span class="chk-grp__t">Liefer&shy;adresse</span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
+                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-ship-t" aria-expanded="false" aria-controls="v1-ship-b" data-acc><span class="chk-grp__t">Liefer&shy;adresse<span class="chk-grp__note" data-same-as="v1-bill-b" data-own="v1-ship-b">Gleich wie Rechnungsadresse</span></span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
                 </div>
                 <div class="fza-body" id="v1-ship-b" inert>
                   <div class="fza-body-inner">
@@ -272,6 +272,10 @@
           <div class="chk-sumpanel" id="sum-panel-v1">
           <aside class="nx-csum chk-sum" aria-labelledby="sum-v1">
             <h2 class="h4 chk-sum__title" id="sum-v1">Bestellübersicht</h2>
+            <ul class="chk-sum__items" aria-label="Ihre Artikel (2) – zum Artikel im Warenkorb">
+              <li><a class="chk-peek__item" href="#v1-ci-1" data-peek><span class="chk-peek__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864"><span class="chk-peek__qty"><span class="sr-only">Anzahl: </span>1</span></span><span class="chk-peek__body"><span class="chk-peek__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</span><span class="chk-peek__price"><span><span class="sr-only">Zwischensumme: </span>999,00&nbsp;€</span><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></span></a></li>
+              <li><a class="chk-peek__item" href="#v1-ci-2" data-peek><span class="chk-peek__media"><img src="products/siebert-default-160.webp" alt="" width="160" height="160"><span class="chk-peek__qty"><span class="sr-only">Anzahl: </span>1</span></span><span class="chk-peek__body"><span class="chk-peek__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</span><span class="chk-peek__price"><span><span class="sr-only">Zwischensumme: </span>89,99&nbsp;€</span><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></span></a></li>
+            </ul>
             <div class="chk-voucher" data-voucher>
               <button type="button" class="chk-voucher__toggle" aria-expanded="false" aria-controls="vch-panel-v1">Gutschein einlösen<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
               <div class="chk-voucher__panel" id="vch-panel-v1">
@@ -288,6 +292,7 @@
               </div>
             </div>
             <hr class="nx-csum__hr chk-sum__hr">
+            <div class="nx-csum__row chk-sum__line"><span>Zwischensumme (2&nbsp;Artikel)</span><span>1.088,99&nbsp;€</span></div>
             <div class="nx-csum__row chk-sum__line"><span><a class="nx-link" href="https://edelstahl-tuerklingel.de/zahlung-und-versand" target="_blank" rel="noopener">Versandkosten</a></span><span class="chk-free">Versandkostenfrei</span></div>
             <div class="nx-csum__row chk-sum__line chk-sum__disc" hidden><span data-disc-label>Gutschein</span><span data-disc>−0,00&nbsp;€</span></div>
             <div class="alert alert--flat alert--compact chk-shipalert is-reached" role="note"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="USP-03-lieferung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.97 3.99) scale(0.7042)" stroke-width="2.13"><path d="M4 18.56H2.17A1.42 1.42 0 0 1 .75 17.15V2.16A1.41 1.41 0 0 1 2.17.75h13.31a1.41 1.41 0 0 1 1.41 1.41v2.55h3.38c.38 0 .74.15 1 .41l6.04 6.04c.27.27.42.63.42 1v4.97a1.41 1.41 0 0 1-1.42 1.41h-1.2"/><path d="M16.89 4.71v8.02M10.89 18.56h7.33M20.1 10.4c.7.75 1.85 1.72 3.5 2.25 1.45.46 2.8.4 3.6.25"/><circle cx="7.44" cy="18.56" r="3.45"/><circle cx="21.67" cy="18.56" r="3.45"/></g></svg></span><div class="alert__body"><p class="alert__title">Gratis Versand (DE + AT)</p><div class="chk-shipalert__track" aria-hidden="true"><div class="chk-shipalert__fill"></div></div></div></div>
@@ -327,6 +332,6 @@
   </script>
   <div data-metzler-footer></div>
   <script src="metzler/project/claude-code/bundle.js"></script>
-  <script src="pruefen.js?v=24"></script>
+  <script src="pruefen.js?v=26"></script>
 </body>
 </html>

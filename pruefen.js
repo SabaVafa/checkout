@@ -45,6 +45,13 @@
     if (open) body.removeAttribute('inert'); else body.setAttribute('inert', '');
   });
 
+  /* ── closed Lieferadresse: „Gleich wie Rechnungsadresse“ when both address blocks match; otherwise its own address line ── */
+  [].forEach.call(document.querySelectorAll('.chk-grp__note[data-same-as]'), function (note) {
+    var text = function (id) { var dd = document.querySelector('#' + id + ' dd'); return dd ? dd.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var own = text(note.getAttribute('data-own'));
+    if (own && own !== text(note.getAttribute('data-same-as'))) note.textContent = own;
+  });
+
   /* ── v1 phones / tablets (< 64rem): Shopify-style summary band — „Bestellübersicht ⌄ … Gesamtsumme“ unfolds the summary.
      Disclosure: button + aria-expanded + aria-controls; the closed panel is inert (CSS also hides it after the motion).
      From 64rem the summary is always shown (sticky pane): never inert there ── */
@@ -214,9 +221,13 @@
   function fitSummary() {
     [].forEach.call(document.querySelectorAll('.chk-sum'), function (s) {
       s.removeAttribute('data-unstick');
+      s.style.top = '';
       var cs = getComputedStyle(s);
       var tooLow = cs.position === 'sticky' && s.offsetHeight + (parseFloat(cs.top) || 0) > window.innerHeight;
-      if (tooLow) s.setAttribute('data-unstick', '');
+      /* v1 (products in the pane): a box taller than the window scrolls with the page until its last line is in view, then sticks
+         there (negative top) — the order button stays reachable; Vorher keeps the live behaviour (scrolls with the page) */
+      if (tooLow && s.closest('[data-variant="1"]')) s.style.top = (window.innerHeight - s.offsetHeight) + 'px';
+      else if (tooLow) s.setAttribute('data-unstick', '');
       /* the sticky prototype switch (v1 desktop) stays only where it keeps 1rem clear of the summary's last line */
       var sw = s.closest('.chk').querySelector('.proto-switch');
       if (!sw) return;
