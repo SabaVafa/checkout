@@ -21,13 +21,13 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap minmax(gap, 1fr) | paper pane ── */
 @media (min-width: 64rem) {
   :root { --chk-side: 25rem; --chk-gap: 3.5rem;
-          --v1-main: 52rem; --v1-side: 25rem; --v1-pad: 3rem; --v1-gap: 4rem;
+          --v1-main: 52rem; --v1-side: 30rem; --v1-pad: 3rem; --v1-gap: 4rem;
           --v1-pane: calc(var(--v1-side) + 2 * var(--v1-pad));
           --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] minmax(var(--v1-gap), 1fr)
                      [pane-start] var(--v1-pane) [pane-end]; }
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2.5rem; --v1-gap: 2.5rem; } }
-@media (min-width: 120rem) { :root { --v1-side: clamp(25rem, 25rem + (100vw - 120rem) / 10, 28rem); } }
+@media (min-width: 120rem) { :root { --v1-side: clamp(30rem, 30rem + (100vw - 120rem) / 10, 32rem); } }
 
 /* ── Checkout header (prototype element — not in the kit yet, proposed „Checkout header“): the live checkout and guideline 90 § 11
    („Keep the checkout header minimal, with no mega menu“) — logo + the way back to the cart; no trust bar, search, menu or icons.
@@ -59,9 +59,6 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   .chk-hdr__long { display: inline; }
   .chk-hdr__short { display: none; }
   /* Vorher = the live header, unchanged: „Zurück zum Warenkorb“ left, logo centred on the page */
-  html[data-v="0"] .chk-hdr__row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  html[data-v="0"] .chk-hdr__logo { grid-column: 2; }
-  html[data-v="0"] .chk-hdr .nx-cart__back { grid-column: 1; justify-self: start; }
 }
 /* desktop v1 (Shopify): no header strip — the logo row is the top of the white left pane: 2.5rem from the window top (Shopify 40 px),
    on the main column: logo on its left edge (balances the way back on its right edge, = the cards' edges). No hairline; the paper
@@ -76,10 +73,6 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   html[data-v="1"] .chk-hdr__logo, html[data-v="1"] .chk-hdr .nx-cart__back { grid-column: main; }
 }
 
-/* ── Variant switch: only the chosen variant is shown (set in <head> before first paint) ── */
-[data-variant] { display: none; }
-html[data-v="0"] [data-variant="0"],
-html[data-v="1"] [data-variant="1"] { display: block; }
 
 /* ── Vertical rhythm (kit v2.36 / v2.41, 4 px spacing tokens) — one system for the whole page:
    page head → content       phones space-5 (1.25rem) · from 48rem space-8 (2rem)   kit: content 2rem under the page head, phones 1.25rem
@@ -118,7 +111,6 @@ html[data-v="1"] [data-variant="1"] { display: block; }
   /* the content fills its column (no 50rem cap): the white gutter before the paper is always one column gap, on every width
      (was 3.5rem at 1440 but 12.5rem at 1920). The 100rem container caps the column at 59rem */
   .chk-top, .chk-main { grid-column: 1; }
-  [data-variant="0"] .chk-top, [data-variant="0"] .chk-main { max-width: 50rem; }   /* Vorher keeps its earlier column */
   .chk-top { padding-top: 2.5rem; }
   .chk-main { padding-bottom: 4rem; }
   .chk-grid > .chk-side { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; position: relative; margin-top: 0; background: var(--color-paper); }
@@ -235,7 +227,7 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-peek__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-900); }   /* the full name stays in the Warenkorb entry */
 .chk-peek__price { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: 0.875rem; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chk-peek__price svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-teal); transform: rotate(90deg); }   /* „down to the entry“ — the page's chevron, teal like every disclosure */
-.chk-peek, .chk-sum__items { display: none; }
+.chk-peek { display: none; }
 @media (max-width: 63.9375rem) {
   .chk-peek { display: block; max-width: 39rem; padding-bottom: var(--space-4); }
   .chk-peek__list { display: flex; gap: var(--space-2); margin: 0 calc(-1 * var(--page-inset)) 0 0; padding: 0 var(--page-inset) 0 0; list-style: none;
@@ -243,10 +235,6 @@ html[data-v="1"] [data-variant="1"] { display: block; }
   .chk-peek__list::-webkit-scrollbar { display: none; }
   .chk-peek__list > li { display: flex; flex: 0 0 min(17rem, calc(100% - 3rem)); scroll-snap-align: start; }
   .chk-peek__list > li:only-child { flex-basis: 100%; }
-}
-@media (min-width: 64rem) {   /* title hairline → 1rem → products → 1rem → hairline → voucher: the pane's 1rem block step */
-  [data-variant="1"] .chk-sum__items { display: grid; gap: var(--space-4); margin: 0 0 var(--space-4); padding: 0 0 var(--space-4); list-style: none; border-bottom: 0.0625rem solid var(--color-graphite-200); }
-  .chk-sum__items .chk-peek__item { padding: 0; border: 0; border-radius: 0; background: none; }   /* rows on the paper, not cards */
 }
 
 /* ── Lieferadresse closed: its header says whether it matches the Rechnungsadresse (Shopify „Same as shipping address“), so the
@@ -271,11 +259,6 @@ html[data-v="1"] [data-variant="1"] { display: block; }
   .chk-grp__hd { min-height: 3.625rem; }
   .chk-grp__t--note { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
 }
-/* the entry a tile jumped to: one teal-50 flash so the eye finds it, then it fades */
-.chk-ci { scroll-margin-top: 5rem; transition: background-color 0.8s ease, box-shadow 0.8s ease; }   /* kit v2.51: jump targets clear a sticky header */
-.chk-ci:focus { outline: none; }
-.chk-ci.is-peeked { background: var(--color-teal-50); box-shadow: 0 0 0 var(--space-2) var(--color-teal-50); transition: none; }
-@media (prefers-reduced-motion: reduce) { .chk-peek__item, .chk-ci { transition: none; } }
 
 /* ── Step bar (kit v2.49): same 3 steps on every checkout screen, earlier steps ticked + linked back ── */
 .chk-steps { margin: 0 0 var(--space-5); }   /* page head → content: phones 1.25rem … */
@@ -339,15 +322,18 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 /* ── v1: one card, three groups (Liefer-, Rechnungsadresse, Versandart & Zahlungsart) as kit accordion rows ──
    The card sits in columns of different width (phone, one column ≤ 39rem, desktop 32–39rem), so its parts
    adapt to the card (container queries), not to the screen */
-.chk-card { container-type: inline-size; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); overflow: hidden; }
-.chk-grp + .chk-grp { border-top: 0.0625rem solid var(--color-graphite-200); }
+/* each group is its own card with air between them (was one card with hairlines — read as cramped, 3 Dec 2026);
+   .chk-card stays the shared grid, so the label column still lines up across the three cards */
+.chk-card { container-type: inline-size; row-gap: var(--space-3); }
+@media (min-width: 48rem) { .chk-card { row-gap: var(--space-4); } }
+.chk-grp { border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); overflow: hidden; }
 /* title row = paper band (kit v2.29 card language): pencil left, toggle (title | chevron cell) right — two separate 2.75rem targets,
    each icon in its own 2.75rem cell behind a hairline, so the row reads pencil | title | chevron; DOM order = visual order */
 .chk-grp__hd { display: flex; align-items: stretch; background: var(--color-paper); }
 .chk-grp.is-open .chk-grp__hd { box-shadow: 0 0.0625rem 0 var(--color-graphite-200); }
 /* one heading level for the peer sections (Liefer-, Rechnungsadresse, Versandart & Zahlungsart, Warenkorb, Bestellübersicht):
    kit h4, 1.125rem / 700 — the kit's size for block heads and accordion summaries (v2.47); was 16 · 18 · 20 px */
-.chk-grp__h { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 1.25; }
+.chk-grp__h { display: flex; flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 1.25; }   /* flex: the toggle fills the band's full height, so title and chevron centre on the pencil */
 .chk-grp__tg { display: flex; align-items: stretch; width: 100%; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; color: var(--color-digital-black); cursor: pointer; transition: color 0.18s, background-color 0.18s; }
 /* a title too long for one line (320 px, large text) wraps into two even lines („Versandart &“ / „Zahlungsart“); the band grows,
    both icons stay centred in their cells — never cut, never under an icon */
@@ -396,13 +382,17 @@ html[data-v="1"] [data-variant="1"] { display: block; }
   .chk-grp__bd { --chk-bd-in: 3.5rem; padding-left: var(--chk-bd-in); }
   .chk-card .chk-kv { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .chk-card .chk-kv dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-800); }
-  .chk-card .chk-kv dd + dt { margin-top: var(--space-2); }
+  .chk-grp__bd { padding-block: var(--space-4); }
+  .chk-card .chk-kv dd + dt { margin-top: var(--space-3); }
 }
-/* roomy card (≥ 30rem): kit inset 1rem / 1.25rem, and the body starts on the title line (pencil cell 2.75rem incl. hairline + 1rem),
-   so labels and title share one left edge */
+/* roomy card (≥ 30rem): taller title band (3.5rem, square icon cells), body inset 1.5rem, rows 0.75rem apart and 1.5rem between
+   label and value; the body starts on the title line (icon cell 3.5rem + 1.25rem), so labels and title share one left edge */
 @container (min-width: 30rem) {
-  .chk-grp__t { padding-left: var(--space-4); }
-  .chk-grp__bd { --chk-bd-in: 3.75rem; padding: var(--space-4) var(--space-5) var(--space-4) var(--chk-bd-in); }
+  .chk-grp__hd { min-height: 3.5rem; }
+  .chk-pen, .chk-grp .fza-icon { width: 3.5rem; }
+  .chk-grp__t { padding-left: var(--space-5); }
+  .chk-grp__bd { --chk-bd-in: 4.75rem; padding: var(--space-5) var(--space-6) var(--space-6) var(--chk-bd-in); }
+  .chk-card .chk-kv { gap: var(--space-3) var(--space-6); }
 }
 
 /* ── Summary = the live „Bestellübersicht“ column (checked on the live shop, 2 Dec 2026): centred title over a hairline,
@@ -542,62 +532,35 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 .chk-kv--sm { font-size: 0.875rem; line-height: 1.5; }
 .chk-kv__sum { font-weight: 700; }
 
-/* ── Warenkorb (v1) = the fourth review group: the group frame is the review pattern (paper band, pencil cell, title on the
-   title edge, chevron, collapsible — user: „no consistency! …“); its BODY is the item row of the team's cart prototype
-   (Cross-sell/Warenkorb, .ck-item — user: „consistent with the warenkorb prototype as much as possible“), on kit tokens:
-     image      white tile, graphite-100 hairline, radius-lg, the default packshot contained (no crop)
-     name       h4 1.125rem / 700, line 1.3 (phones 1rem) — plain text here: the review step does not leave the checkout
-     price box  right of the specs: Stückpreis / Anzahl rows at 0.875rem, labels graphite-700, values 700 tabular,
-                „Stückpreis“ on the „Artikelnummer“ line
-     specs      one list, label column 7rem, 0.875rem: labels regular graphite-700, values 600 graphite-900
-     total      own row closing the item: hairline graphite-300, right-aligned „Zwischensumme:“ 0.875rem / 700 + amount h4
-     rows       1.5rem apart with a graphite-100 hairline (phones 1rem)
-   Not mirrored (review step, editing via the pencil): „Ändern“ / „Entfernen“, the quantity stepper, hover tints.
-   Three steps by card width, like the prototype's three steps by window: wide ≥ 44rem (104 px image, price box beside),
-   medium (80 px image, price box under the name), phones < 30rem (64 px image beside name + prices, the rest full width) ── */
-.chk-ci-list { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
-.chk-ci { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-.chk-ci + .chk-ci { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 0.0625rem solid var(--color-graphite-100); }
-.chk-ci__media { display: block; width: 5rem; height: 5rem; overflow: hidden; background: var(--color-white); border: 0.0625rem solid var(--color-graphite-100); border-radius: var(--radius-lg); }
-.chk-ci__media .nx-di__img { display: block; width: 100%; height: 100% !important; object-fit: contain; background: none; }   /* kit v2.50: fill images need height 100 % !important */
-.chk-ci__main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-.chk-ci__head { display: flex; flex-direction: column; gap: var(--space-2); }
-.chk-ci__name { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: pretty; }
-.chk-ci__price, .chk-ci__specs { margin: 0; font-size: 0.875rem; line-height: 1.5; }
-.chk-ci__price > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-2); padding-block: 0.125rem; }   /* label left, price right; 0.5rem at least (one line in a 320px window) — narrower still, the price wraps under its label, right-aligned */
-.chk-ci__price dt { color: var(--color-graphite-700); white-space: nowrap; }
-.chk-ci__price dd { margin: 0 0 0 auto; font-weight: 700; color: var(--color-digital-black); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.chk-ci__specs > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-3); padding-block: 0.125rem; }
-.chk-ci__specs dt { font-weight: 400; color: var(--color-graphite-700); }
-.chk-ci__specs dd { margin: 0; min-width: 0; font-weight: 600; color: var(--color-graphite-900); overflow-wrap: anywhere; hyphens: auto; font-variant-numeric: tabular-nums; }
-.chk-ci__sum { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: var(--space-1) var(--space-4); margin: 0; padding-top: var(--space-4); border-top: 0.0625rem solid var(--color-graphite-300); }
-.chk-ci__sum-label { font-size: 0.875rem; font-weight: 700; color: var(--color-digital-black); }
-.chk-ci__total { font-size: 1rem; font-weight: 700; color: var(--color-digital-black); font-variant-numeric: tabular-nums; white-space: nowrap; }
-@container (min-width: 44rem) {   /* wide card (from 1366 px): the prototype's desktop entry — price box beside name and specs */
-  .chk-ci { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-5); }
-  .chk-ci__media { width: 6.5rem; height: 6.5rem; }
-  .chk-ci__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-5); align-items: start; }
-  .chk-ci__head { display: contents; }
-  .chk-ci__name { grid-column: 1 / -1; grid-row: 1; }   /* the name spans the price column too (row 1 is free there): one line where it fits, not stacked */
-  .chk-ci__price { grid-column: 2; grid-row: 2; min-width: 12.5rem; }
-  .chk-ci__specs { grid-column: 1; grid-row: 2; }
-  .chk-ci__sum { grid-column: 1 / -1; }
-}
-@container (max-width: 29.99rem) {   /* phones: the prototype's compact entry, on the card's text edge */
-  .chk-ci { grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-2) var(--space-3); }
-  .chk-ci + .chk-ci { margin-top: var(--space-4); padding-top: var(--space-4); }
-  .chk-ci__media { width: 4rem; height: 4rem; }
-  .chk-ci__main { display: contents; }
-  .chk-ci__main > * { grid-column: 1 / -1; }
-  .chk-ci__main > .chk-ci__head { grid-column: 2; grid-row: 1; }
-  .chk-ci__specs > div { grid-template-columns: 6.125rem minmax(0, 1fr); column-gap: var(--space-2); }   /* „Artikelnummer:“ fits, „Anthrazitgrau“ keeps one line at 320px */
-}
-@container (max-width: 16rem) {   /* very narrow card (window under 18rem, e.g. a side pane): image on top, every line full width, spec labels over values */
-  .chk-ci { grid-template-columns: minmax(0, 1fr); }
-  .chk-ci__main > .chk-ci__head { grid-column: 1; grid-row: auto; }
-  .chk-ci__name { overflow-wrap: break-word; hyphens: auto; }
-  .chk-ci__specs > div { grid-template-columns: minmax(0, 1fr); }
-}
+/* ── Products in the summary = the cart prototype's side-window entry, 1:1 (Cross-sell/Warenkorb/warenkorb.html, drawer
+   „Bestellübersicht · n Artikel“, .ck-mini; user, 3 Dec 2026: „I meant the product entry on the side window“). Same markup, class
+   names and rules: 60 px image tile, the name beside it, „Anzahl:“, the price line („Zwischensumme“ / „Preis wie konfiguriert“),
+   rows edge to edge with a hairline, every other row tinted. Only changes: px → rem, the prototype's tokens resolved to the kit,
+   the row bleed follows this summary's inset (desktop pane 3rem / 2.5rem, phone band the page inset) ── */
+.ck-drawer__list { --sp-2: var(--space-2); --sp-3: var(--space-3); --sp-4: var(--space-4); --sp-5: var(--space-5);
+  --white: var(--color-white); --graphite-100: var(--color-graphite-100); --schwarz: var(--color-digital-black); --text-muted: var(--color-graphite-600);
+  --r-m: var(--radius); --text-body: 1rem; --text-body-sm: 0.875rem; --ck-bleed: var(--page-inset, 1rem); }
+@media (min-width: 64rem) { .ck-drawer__list { --ck-bleed: var(--v1-pad); } }
+.ck-drawer__count { margin-left: 0.5rem; font-size: 0.875rem; font-weight: 400; letter-spacing: 0; color: var(--color-graphite-600); }
+.ck-drawer__list { display: flex; flex-direction: column; }
+.ck-mini { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--sp-3); row-gap: 0.25rem; align-items: start; padding-block: var(--sp-4); }
+.ck-mini + .ck-mini { border-top: 0.0625rem solid var(--graphite-100); }
+.ck-mini { margin-inline: calc(-1 * var(--ck-bleed)); padding-inline: var(--ck-bleed); }
+.ck-mini:nth-child(even) { background: color-mix(in srgb, var(--color-teal) 2.5%, transparent); }   /* the prototype's teal tint, from the kit teal */
+.ck-mini__media { grid-column: 1; grid-row: 1; width: 3.75rem; height: 3.75rem; border-radius: var(--r-m); background: var(--white); border: 0.0625rem solid var(--graphite-100); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+.ck-mini__media img { width: 100%; height: 100% !important; object-fit: contain; }   /* kit v2.50: fill images need height 100 % !important */
+.ck-mini__main { display: contents; }
+.ck-mini__name { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; margin: 0; font-size: var(--text-body); font-weight: 700; color: var(--schwarz); line-height: 1.3; letter-spacing: -0.01em; }
+.ck-mini__main > :not(.ck-mini__name) { grid-column: 1 / -1; min-width: 0; }
+.ck-mini__meta { margin: var(--sp-2) 0 0; font-size: var(--text-body-sm); color: var(--text-muted); }
+.ck-mini__price { align-self: stretch; display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0.25rem 0 0; }
+.ck-mini__price > span:first-child { font-size: var(--text-body-sm); color: var(--text-muted); }
+.ck-mini__price b { font-size: var(--text-body); font-weight: 700; color: var(--schwarz); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* the entry a strip tile jumped to: one teal-50 flash so the eye finds it, then it fades */
+.ck-mini { scroll-margin-block: 5rem 1.5rem; transition: background-color 0.8s ease; }
+.ck-mini:focus { outline: none; }
+.ck-mini.is-peeked { background: var(--color-teal-50); transition: none; }
+@media (prefers-reduced-motion: reduce) { .ck-mini { transition: none; } }
 
 /* Kit footer (v2.57) under 20rem: „4,71 Sehr gut“ + „36.785 Bewertungen“ cannot wrap and push the page 0.75rem sideways
    at a 253px window — let the count wrap; 20rem and up the kit look is untouched (report to the kit owner) */
@@ -618,47 +581,9 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 
 /* ── Tap targets ≥ 2.75rem on every width, look unchanged: a transparent hit area centred on the control
    (kit pattern .nx-hint > .btn::after). Links inside sentences (AGB notice, hotline, „Versandkosten“) and the e-mail value stay text links ── */
-.chk-steps a.nx-flow__step, .chk-order, .chk-voucher__apply, .v0-link, .proto-switch .seg-tabs__tab { position: relative; }
-.chk-steps a.nx-flow__step::after, .chk-voucher__toggle::after, .chk-voucher__apply::after, .chk-order::after, .v0-link::after,
-.proto-switch .seg-tabs__tab::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.375rem); height: 2.75rem; }
-
-/* ── v0: the live layout (one fact per line, every block with its own edit link) ── */
-.v0-h { margin: 0 0 0.375rem; }
-.v0-line { margin: 0; line-height: 1.625; }
-.v0-edit { margin: 0.5rem 0 0; }
-.v0-link, .v0-mail { color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
-.v0-link:hover, .v0-link:focus-visible,
-.v0-mail:hover, .v0-mail:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
-.v0-mail { color: var(--color-digital-black); }
-.v0-hr.divider { margin: 1.25rem 0; color: var(--color-graphite-200); }
-.v0-cart { margin-top: 1.25rem; }
-.v0-cart__hd { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
-.v0-cart__hd .v0-h { margin: 0; }
-
-/* ── Prototype switch (not part of the shop) — kit segment tabs, the last item of the page grid. It never covers or floats over
-   content (it sat fixed bottom left over the cards and the Warenkorb title): one column (phones, tablets) → in the page flow at the
-   end of the content, one block step below it; desktop → the foot of the paper pane, centred under the summary, its bottom on the
-   content's last line (label image). Deep links: #vorher · #variante-1 ── */
-.proto-switch { margin-top: 1.75rem; }
-@media (min-width: 48rem) { .proto-switch { margin-top: var(--space-10); } }
-.proto-switch__bar { width: max-content; max-width: 100%; padding: 0.25rem; gap: 0.25rem; box-shadow: var(--shadow-card); }
-.proto-switch .seg-tabs__tab { flex: 0 0 auto; padding: 0.5rem 0.875rem; font-size: 0.875rem; }
-.proto-switch .seg-tabs__tab:focus-visible { outline: none; color: var(--color-digital-black); background: var(--color-paper); }
-.proto-switch .seg-tabs__tab.is-active:focus-visible { background: var(--color-graphite-100); color: var(--color-teal); }
-@media (max-width: 22.5rem) {
-  .proto-switch .seg-tabs__tab { padding: 0.5rem 0.625rem; }
-}
-@media (min-width: 64rem) {
-  .chk-grid > .proto-switch { grid-row: 2; align-self: end; justify-self: center; position: relative; z-index: 1; margin: 0 0 var(--space-16); }   /* bottom = .chk-main's 4rem end */
-  .chk-grid > .chk-side { padding-bottom: calc(var(--space-16) + 2.875rem + var(--space-6)); }   /* the switch's zone (4rem + its 2.875rem bar + 1.5rem): the sticky summary stops above it, never under it */
-  [data-variant="0"] .chk-grid > .proto-switch { grid-column: 2; margin-right: calc(-1 * var(--chk-out)); }   /* centred on the visible paper */
-  /* v1: on the summary's text edge, sticky 1rem above the window's bottom edge — always in reach, only over empty paper:
-     pruefen.js unsticks it (data-unstick → it rests at the pane foot) when the window is too low to keep 1rem clear of the
-     summary's last line (also with the voucher open). At the page end it rests in the reserved zone under the summary */
-  [data-variant="1"] .chk-grid > .proto-switch { grid-column: pane; justify-self: start; position: sticky; bottom: var(--space-4); margin-left: var(--v1-pad); }   /* on the summary's text edge */
-  [data-variant="1"] .chk-grid > .proto-switch[data-unstick] { position: relative; }
-}
-
+.chk-steps a.nx-flow__step, .chk-order, .chk-voucher__apply { position: relative; }
+.chk-steps a.nx-flow__step::after, .chk-voucher__toggle::after, .chk-voucher__apply::after,
+.chk-order::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.375rem); height: 2.75rem; }
 
 /* ── Shopify additions, 3 Dec 2026 (user: „fix“ — all eight) ── */
 /* 1 the colour under the product name in the summary (Shopify shows the variant) */
@@ -701,5 +626,15 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 @media (min-width: 64rem) {
   [data-variant="1"] .chk-backlink { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: 2.75rem; margin-top: var(--space-2); font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: none; }
   [data-variant="1"] .chk-backlink svg { width: 1.25rem; height: 1.25rem; margin-left: -0.4375rem; }
+  [data-variant="1"] .chk-backlink + .chk-perks__h { margin-top: 0; }   /* the link's tap area under its text is the gap: link text → label = label → first badge (1rem) */
   [data-variant="1"] .chk-backlink:hover, [data-variant="1"] .chk-backlink:focus-visible { outline: none; color: var(--color-teal-600); text-decoration: underline; text-underline-offset: 0.2em; }
 }
+
+/* ── the Warenkorb lives in the summary (user, 3 Dec 2026: the products were shown twice on desktop — the left group is gone):
+   the cart prototype's item (image tile, name, Stückpreis / Anzahl, Artikelnummer / Hersteller / Farbe, Zwischensumme) under a
+   „Warenkorb (2 Artikel)“ head with the page's edit pencil on the left. The summary is a container, so the item takes the
+   compact cart layout in the 28rem pane and in the phone panel. Phones: the „Ihre Artikel“ strip is the closed band's preview;
+   opened, the full list is right there, so the strip steps aside ── */
+.chk-sum__cart { margin: calc(-1 * var(--space-4)) 0 var(--space-4); border-bottom: 0.0625rem solid var(--color-graphite-200); }   /* the drawer rows start on the title hairline and end on one: the voucher row follows 1rem below */
+@media (max-width: 63.9375rem) { .chk-sumpanel .chk-sum__cart { margin: 0; border-bottom: 0; } }   /* phone band: no title above, and the voucher row brings its own hairline */
+.chk-side.is-open .chk-peek { display: none; }

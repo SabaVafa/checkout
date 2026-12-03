@@ -1,17 +1,11 @@
   <title>Checkout-Schritt Prüfen</title>
   <script>
-    /* Prototype variant before first paint: #vorher / #variante-1 → ?v= deep link → session → default 1 (storage wrapped, may be blocked) */
-    (function () { var v = null, byHash = { 'vorher': '0', 'variante-1': '1' };
-      document.documentElement.lang = 'de';
-      try { v = byHash[location.hash.slice(1)] || null; } catch (e) {}
-      if (!v) { try { v = new URLSearchParams(location.search).get('v'); } catch (e) {} }
-      if (!/^[01]$/.test(v || '')) { try { v = sessionStorage.getItem('metzler-pruefen-v'); } catch (e) { v = null; } }
-      if (!/^[01]$/.test(v || '')) v = '1';
-      document.documentElement.setAttribute('data-v', v); })();
+    /* the review page = Variante 1 (the „Vorher“ view and its switch were removed, 3 Dec 2026); set before first paint */
+    document.documentElement.lang = 'de'; document.documentElement.setAttribute('data-v', '1');
   </script>
   <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
   <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
-  <link rel="stylesheet" href="pruefen.css?v=45">
+  <link rel="stylesheet" href="pruefen.css?v=58">
   <header class="chk-hdr">
     <div class="container chk-hdr__in"><div class="chk-hdr__row">
       <a class="chk-hdr__logo" href="https://edelstahl-tuerklingel.de/"><img src="metzler/project/claude-code/assets/a0d88d631a71b9797587b5839bb4d3ba.svg" alt="Metzler – zur Startseite" width="226" height="38"></a>
@@ -21,128 +15,6 @@
   <main id="inhalt">
     <section class="section section--sm chk-section">
       <div class="container">
-      <div class="chk" data-variant="0">
-        <div class="chk-grid">
-          <div class="chk-top">
-            <h1 class="sr-only">Bestellung prüfen</h1>
-            <nav class="chk-steps chk-steps--v0" aria-label="Bestellschritte">
-          <ol class="nx-flow__steps">
-            <li><a class="nx-flow__step is-done" href="?v=0&amp;schritt=adresse" data-goto="adresse"><span class="nx-flow__dot"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nx-flow__label">Adresse<span class="sr-only"> bearbeiten (Schritt 1, erledigt)</span></span></a></li>
-            <li class="nx-flow__line is-done" aria-hidden="true"></li>
-            <li><a class="nx-flow__step is-done" href="?v=0&amp;schritt=zahlungsart" data-goto="zahlungsart"><span class="nx-flow__dot"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nx-flow__label">Zahlungsart<span class="sr-only"> bearbeiten (Schritt 2, erledigt)</span></span></a></li>
-            <li class="nx-flow__line is-done" aria-hidden="true"></li>
-            <li><span class="nx-flow__step is-current" aria-current="step"><span class="nx-flow__dot">3</span><span class="nx-flow__label">Prüfen<span class="sr-only"> (Schritt 3 von 3, aktueller Schritt)</span></span></span></li>
-          </ol>
-        </nav>
-          </div>
-          <div class="chk-main">
-            <section class="v0-blk" aria-labelledby="v0-bill">
-              <h2 class="h4 v0-h" id="v0-bill">Rechnungsadresse</h2>
-              <p class="v0-line">Max Mustermann</p><p class="v0-line">Musterstraße&nbsp;12</p><p class="v0-line">72076 Tübingen</p><p class="v0-line">Deutschland</p>
-              <p class="v0-line">Telefon: 0176&nbsp;1234567</p><p class="v0-line"><a class="v0-mail" href="mailto:max.mustermann@example.de">max.mustermann<wbr>@example.de</a></p>
-              <p class="v0-edit"><a class="v0-link" href="?v=0&amp;schritt=adresse" data-goto="adresse" aria-label="Rechnungsadresse bearbeiten">Bearbeiten</a></p>
-            </section>
-            <hr class="divider v0-hr">
-            <section class="v0-blk" aria-labelledby="v0-ship">
-              <h2 class="h4 v0-h" id="v0-ship">Lieferadresse</h2>
-              <p class="v0-line">Max Mustermann</p><p class="v0-line">Musterstraße&nbsp;12</p><p class="v0-line">72076 Tübingen</p><p class="v0-line">Deutschland</p>
-              <p class="v0-line">Telefon: 0176&nbsp;1234567</p><p class="v0-line"><a class="v0-mail" href="mailto:max.mustermann@example.de">max.mustermann<wbr>@example.de</a></p>
-              <p class="v0-edit"><a class="v0-link" href="?v=0&amp;schritt=adresse" data-goto="adresse" aria-label="Lieferadresse bearbeiten">Bearbeiten</a></p>
-            </section>
-            <hr class="divider v0-hr">
-            <section class="v0-blk" aria-labelledby="v0-pay">
-              <h2 class="h4 v0-h" id="v0-pay">Versandart &amp; Zahlungsart</h2>
-              <p class="v0-line"><strong>Zahlungsart:</strong> Vorkasse Überweisung</p>
-              <p class="v0-line"><strong>Versandart:</strong> DHL Paket</p>
-              <p class="v0-line"><strong>Versanddatum:</strong> 01.12.2026&nbsp;– 03.12.2026</p>
-              <p class="v0-edit"><a class="v0-link" href="?v=0&amp;schritt=zahlungsart" data-goto="zahlungsart" aria-label="Versandart und Zahlungsart bearbeiten">Bearbeiten</a></p>
-            </section>
-            <hr class="divider v0-hr">
-            <div class="alert alert-info alert--flat alert--compact chk-terms" role="note">
-              <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span>
-              <div class="alert__body"><p class="alert__title">Es gelten die <a href="https://edelstahl-tuerklingel.de/AGB" target="_blank" rel="noopener">Allgemeinen Geschäftsbedingungen</a>. Ich habe das <a href="https://edelstahl-tuerklingel.de/Widerrufsrecht" target="_blank" rel="noopener">Widerrufsrecht</a> zur Kenntnis genommen.</p></div>
-            </div>
-            <img class="chk-warranty" src="legal/gewaehrleistung_de-840.jpg" srcset="legal/gewaehrleistung_de-560.jpg 560w, legal/gewaehrleistung_de-840.jpg 840w" sizes="(min-width: 30rem) 26.25rem, calc(100vw - 2.5rem)" alt="Gesetzliche Gewährleistung: Mindestens zwei Jahre gesetzliche Gewährleistung der Vertragsmäßigkeit für Waren, die in der Europäischen Union verkauft werden. Weitere Informationen: europa.eu/youreurope/garantien" width="840" height="1149" loading="lazy">
-            <section class="v0-blk v0-cart" aria-labelledby="v0-cart">
-              <div class="v0-cart__hd"><h2 class="h4 v0-h" id="v0-cart">Warenkorb</h2><a class="v0-link" href="?v=0&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Warenkorb bearbeiten">Bearbeiten</a></div>
-              <ul class="chk-items">
-                <li class="chk-item">
-                  <img class="nx-di__img chk-item__img" src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864">
-                  <div class="chk-item__body">
-                    <p class="chk-item__t">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</p>
-                    <dl class="chk-kv chk-kv--sm">
-                      <dt>Artikelnummer:</dt><dd>45263</dd>
-                      <dt>Hersteller:</dt><dd>Metzler</dd>
-                      <dt>Farbe:</dt><dd>RAL&nbsp;7016 Anthrazitgrau</dd>
-                      <dt>Stückpreis:</dt><dd>999,00&nbsp;€</dd>
-                      <dt>Anzahl:</dt><dd>1</dd>
-                      <dt>Zwischensumme:</dt><dd class="chk-kv__sum">999,00&nbsp;€</dd>
-                    </dl>
-                  </div>
-                </li>
-                <li class="chk-item">
-                  <img class="nx-di__img chk-item__img" src="products/siebert-default-160.webp" alt="" width="160" height="160">
-                  <div class="chk-item__body">
-                    <p class="chk-item__t">Metzler Briefkasten aus hochwertigem Stahl | Siebert</p>
-                    <dl class="chk-kv chk-kv--sm">
-                      <dt>Artikelnummer:</dt><dd>36621</dd>
-                      <dt>Hersteller:</dt><dd>Metzler</dd>
-                      <dt>Farbe:</dt><dd>RAL&nbsp;7016 Anthrazitgrau</dd>
-                      <dt>Stückpreis:</dt><dd>89,99&nbsp;€</dd>
-                      <dt>Anzahl:</dt><dd>1</dd>
-                      <dt>Zwischensumme:</dt><dd class="chk-kv__sum">89,99&nbsp;€</dd>
-                    </dl>
-                  </div>
-                </li>
-              </ul>
-            </section>
-          </div>
-          <div class="chk-side">
-          <aside class="nx-csum chk-sum" aria-labelledby="sum-v0">
-            <h2 class="h3 chk-sum__title" id="sum-v0">Bestellübersicht</h2>
-            <div class="chk-voucher" data-voucher>
-              <button type="button" class="chk-voucher__toggle" aria-expanded="false" aria-controls="vch-panel-v0">Gutschein einlösen<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
-              <div class="chk-voucher__panel" id="vch-panel-v0">
-                <div class="chk-voucher__inner">
-                  <div class="chk-voucher__row">
-                    <div class="chk-voucher__field">
-                      <input class="form-control" type="text" id="vch-in-v0" placeholder=" " autocomplete="off" spellcheck="false" aria-describedby="vch-msg-v0">
-                      <label class="chk-voucher__label" for="vch-in-v0">Gutscheincode</label>
-                    </div>
-                    <button type="button" class="chk-voucher__apply">Einlösen</button>
-                  </div>
-                  <p class="chk-voucher__msg" id="vch-msg-v0" role="status"></p>
-                </div>
-              </div>
-            </div>
-            <hr class="nx-csum__hr chk-sum__hr">
-            <div class="nx-csum__row chk-sum__line"><span><a class="nx-link" href="https://edelstahl-tuerklingel.de/zahlung-und-versand" target="_blank" rel="noopener">Versandkosten</a></span><span class="chk-free">Versandkostenfrei</span></div>
-            <div class="nx-csum__row chk-sum__line chk-sum__disc" hidden><span data-disc-label>Gutschein</span><span data-disc>−0,00&nbsp;€</span></div>
-            <div class="nx-csum__row nx-csum__row--total"><span>Gesamtsumme:</span><span data-total>1.088,99&nbsp;€</span></div>
-            <div class="nx-csum__row nx-csum__row--sub"><span>inkl. 19&nbsp;% USt.</span><span data-tax>173,87&nbsp;€</span></div>
-            <button type="button" class="btn btn-primary btn-lg btn-block chk-order" data-order>Zahlungspflichtig bestellen</button>
-            <h3 class="nx-csum__or chk-perks__h">Ihre Vorteile</h3>
-            <ul class="chk-perks">
-              <li class="chk-perk"><img class="chk-perk__img" src="badges/trusted-shops-garantie.svg" alt="" width="45" height="45"><p class="chk-perk__txt"><strong>Trusted Shops Garantie</strong>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</p></li>
-              <li class="chk-perk"><img class="chk-perk__img" src="badges/kundenservice.svg" alt="" width="45" height="45"><p class="chk-perk__txt"><strong>Persönlicher Kundenservice</strong>Sie erreichen unseren Kundenservice von Mo&#x2060;–&#x2060;Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a>.</p></li>
-              <li class="chk-perk"><img class="chk-perk__img" src="badges/versandkostenfrei.svg" alt="" width="45" height="45"><p class="chk-perk__txt"><strong>Versandkostenfrei</strong>ab 99&nbsp;€ innerhalb von Deutschland bei Paketversand (ausgenommen Sperrgut &amp; Spedition).</p></li>
-            </ul>
-          </aside>
-          </div>
-          <nav class="proto-switch" aria-label="Prototyp: Ansicht wählen">
-            <div class="seg-tabs__bar proto-switch__bar">
-              <button type="button" class="seg-tabs__tab" data-set-v="0" aria-pressed="false">Vorher</button>
-              <button type="button" class="seg-tabs__tab" data-set-v="1" aria-pressed="false">Variante 1</button>
-            </div>
-          </nav>
-        </div>
-        <div class="kaufleiste chk-bar">
-          <div class="kaufleiste__inner">
-            <p class="kaufleiste__info"><span class="kaufleiste__label">Gesamtsumme</span><span class="kaufleiste__price" data-total>1.088,99&nbsp;€</span><span class="kaufleiste__label">inkl. USt.</span></p>
-            <button type="button" class="kaufleiste__cta" data-order><span>Zahlungspflichtig bestellen</span></button>
-          </div>
-        </div>
-      </div>
       <div class="chk" data-variant="1">
         <div class="chk-grid">
           <div class="chk-top">
@@ -159,12 +31,12 @@
           </div>
           <div class="chk-main">
             <div class="chk-card">
-              <section class="chk-grp is-open" aria-labelledby="v1-bill-t">
+              <section class="chk-grp is-open" aria-labelledby="v1-ship-t">
                 <div class="chk-grp__hd">
-                  <a class="chk-pen" href="?v=1&amp;schritt=adresse" data-goto="adresse" aria-label="Rechnungsadresse bearbeiten"><svg aria-hidden="true" data-icon="NAV-25-bearbeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 5.75l3.5 3.5"/><path d="M4.5 19.5l.85-4.1 10.6-10.6a2 2 0 0 1 2.8 0l.45.45a2 2 0 0 1 0 2.8L8.6 18.65z"/></svg></a>
-                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-bill-t" aria-expanded="true" aria-controls="v1-bill-b" data-acc><span class="chk-grp__t">Rechnungs&shy;adresse</span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
+                  <a class="chk-pen" href="?v=1&amp;schritt=adresse" data-goto="adresse" aria-label="Lieferadresse bearbeiten"><svg aria-hidden="true" data-icon="NAV-25-bearbeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 5.75l3.5 3.5"/><path d="M4.5 19.5l.85-4.1 10.6-10.6a2 2 0 0 1 2.8 0l.45.45a2 2 0 0 1 0 2.8L8.6 18.65z"/></svg></a>
+                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-ship-t" aria-expanded="true" aria-controls="v1-ship-b" data-acc><span class="chk-grp__t">Liefer&shy;adresse</span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
                 </div>
-                <div class="fza-body is-open" id="v1-bill-b">
+                <div class="fza-body is-open" id="v1-ship-b">
                   <div class="fza-body-inner">
                     <div class="chk-grp__bd">
                       <dl class="chk-kv">
@@ -176,12 +48,12 @@
                   </div>
                 </div>
               </section>
-              <section class="chk-grp" aria-labelledby="v1-ship-t">
+              <section class="chk-grp" aria-labelledby="v1-bill-t">
                 <div class="chk-grp__hd">
-                  <a class="chk-pen" href="?v=1&amp;schritt=adresse" data-goto="adresse" aria-label="Lieferadresse bearbeiten"><svg aria-hidden="true" data-icon="NAV-25-bearbeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 5.75l3.5 3.5"/><path d="M4.5 19.5l.85-4.1 10.6-10.6a2 2 0 0 1 2.8 0l.45.45a2 2 0 0 1 0 2.8L8.6 18.65z"/></svg></a>
-                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-ship-t" aria-expanded="false" aria-controls="v1-ship-b" data-acc><span class="chk-grp__t chk-grp__t--note"><span class="chk-grp__tt">Liefer&shy;adresse</span><span class="chk-grp__note" data-same-as="v1-bill-b" data-own="v1-ship-b"><span class="chk-grp__note-l">Gleich wie Rechnungsadresse</span><span class="chk-grp__note-s" aria-hidden="true">wie oben</span></span></span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
+                  <a class="chk-pen" href="?v=1&amp;schritt=adresse" data-goto="adresse" aria-label="Rechnungsadresse bearbeiten"><svg aria-hidden="true" data-icon="NAV-25-bearbeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 5.75l3.5 3.5"/><path d="M4.5 19.5l.85-4.1 10.6-10.6a2 2 0 0 1 2.8 0l.45.45a2 2 0 0 1 0 2.8L8.6 18.65z"/></svg></a>
+                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-bill-t" aria-expanded="false" aria-controls="v1-bill-b" data-acc><span class="chk-grp__t chk-grp__t--note"><span class="chk-grp__tt">Rechnungs&shy;adresse</span><span class="chk-grp__note" data-same-as="v1-ship-b" data-own="v1-bill-b"><span class="chk-grp__note-l">Gleich wie Lieferadresse</span><span class="chk-grp__note-s" aria-hidden="true">wie oben</span></span></span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
                 </div>
-                <div class="fza-body" id="v1-ship-b" inert>
+                <div class="fza-body" id="v1-bill-b" inert>
                   <div class="fza-body-inner">
                     <div class="chk-grp__bd">
                       <dl class="chk-kv">
@@ -210,42 +82,6 @@
                   </div>
                 </div>
               </section>
-              <section class="chk-grp is-open" aria-labelledby="v1-cart-t">
-                <div class="chk-grp__hd">
-                  <a class="chk-pen" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Warenkorb bearbeiten"><svg aria-hidden="true" data-icon="NAV-25-bearbeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 5.75l3.5 3.5"/><path d="M4.5 19.5l.85-4.1 10.6-10.6a2 2 0 0 1 2.8 0l.45.45a2 2 0 0 1 0 2.8L8.6 18.65z"/></svg></a>
-                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-cart-t" aria-expanded="true" aria-controls="v1-cart-b" data-acc><span class="chk-grp__t">Warenkorb (2&nbsp;Artikel)</span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2>
-                </div>
-                <div class="fza-body is-open" id="v1-cart-b">
-                  <div class="fza-body-inner">
-                    <div class="chk-grp__bd">
-                      <ul class="chk-ci-list">
-                        <li class="chk-ci" id="v1-ci-1" tabindex="-1">
-                          <span class="chk-ci__media"><img class="nx-di__img" src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864"></span>
-                          <div class="chk-ci__main">
-                            <div class="chk-ci__head">
-                              <h3 class="chk-ci__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</h3>
-                              <dl class="chk-ci__price"><div><dt>Stückpreis:</dt><dd>999,00&nbsp;€</dd></div><div><dt>Anzahl:</dt><dd>1</dd></div></dl>
-                            </div>
-                            <dl class="chk-ci__specs"><div><dt>Artikelnummer:</dt><dd>45263</dd></div><div><dt>Hersteller:</dt><dd>Metzler</dd></div><div><dt>Farbe:</dt><dd>RAL&nbsp;7016 Anthrazitgrau</dd></div></dl>
-                            <p class="chk-ci__sum"><span class="chk-ci__sum-label">Zwischensumme:</span> <span class="chk-ci__total">999,00&nbsp;€</span></p>
-                          </div>
-                        </li>
-                        <li class="chk-ci" id="v1-ci-2" tabindex="-1">
-                          <span class="chk-ci__media"><img class="nx-di__img" src="products/siebert-default-160.webp" alt="" width="160" height="160"></span>
-                          <div class="chk-ci__main">
-                            <div class="chk-ci__head">
-                              <h3 class="chk-ci__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</h3>
-                              <dl class="chk-ci__price"><div><dt>Stückpreis:</dt><dd>89,99&nbsp;€</dd></div><div><dt>Anzahl:</dt><dd>1</dd></div></dl>
-                            </div>
-                            <dl class="chk-ci__specs"><div><dt>Artikelnummer:</dt><dd>36621</dd></div><div><dt>Hersteller:</dt><dd>Metzler</dd></div><div><dt>Farbe:</dt><dd>RAL&nbsp;7016 Anthrazitgrau</dd></div></dl>
-                            <p class="chk-ci__sum"><span class="chk-ci__sum-label">Zwischensumme:</span> <span class="chk-ci__total">89,99&nbsp;€</span></p>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </section>
             </div>
             <div class="alert alert-info alert--flat alert--compact chk-terms" role="note">
               <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span>
@@ -264,11 +100,13 @@
           </section>
           <div class="chk-sumpanel" id="sum-panel-v1">
           <aside class="nx-csum chk-sum" aria-labelledby="sum-v1">
-            <h2 class="h4 chk-sum__title" id="sum-v1">Bestellübersicht</h2>
-            <ul class="chk-sum__items" aria-label="Ihre Artikel (2) – zum Artikel im Warenkorb">
-              <li><a class="chk-peek__item" href="#v1-ci-1" data-peek><span class="chk-peek__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864"></span><span class="chk-peek__body"><span class="chk-peek__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</span><span class="chk-peek__var">RAL&nbsp;7016 Anthrazitgrau</span><span class="chk-peek__price"><span><span class="chk-peek__qty">1&nbsp;×</span> 999,00&nbsp;€</span><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></span></a></li>
-              <li><a class="chk-peek__item" href="#v1-ci-2" data-peek><span class="chk-peek__media"><img src="products/siebert-default-160.webp" alt="" width="160" height="160"></span><span class="chk-peek__body"><span class="chk-peek__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</span><span class="chk-peek__var">RAL&nbsp;7016 Anthrazitgrau</span><span class="chk-peek__price"><span><span class="chk-peek__qty">1&nbsp;×</span> 89,99&nbsp;€</span><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></span></a></li>
-            </ul>
+            <h2 class="h4 chk-sum__title" id="sum-v1">Bestellübersicht<span class="ck-drawer__count"><span class="sr-only">, </span>2 Artikel</span></h2>
+            <section class="chk-sum__cart" aria-label="Ihre Artikel">
+            <div class="ck-drawer__list">
+              <div class="ck-mini" id="v1-ci-1" tabindex="-1"><div class="ck-mini__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</p><p class="ck-mini__meta">Anzahl: 1</p><p class="ck-mini__price"><span>Zwischensumme</span><span><b>999,00&nbsp;€</b></span></p></div></div>
+              <div class="ck-mini" id="v1-ci-2" tabindex="-1"><div class="ck-mini__media"><img src="products/siebert-default-160.webp" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</p><p class="ck-mini__meta">Anzahl: 1</p><p class="ck-mini__price"><span>Zwischensumme</span><span><b>89,99&nbsp;€</b></span></p></div></div>
+            </div>
+            </section>
             <div class="chk-voucher" data-voucher>
               <button type="button" class="chk-voucher__toggle" aria-expanded="false" aria-controls="vch-panel-v1">Gutschein einlösen<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
               <div class="chk-voucher__panel" id="vch-panel-v1">
@@ -300,12 +138,6 @@
           </aside>
           </div>
           </div>
-          <nav class="proto-switch" aria-label="Prototyp: Ansicht wählen">
-            <div class="seg-tabs__bar proto-switch__bar">
-              <button type="button" class="seg-tabs__tab" data-set-v="0" aria-pressed="false">Vorher</button>
-              <button type="button" class="seg-tabs__tab" data-set-v="1" aria-pressed="false">Variante 1</button>
-            </div>
-          </nav>
         </div>
         <div class="kaufleiste chk-bar">
           <div class="kaufleiste__inner">
@@ -317,11 +149,6 @@
       </div>
     </section>
   </main>
-  <script>
-    /* mark the active switch button before first paint */
-    (function () { var v = document.documentElement.getAttribute('data-v');
-      [].forEach.call(document.querySelectorAll('[data-set-v]'), function (b) { var on = b.getAttribute('data-set-v') === v; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); })();
-  </script>
   <div data-metzler-footer></div>
   <script src="metzler/project/claude-code/bundle.js"></script>
-  <script src="pruefen.js?v=45"></script>
+  <script src="pruefen.js?v=58"></script>

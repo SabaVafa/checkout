@@ -1,37 +1,7 @@
-/* Kasse · „Prüfen“ — prototype behaviour (variant switch, demo toasts). No network requests. */
+/* Kasse · „Prüfen“ — prototype behaviour (accordion, summary band, voucher, demo toasts). No network requests. */
 (function () {
   var root = document.documentElement;
-  var KEY = 'metzler-pruefen-v';
-
-  /* ── variant switch: ?v= deep link when the URL can change, session as fallback (both may be blocked) ── */
-  function setVariant(v) {
-    root.setAttribute('data-v', v);
-    [].forEach.call(document.querySelectorAll('[data-set-v]'), function (b) {
-      var on = b.getAttribute('data-set-v') === v;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var hb = document.querySelector('.chk-hdr__back');
-    if (hb) hb.setAttribute('href', '?v=' + v + '&schritt=warenkorb');   /* internal links keep ?v= */
-    try { sessionStorage.setItem(KEY, v); } catch (e) {}
-    try {
-      var u = new URL(location.href);
-      u.searchParams.set('v', v);
-      u.hash = v === '0' ? 'vorher' : 'variante-1';   /* the <head> script reads the hash first */
-      history.replaceState(null, '', u.pathname + u.search + u.hash);
-    } catch (e) {}
-    watchOrderButton();
-  }
-  (function () { var hb = document.querySelector('.chk-hdr__back');   /* header back link: the variant chosen on load */
-    if (hb) hb.setAttribute('href', '?v=' + (root.getAttribute('data-v') || '1') + '&schritt=warenkorb'); })();
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-set-v]');
-    if (!b) return;
-    setVariant(b.getAttribute('data-set-v'));
-    window.scrollTo(0, 0);
-  });
-
-  /* ── review groups: kit accordion (Section 04 .fza-body / .fza-icon), open on load except Lieferadresse (closed, user decision;
+  /* ── review groups: kit accordion (Section 04 .fza-body / .fza-icon), open on load except Rechnungsadresse (closed, user decision;
      its closed body is inert in the markup), no stored state ── */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-acc]');
@@ -45,7 +15,7 @@
     if (open) body.removeAttribute('inert'); else body.setAttribute('inert', '');
   });
 
-  /* ── closed Lieferadresse: „Gleich wie Rechnungsadresse“ when both address blocks match; otherwise its own address line ── */
+  /* ── closed Rechnungsadresse: „Gleich wie Lieferadresse“ when both address blocks match; otherwise its own address line ── */
   [].forEach.call(document.querySelectorAll('.chk-grp__note[data-same-as]'), function (note) {
     var text = function (id) { var dd = document.querySelector('#' + id + ' dd'); return dd ? dd.textContent.replace(/\s+/g, ' ').trim() : ''; };
     var own = text(note.getAttribute('data-own'));
@@ -72,7 +42,7 @@
     sync();
   });
 
-  /* ── v1 < 64rem: „Ihre Artikel“ tiles jump to the product's full entry in the Warenkorb group — a closed group opens first
+  /* ── v1 < 64rem: „Ihre Artikel“ tiles jump to the product's full entry in the summary — the closed summary opens first
      (then the scroll waits for its motion); the entry gets focus and one teal-50 flash ── */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-peek]');
@@ -80,10 +50,10 @@
     var item = document.getElementById(a.getAttribute('href').slice(1));
     if (!item) return;
     e.preventDefault();
-    var body = item.closest('.fza-body');
-    var tg = body && document.querySelector('[aria-controls="' + body.id + '"]');
+    var box = item.closest('.fza-body, .chk-sumpanel');   /* a closed accordion or the closed summary band opens first */
+    var tg = box && document.querySelector('[aria-controls="' + box.id + '"]');
     var wait = 0;
-    if (tg && tg.getAttribute('aria-expanded') !== 'true') { tg.click(); wait = 300; }
+    if (tg && tg.offsetParent && tg.getAttribute('aria-expanded') !== 'true') { tg.click(); wait = 300; }
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(function () {
       item.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
@@ -95,8 +65,8 @@
 
   /* ── Gutschein (voucher panel of the cart prototype, .ck-voucher): the toggle opens the panel and focuses the field;
      demo code WILLKOMMEN10 = 10 % — shows the „Gutschein“ row and recalculates Gesamtsumme + USt.; a wrong code removes it ── */
-  var ICON_INFO = '<svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg>';
-  var ICON_X = '<svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+  var ICON_INFO = '<svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg>';
+  var ICON_X = '<svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
   var BASE = 1088.99;   /* Gesamtsumme incl. 19 % USt., shipping free */
   var eur = function (n) { return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
   [].forEach.call(document.querySelectorAll('[data-voucher]'), function (wrap) {
@@ -256,8 +226,7 @@
     if (o) busy(o);
   });
 
-  /* ── the prototype switch is the last item of the page grid (CSS: in the flow on one column; v1 desktop: sticky at the window's
-     foot in the paper pane, unstuck by fitSummary when it would come near the summary's content) ── */
+  /* ── one column (phones, tablets): the order button lives in the Kaufleiste ── */
   var oneCol = window.matchMedia ? window.matchMedia('(max-width: 63.9375rem)') : null;
 
   /* ── v1 Kaufleiste: the total is on screen once. While the band's total or the open summary's Gesamtsumme is visible (not under
@@ -317,18 +286,9 @@
       s.style.top = '';
       var cs = getComputedStyle(s);
       var tooLow = cs.position === 'sticky' && s.offsetHeight + (parseFloat(cs.top) || 0) > window.innerHeight;
-      /* v1 (products in the pane): a box taller than the window scrolls with the page until its last line is in view, then sticks
-         there (negative top) — the order button stays reachable; Vorher keeps the live behaviour (scrolls with the page) */
-      if (tooLow && s.closest('[data-variant="1"]')) s.style.top = (window.innerHeight - s.offsetHeight) + 'px';
-      else if (tooLow) s.setAttribute('data-unstick', '');
-      /* the sticky prototype switch (v1 desktop) stays only where it keeps 1rem clear of the summary's last line */
-      var sw = s.closest('.chk').querySelector('.proto-switch');
-      if (!sw) return;
-      sw.removeAttribute('data-unstick');
-      if (getComputedStyle(sw).position !== 'sticky') return;
-      var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
-      var contentEnd = s.offsetHeight - (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.top) || 0);
-      if (tooLow || contentEnd + rem > window.innerHeight - rem - sw.offsetHeight) sw.setAttribute('data-unstick', '');
+      /* a box taller than the window scrolls with the page until its last line is in view, then sticks there (negative top) —
+         the order button stays reachable */
+      if (tooLow) s.style.top = (window.innerHeight - s.offsetHeight) + 'px';
     });
   }
   var fitTimer = null;
