@@ -14,17 +14,23 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
      4  „side paddings must be consistent“: the white left of the content column = the gap to the pane, always equal —
         a fixed kit step (4rem; ≤ 75rem 2.5rem) while the content column grows to fill the white pane
      5  no huge empty white on one side: the content column stops at a readable 52rem (the review card's label | value grid:
-        about 75 characters per value line); from there the extra width goes equally to the left margin and the gap, so the
-        column sits centred in the white pane (91rem window = 1456 px: 4 | 52 | 4 | 31rem)
+        about 75 characters per value line); from there the extra width goes equally to the left margin and the gap, up to a
+        6rem gap. Big screens (user: „on big screens the layout is not optimal“, Shopify): the gap stays 6rem and the rest is
+        shared by the left margin and the paper pane, whose content stays on its left edge next to the column — the column and
+        the summary stay one group near the window centre, the paper still runs to the right edge
      6  very wide windows (from 120rem = 1920 px): the summary grows with the window from 25rem to 28rem (at 150rem = 2400 px),
         padding unchanged — a little more weight on the paper side, the white either side of the column a little smaller
-   Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap minmax(gap, 1fr) | paper pane ── */
+   Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap (gap … 6rem) | paper pane (+ extra) ── */
 @media (min-width: 64rem) {
   :root { --chk-side: 25rem; --chk-gap: 3.5rem;
           --v1-main: 52rem; --v1-side: 25rem; --v1-pad: 3rem; --v1-gap: 4rem;
           --v1-pane: calc(var(--v1-side) + 2 * var(--v1-pad));
-          --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] minmax(var(--v1-gap), 1fr)
-                     [pane-start] var(--v1-pane) [pane-end]; }
+          --v1-cap: 6rem;
+          --v1-free: calc(100cqw - var(--v1-main) - var(--v1-pane));   /* margin + gap when the column is at 52rem (100cqw = window) */
+          --v1-gx: clamp(var(--v1-gap), var(--v1-free) / 2, var(--v1-cap));
+          --v1-px: max(0rem, var(--v1-free) / 2 - var(--v1-cap));   /* the pane's share of what is beyond the 6rem gap */
+          --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] var(--v1-gx)
+                     [pane-start] calc(var(--v1-pane) + var(--v1-px)) [pane-end]; }
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2.5rem; --v1-gap: 2.5rem; } }
 @media (min-width: 120rem) { :root { --v1-side: clamp(25rem, 25rem + (100vw - 120rem) / 10, 28rem); } }
@@ -67,7 +73,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    on the main column: logo on its left edge (balances the way back on its right edge, = the cards' edges). No hairline; the paper
    summary pane runs from the window top over the header's right part (see Frame) */
 @media (min-width: 64rem) {
-  html[data-v="1"] .chk-hdr { padding-top: var(--space-8); border-bottom: 0; }   /* 2rem: the pane's one head step (user: „make the top and bottom paddings consistent“) */
+  html[data-v="1"] .chk-hdr { padding: var(--space-8) 0 calc(1.125rem * 1.25); border-bottom: 0.0625rem solid var(--color-graphite-200); }   /* divider (user: „we need divider for the heading section“): 2rem + logo row + 1.40625rem (= the pane title's line) puts it on the „Bestellübersicht“ hairline — one line through both panes; the paper pane covers its right part */   /* 2rem: the pane's one head step (user: „make the top and bottom paddings consistent“) */
   html[data-v="1"] .chk-hdr { container-type: inline-size; }   /* 100cqw = window width without the scrollbar */
   html[data-v="1"] .chk-hdr__row { margin-inline: calc(-1 * (var(--page-inset) + max(0rem, (100cqw - var(--page-max)) / 2))); grid-template-columns: var(--v1-cols); column-gap: 0; height: 1.75rem; align-content: center; }   /* = .chk-grid: out of the kit container to the window edges; row = logo height (the 2.75rem tap areas overhang it evenly) */
   /* logo in proportion to the page (user: „the logo size must be adjusted proportionally“): 1.75rem high (≈ 208 px wide) — one
@@ -153,11 +159,11 @@ html[data-v="1"] [data-variant="1"] { display: block; }
 @media (min-width: 64rem) {
   [data-variant="1"] .chk-grid { margin-inline: calc(-1 * var(--chk-out)); grid-template-columns: var(--v1-cols); column-gap: 0; }   /* out of the kit container (page inset + the margin beyond 100rem) to the window edges */
   [data-variant="1"] .chk-top, [data-variant="1"] .chk-main { grid-column: main; }
-  [data-variant="1"] .chk-top { padding-top: var(--space-5); }   /* logo → step bar = the pane's 1.25rem head step: row 2 shares the voucher row's centre line */
-  [data-variant="1"] .chk-grid > .chk-side { grid-column: pane; margin-top: -3.75rem; background: var(--color-paper); }   /* the pane itself is the paper, up through the logo row (2 + 1.75rem) to the window top */
+  [data-variant="1"] .chk-top { padding-top: calc(1.125rem * 1.25); }   /* divider → step bar = logo row → divider: the line sits midway */
+  [data-variant="1"] .chk-grid > .chk-side { grid-column: pane; margin-top: calc(-1 * (var(--space-8) + 1.75rem + 1.125rem * 1.25 + 0.0625rem)); background: var(--color-paper); }   /* the pane itself is the paper, up through the logo row (2 + 1.75rem) to the window top */
   [data-variant="1"] .chk-side::after { content: none; }   /* it already ends at the window edge */
   /* equal padding left and right: 3rem (≤ 75rem 2.5rem); bottom 2.5rem to the last badge's text (its 1.4 line adds 0.125rem) */
-  [data-variant="1"] .chk-side .chk-sum { margin: 0; padding: var(--space-8) var(--v1-pad); }   /* 2rem to the title text above = 2rem under the last badge */
+  [data-variant="1"] .chk-side .chk-sum { max-width: var(--v1-pane); margin: 0; padding: var(--space-8) var(--v1-pad); }   /* 2rem to the title text above = 2rem under the last badge */
   /* title left on the summary's text edge like every other line of the pane (it was the only centred text there).
      Line 1.25 (its glyph box ≈ 1.1em sits 0.0625rem inside): pulled up by that, so the text starts 2.5rem under the pane top;
      1.25rem from the text to its hairline (padding 1.25rem less the same 0.0625rem) */
