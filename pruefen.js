@@ -15,8 +15,9 @@
     if (open) body.removeAttribute('inert'); else body.setAttribute('inert', '');
   });
 
-  /* ── closed Rechnungsadresse: „Gleich wie Lieferadresse“ when both address blocks match; otherwise its own address line ── */
-  [].forEach.call(document.querySelectorAll('.chk-grp__note[data-same-as]'), function (note) {
+  /* ── closed Rechnungsadresse: „Lieferadresse entspricht der Rechnungsadresse“ when both address blocks match; otherwise its own
+     address line (head note on wide cards, the line under the head on narrow ones) ── */
+  [].forEach.call(document.querySelectorAll('[data-same-as]'), function (note) {
     var text = function (id) { var dd = document.querySelector('#' + id + ' dd'); return dd ? dd.textContent.replace(/\s+/g, ' ').trim() : ''; };
     var own = text(note.getAttribute('data-own'));
     if (own && own !== text(note.getAttribute('data-same-as'))) note.textContent = own;

@@ -237,34 +237,28 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   .chk-peek__list > li:only-child { flex-basis: 100%; }
 }
 
-/* ── Lieferadresse closed: its header says whether it matches the Rechnungsadresse (Shopify „Same as shipping address“), so the
-   closed group still answers „where does it go?“; pruefen.js shows the address itself when the two differ.
-   The note stays on the title line, so every group head keeps one height (2.75rem): „Gleich wie Rechnungsadresse“ on wide cards,
-   „identisch“ beside the title on phone cards (user: „wie oben“ read unprofessional; screen readers still get the full sentence),
-   the full sentence again where the note has its own line (320px);
-   a longer text (the differing address) ends in „…“ ── */
+/* ── Rechnungsadresse closed: „Lieferadresse entspricht der Rechnungsadresse“ (the live shop's wording, user 4 Dec 2026), so the
+   closed group still answers „where does the invoice go?“; pruefen.js shows the address itself when the two differ.
+   The sentence (≈ 19rem) fits beside the title only on wide cards (≥ 42rem: 1440px desktop) — there it sits on the title line.
+   Narrower cards (1024px desktop, tablet, phones) give it its own slim line under the closed head, the full card width:
+   every head keeps one height and the sentence is never cut. Open: the address itself replaces it ── */
 .chk-grp__t--note { display: flex; align-items: baseline; gap: var(--space-2); }
 .chk-grp__tt { flex: 0 0 auto; max-width: 100%; }
-.chk-grp__note { flex: 0 1 auto; min-width: 0; overflow: hidden; font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); white-space: nowrap; text-overflow: ellipsis; }
-.chk-grp__note-s { display: none; }
-.chk-grp.is-open .chk-grp__note { display: none; }   /* open: the address itself is right below */
-@container (max-width: 26.99rem) {
-  .chk-grp__note-l { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }   /* sr-only */
-  .chk-grp__note-s { display: inline; }
+.chk-grp__note { display: none; flex: 0 1 auto; min-width: 0; overflow: hidden; font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); white-space: nowrap; text-overflow: ellipsis; }
+.chk-grp__same { grid-column: 1 / -1; margin: 0; padding: var(--space-3) var(--space-4); border-top: 0.0625rem solid var(--color-graphite-200); font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
+.chk-grp.is-open .chk-grp__same { display: none; }
+@container (min-width: 30rem) { .chk-grp__same { padding-inline: var(--space-6); } }
+@container (min-width: 42rem) {
+  .chk-grp:not(.is-open) .chk-grp__note { display: block; }
+  .chk-grp__same { display: none; }
 }
-/* one head height on every card: narrow phone cards (window under ~375px) set the titles at 1rem, so „Versandart & Zahlungsart“
-   keeps one line at 360px; on the narrowest (320px window) it needs two lines at any readable size — there every head gets that
-   two-line height and the Lieferadresse note sits under its title */
+/* one head height on every card: „Versandart & Zahlungsart“ needs two lines on the narrowest phone cards (360 and 320px
+   windows) — there every head gets that two-line height */
 /* phone cards (< 30rem) set the titles at body size 1rem / 700: at 18px the three section heads outranked the page's own
    „Bestellübersicht“ band (16px) and matched its total — phone ladder: totals 18 · section titles 16 bold · values 16 · labels 13.
    Roomy cards (tablet, desktop) keep the kit h4 1.125rem */
 @container (max-width: 29.99rem) { .chk-grp__t { font-size: 1rem; } }
-@container (max-width: 21.49rem) {   /* 360 and 375px phones too: „identisch“ does not fit beside the title there (390px: it does) */
-  .chk-grp__hd { min-height: 3.625rem; }
-  .chk-grp__t--note { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
-  .chk-grp__note-l { position: static; width: auto; height: auto; margin: 0; clip: auto; }   /* its own line: room for „Gleich wie Lieferadresse“ */
-  .chk-grp__note-s { display: none; }
-}
+@container (max-width: 20.49rem) { .chk-grp__hd { min-height: 3.625rem; } }
 
 /* ── Step bar (kit v2.49): same 3 steps on every checkout screen, earlier steps ticked + linked back ── */
 .chk-steps { margin: 0 0 var(--space-5); }   /* page head → content: phones 1.25rem … */
@@ -338,7 +332,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    teal 500 0.875rem, underlined. It lies over the toggle's free right part (the title keeps --chk-edit clear of it) and its tap
    area is the band's full height; DOM order = visual order (toggle, then link) */
 /* phone cards: a 2rem chevron cell (the whole title row is the toggle, so the target stays the full band) and a slim pad
-   around „Bearbeiten“ (0.25rem before, 0.5rem to the hairline) — so „Versandart & Zahlungsart“ and „Rechnungsadresse identisch“
+   around „Bearbeiten“ (0.25rem before, 0.5rem to the hairline) — so „Versandart & Zahlungsart“ and „Rechnungsadresse“
    keep one line from 390px with 0.5rem before the link; 320px: 0.25rem pads, so „Rechnungsadresse“ is never split */
 .chk-grp__hd { --chk-ic: 2rem; --chk-edit: 5.25rem; position: relative; display: flex; align-items: stretch; background: var(--color-paper); }
 @container (max-width: 18.74rem) { .chk-grp__hd { --chk-edit: 4.875rem; } .chk-grp__hd .chk-grp__edit { padding: 0 var(--space-1); } }
