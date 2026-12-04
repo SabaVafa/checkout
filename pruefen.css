@@ -255,7 +255,10 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 /* one head height on every card: narrow phone cards (window under ~375px) set the titles at 1rem, so „Versandart & Zahlungsart“
    keeps one line at 360px; on the narrowest (320px window) it needs two lines at any readable size — there every head gets that
    two-line height and the Lieferadresse note sits under its title */
-@container (max-width: 21.49rem) { .chk-grp__t { font-size: 1rem; } }   /* same range as the two-line heads below: every head one height */
+/* phone cards (< 30rem) set the titles at body size 1rem / 700: at 18px the three section heads outranked the page's own
+   „Bestellübersicht“ band (16px) and matched its total — phone ladder: totals 18 · section titles 16 bold · values 16 · labels 13.
+   Roomy cards (tablet, desktop) keep the kit h4 1.125rem */
+@container (max-width: 29.99rem) { .chk-grp__t { font-size: 1rem; } }
 @container (max-width: 21.49rem) {   /* 360 and 375px phones too: „identisch“ does not fit beside the title there (390px: it does) */
   .chk-grp__hd { min-height: 3.625rem; }
   .chk-grp__t--note { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
@@ -451,9 +454,9 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-sum__disc > :last-child { font-weight: 700; color: var(--color-green); }
 .chk-sum__disc[hidden] { display: none; }
 /* free shipping in the Versandkosten row (user's choice: Shopify / Amazon — no box, no progress bar, no caption at the review
-   step; the bar belongs to the cart, where the threshold may not be reached yet): kit teal check + „Versandkostenfrei“ */
-.chk-free svg { flex: none; width: 1rem; height: 1rem; }
-.chk-sum__ship .chk-free { display: inline-flex; align-items: center; gap: var(--space-1); }
+   step; the bar belongs to the cart, where the threshold may not be reached yet): teal „Versandkostenfrei“, no check (user,
+   4 Dec 2026); link and value share one baseline */
+.chk-sum .chk-sum__ship { align-items: baseline; }
 @media (prefers-reduced-motion: reduce) {
   .chk-voucher__toggle svg, .chk-voucher__panel, .chk-voucher__inner, .chk-voucher__label { transition: none; }
 }
@@ -728,7 +731,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-bar > .chk-sum__foot { display: block; max-width: 39rem; margin: 0 auto; padding: var(--space-1) var(--page-inset, 1rem) var(--space-3); }
   [data-variant="1"] .chk-bar > .chk-sum__foot .chk-voucher__toggle { min-height: 2.75rem; }
   [data-variant="1"] .chk-bar > .chk-sum__foot .chk-sum__hr { margin: 0 0 var(--space-2); }
-  [data-variant="1"] .chk-bar > .chk-sum__foot .nx-csum__row--total { margin-top: var(--space-2); }
+  [data-variant="1"] .chk-bar > .chk-sum__foot .nx-csum__row--total { margin-top: var(--space-2); font-size: 1.125rem; }   /* the same total as the band at the top: one size (18px), not 18 there and 20 here */
   [data-variant="1"] .chk-bar.has-foot .kaufleiste__info { display: none; }
   [data-variant="1"] .chk-bar { border-radius: 0; }   /* a straight top edge (user: „remove the radius“) — the kit's rounded sheet top looked like a floating card */
   [data-variant="1"] .chk-bar.has-foot .kaufleiste__cta { grid-row: 1; grid-column: 1 / -1; }
