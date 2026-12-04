@@ -333,31 +333,35 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-card { container-type: inline-size; row-gap: var(--space-3); }
 @media (min-width: 48rem) { .chk-card { row-gap: var(--space-4); } }
 .chk-grp { border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); overflow: hidden; }
-/* title row = paper band (kit v2.29 card language): pencil left, toggle (title | chevron cell) right — two separate 2.75rem targets,
-   each icon in its own 2.75rem cell behind a hairline, so the row reads pencil | title | chevron; DOM order = visual order */
-.chk-grp__hd { display: flex; align-items: stretch; background: var(--color-paper); }
+/* title row = paper band (kit v2.29 card language): title | „Bearbeiten“ | chevron cell. The edit action is a text link at the right
+   end of the title line (user, 4 Dec 2026 — was a pencil cell at the left), the same link as the summary head: kit action link,
+   teal 500 0.875rem, underlined. It lies over the toggle's free right part (the title keeps --chk-edit clear of it) and its tap
+   area is the band's full height; DOM order = visual order (toggle, then link) */
+/* phone cards: a 2rem chevron cell (the whole title row is the toggle, so the target stays the full band) and a slim pad
+   around „Bearbeiten“ (0.25rem before, 0.5rem to the hairline) — so „Versandart & Zahlungsart“ and „Rechnungsadresse identisch“
+   keep one line from 390px with 0.5rem before the link; 320px: 0.25rem pads, so „Rechnungsadresse“ is never split */
+.chk-grp__hd { --chk-ic: 2rem; --chk-edit: 5.25rem; position: relative; display: flex; align-items: stretch; background: var(--color-paper); }
+@container (max-width: 18.74rem) { .chk-grp__hd { --chk-edit: 4.875rem; } .chk-grp__hd .chk-grp__edit { padding: 0 var(--space-1); } }
+.chk-grp__edit { position: absolute; top: 0; right: var(--chk-ic); bottom: 0; z-index: 1; display: inline-flex; align-items: center; padding: 0 var(--space-2) 0 var(--space-1); font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--color-teal); text-decoration: underline; text-decoration-thickness: 0.0625rem; text-underline-offset: 0.2em; white-space: nowrap; transition: color 0.15s; }
+.chk-grp__edit:hover,
+.chk-grp__edit:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+.chk-grp__edit:active { color: var(--color-teal-700); }
 .chk-grp.is-open .chk-grp__hd { box-shadow: 0 0.0625rem 0 var(--color-graphite-200); }
 /* one heading level for the peer sections (Liefer-, Rechnungsadresse, Versandart & Zahlungsart, Warenkorb, Bestellübersicht):
    kit h4, 1.125rem / 700 — the kit's size for block heads and accordion summaries (v2.47); was 16 · 18 · 20 px */
-.chk-grp__h { display: flex; flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 1.25; }   /* flex: the toggle fills the band's full height, so title and chevron centre on the pencil */
+.chk-grp__h { display: flex; flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 1.25; }   /* flex: the toggle fills the band's full height, so title, link and chevron share one centre line */
 .chk-grp__tg { display: flex; align-items: stretch; width: 100%; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; color: var(--color-digital-black); cursor: pointer; transition: color 0.18s, background-color 0.18s; }
 /* a title too long for one line (320 px, large text) wraps into two even lines („Versandart &“ / „Zahlungsart“); the band grows,
    both icons stay centred in their cells — never cut, never under an icon */
-.chk-grp__t { flex: 1 1 auto; align-self: center; min-width: 0; padding: var(--space-2) var(--space-3); hyphens: manual; text-wrap: balance; }
-/* kit accordion chevron (Section 04 .fza-icon: chevron-right turned down, up when open) — teal like the pencil,
-   in a 2.75rem cell at the right end with the same hairline as the pencil cell (mirrored) */
-.chk-grp .fza-icon { width: 2.75rem; height: auto; border-left: 0.0625rem solid var(--color-graphite-200); color: var(--color-teal); }
+.chk-grp__t { flex: 1 1 auto; align-self: center; min-width: 0; padding: var(--space-2) var(--chk-edit) var(--space-2) var(--space-4); hyphens: manual; text-wrap: balance; }
+/* kit accordion chevron (Section 04 .fza-icon: chevron-right turned down, up when open) — teal like the link,
+   in its own cell at the right end behind a hairline */
+.chk-grp .fza-icon { width: var(--chk-ic); height: auto; border-left: 0.0625rem solid var(--color-graphite-200); color: var(--color-teal); }
 .chk-grp .fza-icon svg { width: 1.25rem; height: 1.25rem; }
 .chk-grp.is-open .fza-icon svg { transform: rotate(-90deg); }
 .chk-grp__tg:hover,
 .chk-grp__tg:focus-visible { outline: none; color: var(--color-teal); background: var(--color-teal-50); }
-/* edit = kit icon NAV-25-bearbeiten, teal; hit area 2.75rem; hover / focus = kit hover look */
-.chk-pen { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; min-height: 2.75rem; color: var(--color-teal); transition: color 0.15s, background-color 0.15s; }
-.chk-grp__hd .chk-pen { border-right: 0.0625rem solid var(--color-graphite-200); }
-.chk-pen svg { width: 1.25rem; height: 1.25rem; }
-.chk-pen:hover,
-.chk-pen:focus-visible { outline: none; color: var(--color-teal-600); background: var(--color-teal-100); }
-.chk-grp__bd { padding: var(--space-3); }   /* phone inset 0.75rem = Warenkorb card and summary box */
+.chk-grp__bd { padding: var(--space-4); }   /* phones: 1rem on every side, the title's left edge */
 .chk-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-2); margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
 /* one value edge for the whole review card (roomy card ≥ 30rem: tablets, desktop): the label column is shared by the three data groups
    (CSS subgrid through the accordion parts), so „Adresse:“ and „Versanddatum:“ values start on one line — as wide as the widest label
@@ -381,23 +385,21 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 /* narrow card (320–360 px, large text): label over value once the value column gets narrower than the date range
    (0.75 + „Versanddatum:“ 7.25 + 0.5 + „01.12.2026 – 03.12.2026“ 11.25 + 0.75 = 20.5rem, + 0.25rem for wider Mac fonts) —
    values keep the full width; 375 px and up keep the label | value grid */
-/* narrow card (phones, < 30rem): ONE text edge — the body starts on the title edge (pencil cell 2.75rem + 0.75rem), like desktop.
+/* narrow card (phones, < 30rem): ONE text edge — title and body both start 1rem in from the card edge.
    Labels stand over full-width values in the kit .label style (0.8125rem / 600 — „13 px only for bold labels“), so the
-   address keeps ≤ 2 lines at 390 px (value 17.4rem wide instead of 15.8rem beside „Adresse:“) and nothing is cut at 320 px */
+   address keeps ≤ 2 lines at 390 px and nothing is cut at 320 px */
 @container (max-width: 29.99rem) {
-  .chk-grp__bd { --chk-bd-in: 3.5rem; padding-left: var(--chk-bd-in); }
   .chk-card .chk-kv { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .chk-card .chk-kv dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-800); }
-  .chk-grp__bd { padding-block: var(--space-4); }
   .chk-card .chk-kv dd + dt { margin-top: var(--space-3); }
 }
-/* roomy card (≥ 30rem): taller title band (3.5rem, square icon cells), body inset 1.5rem, rows 0.75rem apart and 1.5rem between
-   label and value; the body starts on the title line (icon cell 3.5rem + 1.25rem), so labels and title share one left edge */
+/* roomy card (≥ 30rem): taller title band (3.5rem, square chevron cell), title and body 1.5rem in from the card edge (one left
+   edge for title and labels), rows 0.75rem apart and 1.5rem between label and value */
 @container (min-width: 30rem) {
-  .chk-grp__hd { min-height: 3.5rem; }
-  .chk-pen, .chk-grp .fza-icon { width: 3.5rem; }
-  .chk-grp__t { padding-left: var(--space-5); }
-  .chk-grp__bd { --chk-bd-in: 4.75rem; padding: var(--space-5) var(--space-6) var(--space-6) var(--chk-bd-in); }
+  .chk-grp__hd { --chk-ic: 3.5rem; --chk-edit: 6.5rem; min-height: 3.5rem; }
+  .chk-grp__edit { padding: 0 var(--space-4); }
+  .chk-grp__t { padding-left: var(--space-6); }
+  .chk-grp__bd { padding: var(--space-5) var(--space-6) var(--space-6); }
   .chk-card .chk-kv { gap: var(--space-3) var(--space-6); }
 }
 
