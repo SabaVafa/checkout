@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adresse – Kasse | Metzler (Prototyp)</title>
+  <script>
+    /* the review page = Variante 1 (the „Vorher“ view and its switch were removed, 3 Dec 2026); set before first paint */
+    document.documentElement.lang = 'de'; document.documentElement.setAttribute('data-v', '1');
+  </script>
+  <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
+  <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
+  <link rel="stylesheet" href="zahlungsart.css?v=37">
+  <link rel="stylesheet" href="trust.css?v=19">
+  <link rel="stylesheet" href="sidecart.css?v=3">
+  <link rel="stylesheet" href="adresse.css?v=16">
+</head>
+<body>
+  <header class="chk-hdr">
+    <div class="container chk-hdr__in"><div class="chk-hdr__row">
+      <a class="chk-hdr__logo" href="https://edelstahl-tuerklingel.de/"><img src="metzler/project/claude-code/assets/a0d88d631a71b9797587b5839bb4d3ba.svg" alt="Metzler – zur Startseite" width="226" height="38"></a>
+      <a class="nx-cart__back chk-hdr__back" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Zurück zum Warenkorb"><svg aria-hidden="true" data-icon="NAV-09-chevron-links" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg><span class="chk-hdr__long">Zurück zum Warenkorb</span><span class="chk-hdr__short">Warenkorb</span></a>
+    </div></div>
+  </header>
+  <main id="inhalt">
+    <section class="section section--sm chk-section">
+      <div class="container">
+      <div class="chk" data-variant="1">
+        <div class="chk-grid">
+          <div class="chk-top">
+            <h1 class="sr-only">Adresse eingeben</h1>
+            <nav class="chk-steps chk-steps--all" aria-label="Bestellschritte">
+              <ol class="nx-flow__steps">
+                <li><span class="nx-flow__step is-current" aria-current="step"><span class="nx-flow__dot">1</span><span class="nx-flow__label">Adresse<span class="sr-only"> (Schritt 1 von 3, aktueller Schritt)</span></span></span></li>
+                <li class="nx-flow__line" aria-hidden="true"></li>
+                <li><a class="nx-flow__step" href="zahlungsart.html" data-goto="zahlungsart"><span class="nx-flow__dot">2</span><span class="nx-flow__label">Zahlungsart<span class="sr-only"> (Schritt 2 von 3)</span></span></a></li>
+                <li class="nx-flow__line" aria-hidden="true"></li>
+                <li><a class="nx-flow__step" href="index.html" data-goto="pruefen"><span class="nx-flow__dot">3</span><span class="nx-flow__label">Prüfen<span class="sr-only"> (Schritt 3 von 3)</span></span></a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="chk-main">
+            <form class="adr" id="adr-form" novalidate data-addr>
+              <section class="pay-sec adr-sec" aria-labelledby="adr-contact-h">
+                <div class="adr-sec__hd">
+                  <h2 class="pay-sec__h" id="adr-contact-h">Kontakt</h2>
+                  <p class="adr-login">Bereits Kunde? <button type="button" class="adr-login__btn" data-login>Anmelden</button></p>
+                </div>
+                <div class="adr-card">
+                  <div class="adr-grid">
+                    <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="adr-mail" type="email" placeholder=" " autocomplete="email" inputmode="email" required spellcheck="false" autocapitalize="off" aria-describedby="adr-mail-h adr-mail-e"><label for="adr-mail">E-Mail</label><span class="field__hint" id="adr-mail-h">Für Bestellbestätigung und Versandstatus</span></div>
+                    <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="adr-tel" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" aria-describedby="adr-tel-h adr-tel-e"><label for="adr-tel">Telefon (optional)</label><span class="field__hint" id="adr-tel-h">Nur für Rückfragen zur Lieferung</span></div>
+                  </div>
+                  <label class="checkbox-wrapper pay-card__same adr-check"><input class="pay-card__same-in" type="checkbox" id="adr-news" aria-controls="adr-news-note"><span class="checkbox" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="adr-check__t">Neuigkeiten und Angebote per E&#8209;Mail erhalten</span></label>
+                  <div class="alert alert-info alert--flat alert--compact adr-news-note" id="adr-news-note" role="status" hidden><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span><div class="alert__body"><p class="alert__title">Wir senden Ihnen eine E&#8209;Mail mit einem Freischalt-Link für den Erhalt unseres Newsletters. Die Abmeldung ist jederzeit möglich.</p></div></div>
+                </div>
+              </section>
+              <section class="pay-sec adr-sec" aria-labelledby="adr-bill-h">
+                <div class="adr-sec__hd">
+                  <h2 class="pay-sec__h" id="adr-bill-h">Rechnungsadresse</h2>
+                  <fieldset class="adr-type"><legend class="sr-only">Ich bestelle als</legend>
+                    <label class="radio-wrapper adr-type__opt is-checked"><input class="adr-type__in" type="radio" name="adr-type" value="privat" checked><span class="radio active" aria-hidden="true"></span>Privatkunde</label>
+                    <label class="radio-wrapper adr-type__opt"><input class="adr-type__in" type="radio" name="adr-type" value="firma"><span class="radio" aria-hidden="true"></span>Firma</label>
+                  </fieldset>
+                </div>
+                <div class="adr-card">
+                  <div class="adr-grid">
+                    <div class="adr-f adr-f--full adr-firm" id="adr-firm" hidden><div class="adr-grid">
+                      <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="b-firma" type="text" placeholder=" " autocomplete="billing organization" required aria-describedby="b-firma-e"><label for="b-firma">Firma</label></div>
+                      <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="b-ust" type="text" placeholder=" " autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="b-ust-h b-ust-e"><label for="b-ust">USt-IdNr. (optional)</label><span class="field__hint" id="b-ust-h">Für Rechnungen ohne Umsatzsteuer innerhalb der EU</span></div>
+                    </div></div>
+                    <div class="field-wrapper adr-f adr-f--half"><input class="form-control" id="b-vn" type="text" placeholder=" " autocomplete="billing given-name" required autocapitalize="words" aria-describedby="b-vn-e"><label for="b-vn">Vorname</label></div>
+                    <div class="field-wrapper adr-f adr-f--half"><input class="form-control" id="b-nn" type="text" placeholder=" " autocomplete="billing family-name" required autocapitalize="words" aria-describedby="b-nn-e"><label for="b-nn">Nachname</label></div>
+                    <div class="field-wrapper adr-f adr-f--street"><input class="form-control" id="b-str" type="text" placeholder=" " autocomplete="billing address-line1" required aria-describedby="b-str-e"><label for="b-str">Straße</label></div>
+                    <div class="field-wrapper adr-f adr-f--nr"><input class="form-control" id="b-nr" type="text" placeholder=" " autocomplete="off" required maxlength="10" aria-describedby="b-nr-e"><label for="b-nr">Hausnr.</label></div>
+                    <div class="adr-f adr-f--full adr-more"><button type="button" class="adr-more__btn" aria-expanded="false" aria-controls="b-zus-w" data-more><svg aria-hidden="true" data-icon="NAV-22-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/></svg>Adresszusatz hinzufügen</button></div>
+                    <div class="field-wrapper adr-f adr-f--full" id="b-zus-w" hidden><input class="form-control" id="b-zus" type="text" placeholder=" " autocomplete="billing address-line2" aria-describedby="b-zus-h b-zus-e"><label for="b-zus">Adresszusatz (optional)</label><span class="field__hint" id="b-zus-h">z.&nbsp;B. c/o, Etage, Hinterhaus</span></div>
+                    <div class="field-wrapper adr-f adr-f--plz"><input class="form-control" id="b-plz" type="text" placeholder=" " autocomplete="billing postal-code" inputmode="numeric" required maxlength="10" aria-describedby="b-plz-e"><label for="b-plz">PLZ</label></div>
+                    <div class="field-wrapper adr-f adr-f--ort"><input class="form-control" id="b-ort" type="text" placeholder=" " autocomplete="billing address-level2" required autocapitalize="words" aria-describedby="b-ort-e"><label for="b-ort">Ort</label></div>
+                    <div class="field-wrapper adr-f adr-f--land adr-select"><select class="form-control" id="b-land" autocomplete="billing country" aria-describedby="b-land-e"><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz</option><option disabled>──────────</option><option value="Belgien">Belgien</option><option value="Bulgarien">Bulgarien</option><option value="Dänemark">Dänemark</option><option value="Estland">Estland</option><option value="Finnland">Finnland</option><option value="Frankreich">Frankreich</option><option value="Griechenland">Griechenland</option><option value="Irland">Irland</option><option value="Italien">Italien</option><option value="Kroatien">Kroatien</option><option value="Lettland">Lettland</option><option value="Litauen">Litauen</option><option value="Luxemburg">Luxemburg</option><option value="Malta">Malta</option><option value="Niederlande">Niederlande</option><option value="Polen">Polen</option><option value="Portugal">Portugal</option><option value="Rumänien">Rumänien</option><option value="Schweden">Schweden</option><option value="Slowakei">Slowakei</option><option value="Slowenien">Slowenien</option><option value="Spanien">Spanien</option><option value="St. Martin">St. Martin</option><option value="Tschechien">Tschechien</option><option value="Ungarn">Ungarn</option><option value="Vereinigtes Königreich">Vereinigtes Königreich</option><option value="Zypern">Zypern</option></select><label for="b-land">Land</label><svg class="adr-select__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></div>
+                  </div>
+                  <div class="adr-same"><label class="checkbox-wrapper pay-card__same adr-check"><input class="pay-card__same-in" type="checkbox" id="adr-same" checked aria-controls="s-block"><span class="checkbox checked-filter" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="adr-check__t">Lieferadresse entspricht der Rechnungsadresse</span></label></div>
+                </div>
+              </section>
+              <section class="pay-sec adr-sec" id="s-block" aria-labelledby="adr-ship-h" hidden>
+                <h2 class="pay-sec__h" id="adr-ship-h">Lieferadresse</h2>
+                <div class="adr-card">
+                  <div class="adr-grid">
+                    <div class="field-wrapper adr-f adr-f--half"><input class="form-control" id="s-vn" type="text" placeholder=" " autocomplete="shipping given-name" required autocapitalize="words" aria-describedby="s-vn-e"><label for="s-vn">Vorname</label></div>
+                    <div class="field-wrapper adr-f adr-f--half"><input class="form-control" id="s-nn" type="text" placeholder=" " autocomplete="shipping family-name" required autocapitalize="words" aria-describedby="s-nn-e"><label for="s-nn">Nachname</label></div>
+                    <div class="field-wrapper adr-f adr-f--street"><input class="form-control" id="s-str" type="text" placeholder=" " autocomplete="shipping address-line1" required aria-describedby="s-str-e"><label for="s-str">Straße</label></div>
+                    <div class="field-wrapper adr-f adr-f--nr"><input class="form-control" id="s-nr" type="text" placeholder=" " autocomplete="off" required maxlength="10" aria-describedby="s-nr-e"><label for="s-nr">Hausnr.</label></div>
+                    <div class="adr-f adr-f--full adr-more"><button type="button" class="adr-more__btn" aria-expanded="false" aria-controls="s-zus-w" data-more><svg aria-hidden="true" data-icon="NAV-22-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/></svg>Adresszusatz hinzufügen</button></div>
+                    <div class="field-wrapper adr-f adr-f--full" id="s-zus-w" hidden><input class="form-control" id="s-zus" type="text" placeholder=" " autocomplete="shipping address-line2" aria-describedby="s-zus-h s-zus-e"><label for="s-zus">Adresszusatz (optional)</label><span class="field__hint" id="s-zus-h">z.&nbsp;B. c/o, Etage, Hinterhaus</span></div>
+                    <div class="field-wrapper adr-f adr-f--plz"><input class="form-control" id="s-plz" type="text" placeholder=" " autocomplete="shipping postal-code" inputmode="numeric" required maxlength="10" aria-describedby="s-plz-e"><label for="s-plz">PLZ</label></div>
+                    <div class="field-wrapper adr-f adr-f--ort"><input class="form-control" id="s-ort" type="text" placeholder=" " autocomplete="shipping address-level2" required autocapitalize="words" aria-describedby="s-ort-e"><label for="s-ort">Ort</label></div>
+                    <div class="field-wrapper adr-f adr-f--land adr-select"><select class="form-control" id="s-land" autocomplete="shipping country" aria-describedby="s-land-e"><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz</option><option disabled>──────────</option><option value="Belgien">Belgien</option><option value="Bulgarien">Bulgarien</option><option value="Dänemark">Dänemark</option><option value="Estland">Estland</option><option value="Finnland">Finnland</option><option value="Frankreich">Frankreich</option><option value="Griechenland">Griechenland</option><option value="Irland">Irland</option><option value="Italien">Italien</option><option value="Kroatien">Kroatien</option><option value="Lettland">Lettland</option><option value="Litauen">Litauen</option><option value="Luxemburg">Luxemburg</option><option value="Malta">Malta</option><option value="Niederlande">Niederlande</option><option value="Polen">Polen</option><option value="Portugal">Portugal</option><option value="Rumänien">Rumänien</option><option value="Schweden">Schweden</option><option value="Slowakei">Slowakei</option><option value="Slowenien">Slowenien</option><option value="Spanien">Spanien</option><option value="St. Martin">St. Martin</option><option value="Tschechien">Tschechien</option><option value="Ungarn">Ungarn</option><option value="Vereinigtes Königreich">Vereinigtes Königreich</option><option value="Zypern">Zypern</option></select><label for="s-land">Land</label><svg class="adr-select__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></div>
+                    <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="s-firma" type="text" placeholder=" " autocomplete="shipping organization" aria-describedby="s-firma-e"><label for="s-firma">Firma (optional)</label></div>
+                    <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="s-tel" type="tel" placeholder=" " autocomplete="shipping tel" inputmode="tel" aria-describedby="s-tel-e"><label for="s-tel">Telefon (optional)</label></div>
+                  </div>
+                  <p class="adr-note">Lieferung an eine Packstation: „Packstation&nbsp;123“ als Straße und Ihre Postnummer als Adresszusatz eingeben.</p>
+                  <div class="adr-same"><label class="checkbox-wrapper pay-card__same adr-check"><input class="pay-card__same-in" type="checkbox" id="s-save"><span class="checkbox" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="adr-check__t">Lieferadresse zu meinen bestehenden Lieferadressen hinzufügen</span></label></div>
+                </div>
+              </section>
+              <section class="pay-sec adr-sec" aria-labelledby="adr-acc-h">
+                <h2 class="pay-sec__h" id="adr-acc-h">Kundenkonto <span class="adr-opt">(optional)</span></h2>
+                <div class="adr-card">
+                  <label class="checkbox-wrapper pay-card__same adr-check"><input class="pay-card__same-in" type="checkbox" id="adr-acc" aria-controls="adr-pw-w"><span class="checkbox" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="adr-check__t">Kundenkonto anlegen<span class="adr-check__sub">Bestellungen verfolgen und beim nächsten Mal schneller bestellen.</span></span></label>
+                  <div class="adr-pw" id="adr-pw-w" hidden><div class="adr-grid">
+                    <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="adr-pw" type="password" placeholder=" " autocomplete="off" required spellcheck="false" autocapitalize="off" aria-describedby="adr-pw-h adr-pw-e"><label for="adr-pw">Passwort</label><button type="button" class="adr-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="adr-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="adr-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="eye-off-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#eye-off-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button><span class="field__hint" id="adr-pw-h">Mindestens 8&nbsp;Zeichen</span></div>
+                  </div></div>
+                </div>
+              </section>
+              <p class="adr-privacy">Wir verwenden Ihre Daten nur für Ihre Bestellung. <a href="https://edelstahl-tuerklingel.de/datenschutz" target="_blank" rel="noopener" data-legal="datenschutz">Datenschutzerklärung</a></p>
+              <div class="pay-actions">
+                <a class="chk-backlink pay-back" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb"><svg aria-hidden="true" data-icon="NAV-09-chevron-links" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>Zurück zum Warenkorb</a>
+                <button type="submit" class="btn btn-primary btn-lg pay-next">Weiter zur Zahlungsart</button>
+              </div>
+            </form>
+            <section class="chk-perks chk-perks--main" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
+          </div>
+          <div class="chk-side">
+          <button type="button" class="chk-sumbar" aria-expanded="false" aria-controls="sum-panel-v1" data-sumbar><span class="chk-sumbar__label">Bestellübersicht<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span><span class="chk-sumbar__total"><span class="sr-only">, Gesamtsumme </span><span data-total>3.393,99&nbsp;€</span></span></button>
+          <div class="chk-sumpanel" id="sum-panel-v1">
+          <aside class="nx-csum chk-sum" aria-labelledby="sum-v1">
+            <div class="chk-sum__head"><h2 class="h4 chk-sum__title" id="sum-v1">Bestellübersicht<span class="ck-drawer__count"><span class="sr-only">, </span>7&nbsp;Artikel · 6&nbsp;Positionen</span></h2><a class="chk-sum__edit" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Warenkorb bearbeiten">Bearbeiten</a></div>
+            <section class="chk-sum__cart" aria-label="Ihre Artikel">
+            <div class="ck-drawer__list">
+              <div class="ck-mini" id="v1-ci-1" tabindex="-1"><div class="ck-mini__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</p><p class="ck-mini__meta">Anzahl: 1</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-1" aria-label="Konfiguration ansehen: Metzler XDM10 Video-Türsprechanlage | 3 Klingeltaster | Maxior">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-1" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>999,00&nbsp;€</b></span></p></div></div>
+              <div class="ck-mini" id="v1-ci-2" tabindex="-1"><div class="ck-mini__media"><img src="products/siebert-default-160.webp" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</p><p class="ck-mini__meta">Anzahl: 1</p><p class="ck-mini__price"><span>Zwischensumme</span><span><b>89,99&nbsp;€</b></span></p></div></div>
+              <div class="ck-mini" id="v1-ci-3" tabindex="-1"><div class="ck-mini__media"><img src="products/vdm10-colson-160.webp" srcset="products/vdm10-colson-160.webp 160w, products/vdm10-colson-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler VDM10 2.0 Video-Türsprechanlage | 1&nbsp;Klingeltaster | Colson</p><p class="ck-mini__meta">Anzahl: 1</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-3" aria-label="Konfiguration ansehen: Metzler VDM10 2.0 Video-Türsprechanlage | 1 Klingeltaster | Colson">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-3" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Aufputz-Montagerahmen</span><span class="ck-cfg__p">25,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Netzteil 24&nbsp;V</span><span class="ck-cfg__p">25,00&nbsp;€</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>699,00&nbsp;€</b></span></p></div></div>
+              <div class="ck-mini" id="v1-ci-4" tabindex="-1"><div class="ck-mini__media"><img src="products/innenstation-ultra-160.webp" srcset="products/innenstation-ultra-160.webp 160w, products/innenstation-ultra-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Intercom Innenstation Ultra, 10&nbsp;Zoll Touchscreen, LAN PoE, schwarz</p><p class="ck-mini__meta">Anzahl: 1</p><p class="ck-mini__price"><span>Zwischensumme</span><span><b>329,00&nbsp;€</b></span></p></div></div>
+              <div class="ck-mini" id="v1-ci-5" tabindex="-1"><div class="ck-mini__media"><img src="products/lepo-160.webp" srcset="products/lepo-160.webp 160w, products/lepo-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo</p><p class="ck-mini__meta">Anzahl: 2</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-5" aria-label="Konfiguration ansehen: Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-5" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>378,00&nbsp;€</b><del><span class="sr-only">statt </span>418,00&nbsp;€</del></span></p></div></div>
+              <div class="ck-mini" id="v1-ci-6" tabindex="-1"><div class="ck-mini__media"><img src="products/sdm10x-160.webp" srcset="products/sdm10x-160.webp 160w, products/sdm10x-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X</p><p class="ck-mini__meta">Anzahl: 1</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-6" aria-label="Konfiguration ansehen: Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-6" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">RFID-Kartenleser</span><span class="ck-cfg__p">50,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>899,00&nbsp;€</b></span></p></div></div>
+            </div>
+            </section>
+            <div class="chk-sum__zone">
+            <div class="chk-sum__foot" id="sum-foot-v1">
+            <div class="chk-voucher" data-voucher>
+              <button type="button" class="chk-voucher__toggle" aria-expanded="false" aria-controls="vch-panel-v1">Gutschein einlösen<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
+              <div class="chk-voucher__panel" id="vch-panel-v1">
+                <div class="chk-voucher__inner">
+                  <div class="chk-voucher__row">
+                    <div class="chk-voucher__field">
+                      <input class="form-control" type="text" id="vch-in-v1" placeholder=" " autocomplete="off" spellcheck="false" aria-describedby="vch-msg-v1">
+                      <label class="chk-voucher__label" for="vch-in-v1">Gutscheincode</label>
+                    </div>
+                    <button type="button" class="chk-voucher__apply">Einlösen</button>
+                  </div>
+                  <p class="chk-voucher__msg" id="vch-msg-v1" role="status"></p>
+                </div>
+              </div>
+            </div>
+            <hr class="nx-csum__hr chk-sum__hr">
+            <div class="nx-csum__row chk-sum__line chk-sum__disc" hidden><span data-disc-label>Gutschein</span><span data-disc>−0,00&nbsp;€</span></div>
+            <div class="nx-csum__row nx-csum__row--total"><span>Gesamtsumme</span><span data-total>3.393,99&nbsp;€</span></div>
+            <div class="nx-csum__row nx-csum__row--sub"><span>inkl. 19&nbsp;% USt.</span><span data-tax>541,90&nbsp;€</span></div>
+            <div class="nx-csum__row chk-sum__line chk-sum__ship"><span><a class="nx-link" href="https://edelstahl-tuerklingel.de/zahlung-und-versand" target="_blank" rel="noopener" data-legal="versand">Versandkosten</a><span class="chk-sum__carrier"><span aria-hidden="true"> · </span><span class="sr-only">, Versand mit </span>DHL Paket</span></span><span>0,00&nbsp;€</span></div>
+            </div>
+            <section class="chk-perks" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
+            </div>
+          </aside>
+          </div>
+          </div>
+          <!-- checkout footer (live /Bestellvorgang): the kit footer, reduced to its checkout parts in zahlungsart.css (.chk-foot) -->
+          <div class="chk-foot"><div data-metzler-footer></div></div>
+        </div>
+        <div class="kaufleiste chk-bar">
+          <div class="kaufleiste__inner">
+            <p class="kaufleiste__info" id="kl-info-v1"><span class="kaufleiste__label">Gesamtsumme</span><span class="kaufleiste__price" data-total>3.393,99&nbsp;€</span><span class="kaufleiste__label">inkl. USt.</span></p>
+            <button type="submit" class="kaufleiste__cta" form="adr-form"><span>Weiter zur Zahlungsart</span></button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+  <script src="metzler/project/claude-code/bundle.js"></script>
+  <script src="zahlungsart.js?v=29"></script>
+  <script src="adresse.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* ═══ Kasse · Schritt 3 „Prüfen“ — Karte abgelehnt (Prototyp) ═══
+   Loads after zahlungsart.css (Prüfen base + payment tiles and card form). The decline sits on top of the review: the kit's
+   error alert (focused, read out), then the ways to pay, the same card first. „Zahlungspflichtig bestellen“ stays the one button */
+.dec { margin-bottom: var(--space-10); }
+.dec[hidden] { display: none; }
+.dec.is-new { animation: chk-in 0.32s cubic-bezier(0.2, 0, 0, 1); }
+.dec__alert { margin-bottom: var(--space-8); scroll-margin-top: var(--space-4); }
+.dec__alert:focus { outline: none; }
+.dec__alert .alert__title { font-size: 1.125rem; }
+.dec__h { margin-bottom: var(--space-3); }
+/* the tip under „Erneut mit Visa •••• 1111“: under the name, the full rest of the row */
+.pay-opt .dec-tip { grid-column: 2 / -1; margin-top: var(--space-1); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+/* the review row follows the choice */
+[data-paid] .chk-logo { transition: opacity 0.15s; }
+@media (max-width: 47.9375rem) {
+  .dec { margin-bottom: 1.75rem; }
+  .dec__alert { margin-bottom: var(--space-6); }
+  .dec__alert .alert__title { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dec.is-new { animation: none; } }

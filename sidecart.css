@@ -1,0 +1,20 @@
+/* ═══ Summary pane = the side cart (Kasse: Zahlungsart, Prüfen, Karte abgelehnt) ═══
+   User: „for the side section style, you have to be consistent with the side cart“ (Cross-sell/Warenkorb/warenkorb.html,
+   .ck-drawer). Taken 1:1 from there: a white panel (head + list), the white fade over the list's bottom edge while more items
+   sit below, and the sticky price section on paper (#F5F6FA) under a graphite-300 hairline, edge to edge — here it holds the
+   voucher, the totals, the order button and „Ihre Vorteile“. Totals in the side cart's order and type: „Gesamtsumme“ 1rem bold
+   with the amount at 1.125rem extra bold, then „inkl. 19 % USt.“ and „Versandkosten · DHL Paket … 0,00 €“ at 0.875rem in grey.
+   One deliberate difference: the head's hairline stays graphite-200, because it continues the page header's divider */
+@media (min-width: 64rem) {
+  [data-variant="1"] .chk-grid > .chk-side { background: var(--color-white); }
+  /* the price section: paper, edge to edge, down to the pane's bottom edge */
+  .chk-side .chk-sum__zone { margin: var(--space-4) calc(-1 * var(--v1-pad)) calc(-1 * var(--space-8)); padding: var(--space-4) var(--v1-pad) var(--space-5); border-top: 0.0625rem solid var(--color-graphite-300); background: var(--color-paper); }
+  /* list end: the side cart's white fade (40px) instead of a shadow; the top keeps its soft shadow under the head */
+  .ck-drawer__list::after { height: 2.5rem; margin-top: -2.5rem; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--color-white)); }
+}
+/* totals, every size (pane, phone drop-down, order bar) — the side cart's .ck-drawer__sub / .ck-drawer__line */
+.chk-sum .nx-csum__row--total, .chk-bar .nx-csum__row--total { align-items: baseline; font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
+.chk-sum .nx-csum__row--total > :last-child, .chk-bar .nx-csum__row--total > :last-child { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.chk-sum .nx-csum__row--sub, .chk-sum .chk-sum__ship, .chk-bar .nx-csum__row--sub, .chk-bar .chk-sum__ship { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-graphite-600); font-variant-numeric: tabular-nums; }
+.chk-sum__ship .nx-link { color: var(--color-teal); }
+.chk-sum__carrier { color: var(--color-graphite-600); }

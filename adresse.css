@@ -1,0 +1,87 @@
+/* ═══ Kasse · Schritt 1 „Adresse“ (Prototyp) ═══
+   Loads after zahlungsart.css (checkout shell: header, step bar, side-cart summary, order bar), trust.css and sidecart.css.
+   The live address step's fields and options (2026-12-07), designed to checkout best practice: four paper cards — Kontakt
+   („Bereits Kunde? Anmelden“ in the heading row), Rechnungsadresse (Privatkunde | Firma in the heading row; PLZ | Ort | Land in
+   one row; „Lieferadresse entspricht der Rechnungsadresse“ at the card's foot, unticked → its own Lieferadresse section),
+   Kundenkonto (optional) — kit floating-label fields on a 12-column grid, Adresszusatz behind a link under Straße, optional
+   fields say so, errors on leaving a field. Spacing keeps the shell's rhythm (the user: never save space by removing gaps) */
+.adr .adr-sec:first-child { margin-top: 0; }   /* step bar → first heading as on the payment page (2rem, from the shell) */
+/* heading row: the title left, a quiet companion right (login · customer type); wraps on narrow screens */
+.adr-sec__hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-3); }
+.adr-sec__hd .pay-sec__h { margin: 0; }
+.adr-login { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+.adr-login__btn { display: inline-flex; align-items: center; min-height: 2.75rem; margin: -0.625rem 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.adr-login__btn:hover, .adr-login__btn:focus-visible { outline: none; color: var(--color-teal-700); }
+/* a section = heading + one paper card with white fields (user 2026-12-07) */
+.adr-card { padding: var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+.adr-card .form-control { background-color: var(--color-white); }
+/* the kit's floated label and error tag cut the border with a white patch: paper above the border line, white below */
+.adr-card .field-wrapper .form-control:focus + label, .adr-card .field-wrapper .form-control:not(:placeholder-shown) + label { background: linear-gradient(var(--color-paper) 0 0.5625rem, var(--color-white) 0.5625rem); }
+.adr-card .field__error { background: linear-gradient(var(--color-white) 0 0.5rem, var(--color-paper) 0.5rem); }
+.adr-opt { font-weight: 400; color: var(--color-graphite-600); }   /* „Kundenkonto (optional)“: same size and baseline as the heading, like „Telefon (optional)“ */
+/* fields: 12 columns — Vorname | Nachname, Straße | Hausnr., PLZ | Ort (+ Land from 40rem), the rest full */
+.adr-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+.adr-f--full, .adr-f--land { grid-column: 1 / -1; }
+.adr-f--half { grid-column: span 6; }
+.adr-f--street { grid-column: span 8; }
+.adr-f--nr { grid-column: span 4; }
+.adr-f--plz { grid-column: span 4; }
+.adr-f--ort { grid-column: span 8; }
+@media (min-width: 40rem) {
+  .adr-f--plz { grid-column: span 3; }
+  .adr-f--ort { grid-column: span 5; }
+  .adr-f--land { grid-column: span 4; }
+}
+.adr [hidden] { display: none !important; }
+.adr select.form-control { height: 2.75rem; padding-right: 2.75rem; appearance: none; -webkit-appearance: none; cursor: pointer; }   /* Land: the text fields' height, the kit chevron (NAV-11) in place of the browser arrow */
+.adr-select__chev { position: absolute; top: 0.875rem; right: 0.875rem; width: 1rem; height: 1rem; color: var(--color-graphite-700); pointer-events: none; }
+.adr-select:hover .adr-select__chev { color: var(--color-teal); }
+.adr .form-control:-webkit-autofill { -webkit-box-shadow: 0 0 0 62.5rem var(--color-teal-50) inset; }   /* autofilled fields: a calm brand tint, not the browser's yellow */
+/* Adresszusatz: a link in its own grid row under Straße — the row gap above and below equals every other field row
+   (an open second address line confuses more than it helps) */
+.adr-more { display: flex; }
+.adr-more__btn { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.5rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; line-height: 1.5rem; font-weight: 700; color: var(--color-teal); cursor: pointer; }
+.adr-more__btn svg { width: 1rem; height: 1rem; }
+.adr-more__btn:hover, .adr-more__btn:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 0.2em; }
+/* Privatkunde | Firma: kit radios in the heading row; the 44px tap height overlaps the row instead of growing it */
+.adr-type { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); min-width: 0; margin: -0.6875rem 0; padding: 0; border: 0; }
+.adr-type__opt { min-height: 2.75rem; }
+.adr-type__opt:has(.adr-type__in:focus-visible) .radio:not(.active) { border-color: var(--color-teal); }
+.adr-type__in { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+/* checkboxes (kit) with an optional second line */
+.adr-card > .adr-check:first-child, .adr-same > .adr-check { margin-top: 0; }
+.adr-check { align-items: flex-start; }
+.adr-check__t { display: block; }
+.adr-check__sub { display: block; margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.adr-pw { margin-top: var(--space-6); }
+.adr-news-note { margin-top: var(--space-4); }   /* newsletter ticked: the double-opt-in note */
+/* the same-address tick closes the billing card, under a hairline with full spacing on both sides */
+.adr-same { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 0.0625rem solid var(--color-graphite-200); }
+.adr-note { margin: var(--space-4) 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+/* password with show / hide (kit NAV-14 / NAV-15), the button inside the field */
+.adr-pw .form-control { padding-right: 3rem; }
+.adr-pw__eye { position: absolute; top: 0; right: 0; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-graphite-700); cursor: pointer; }
+.adr-pw__eye svg { width: 1.25rem; height: 1.25rem; }
+.adr-pw__eye:hover, .adr-pw__eye:focus-visible { outline: none; color: var(--color-teal); }
+.adr-pw__hide, .adr-pw__eye[aria-pressed="true"] .adr-pw__show { display: none; }
+.adr-pw__eye[aria-pressed="true"] .adr-pw__hide { display: block; }
+/* e-mail typo help under the field: „Meinten Sie …@gmail.com?“ */
+.adr-suggest { display: block; margin-top: 0.3125rem; font-size: 0.8125rem; line-height: 1.45; color: var(--color-graphite-700); }
+.adr-suggest button { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.adr-filled { animation: chk-fade 0.3s ease-out; }   /* Ort filled from the PLZ */
+/* the privacy note belongs to the buttons: the section gap above it (2.5rem, phones 1.75rem — as .pay-sec), 1rem to the buttons (as Prüfen's terms note) */
+.adr-privacy { margin: var(--space-6) 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }   /* closer to the last card than a section step (user: the 2.5rem looked detached) */
+.adr-privacy + .pay-actions { margin-top: var(--space-4); }
+@media (max-width: 47.9375rem) { .adr-privacy { margin-top: var(--space-5); } }
+.adr-privacy a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+.adr-privacy a:hover, .adr-privacy a:focus-visible { outline: none; color: var(--color-teal-700); }
+.adr .field__error { animation: chk-fade 0.18s ease-out; }
+/* phones */
+@media (max-width: 47.9375rem) {
+  .adr-sec__hd .adr-type { flex-basis: 100%; margin: -0.375rem 0 -0.125rem; }   /* wrapped under the heading: its own row, clear of the card */
+}
+@media (max-width: 29.99rem) {
+  .adr-card { padding: var(--space-5) var(--space-4); }
+  .adr-grid { column-gap: var(--space-3); }
+}
+@media (prefers-reduced-motion: reduce) { .adr-filled, .adr .field__error { animation: none; } }

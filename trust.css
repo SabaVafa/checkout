@@ -1,0 +1,32 @@
+/* ═══ „Ihre Vorteile“ — Kasse (Zahlungsart, Prüfen, Karte abgelehnt) ═══
+   The live checkout's „Ihre Vorteile“ block (user: „grab the live version“), refined by the UI designer: the same three items
+   with the live icons (trust/: Trusted Shops seal, service, shipping — byte-exact from the shop) and the live facts, set as one
+   card with hairline rows — bold title, quiet text line — 36px icons instead of 45, about 200px instead of the live 421.
+   Desktop: in the summary pane right under the order button (Zahlungsart: under the totals). Phones: in the page flow under the
+   step's content (three rows in the sticky order bar would cover the screen) */
+.chk-perks { margin-top: var(--space-5); }
+/* the card = the home page's review card (live rating-widget .review-card): white, 1px graphite-300 (#DADADA) border, 8px radius,
+   graphite-100 (#F0F0F0) dividers inside (its .review-date line) — it stands on the grey price section like the reviews on the grey page */
+.chk-perks__list { margin: 0; padding: 0; overflow: hidden; list-style: none; border: 0.0625rem solid var(--color-graphite-300); border-radius: var(--radius-lg); background: var(--color-white); }
+.chk-perks__list li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; column-gap: var(--space-3); padding: 0.625rem var(--space-4); }
+.chk-perks__list li + li { border-top: 0.0625rem solid var(--color-graphite-100); }
+.chk-perks__list img { display: block; width: 2.25rem; height: 2.25rem; }
+.chk-perks__list b { display: block; font-size: 0.8125rem; font-weight: 700; line-height: 1.3; color: var(--color-digital-black); }
+.chk-perks__list span { display: block; margin-top: 0.0625rem; font-size: 0.75rem; line-height: 1.45; color: var(--color-graphite-700); }
+.chk-perks__list a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; white-space: nowrap; }
+.chk-perks__list a:hover, .chk-perks__list a:focus-visible { outline: none; color: var(--color-teal-700); }
+/* desktop pane: a white card within the content width (user: not full width), the pane's 2rem gap below it (user: „it needs
+   gap at the bottom“), no outer borders; the dividers between rows are inset to the row text instead of running edge to edge */
+@media (min-width: 64rem) {
+  .chk-sum .chk-perks__list li { position: relative; }
+  .chk-sum .chk-perks__list li + li { border-top: 0; }
+  .chk-sum .chk-perks__list li + li::before { content: ""; position: absolute; top: 0; left: var(--space-4); right: var(--space-4); height: 0.0625rem; background: var(--color-graphite-100); }
+}
+/* desktop: the pane copy; phones: the copy in the page flow */
+.chk-perks--main { display: none; }
+@media (max-width: 63.9375rem) {
+  .chk-sum .chk-perks { display: none; }
+  .chk-perks--main { display: block; margin-top: var(--space-8); }
+  .chk-perks--main .chk-perks__list b { font-size: 0.875rem; }
+  .chk-perks--main .chk-perks__list span { font-size: 0.8125rem; }
+}

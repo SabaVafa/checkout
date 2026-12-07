@@ -69,7 +69,7 @@
      price line under it are in view — never so far that the toggle itself leaves the top (user: „scroll … to make the full
      dropdown box visible“) ── */
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.ck-mini__cfg-toggle');
+    var btn = e.target.closest('.ck-mini__cfg-toggle, .ck-cfg-toggle');   /* side list + the cart-style list on Prüfen */
     if (!btn) return;
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
@@ -85,7 +85,8 @@
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still || !panel.animate) { panel.hidden = !open; if (done) done(); return; }
     panel.hidden = false;
-    var cs = getComputedStyle(panel), gap = parseFloat(getComputedStyle(panel.parentElement.parentElement).rowGap) || 0;
+    var grid = panel.closest('.ck-item__main') || panel.parentElement.parentElement;   /* the grid whose row gap opens with the box */
+    var cs = getComputedStyle(panel), gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
     var full = { height: panel.offsetHeight + 'px', opacity: 1, marginTop: cs.marginTop, borderTopWidth: cs.borderTopWidth, borderBottomWidth: cs.borderBottomWidth };
     var shut = { height: '0px', opacity: 0, marginTop: (parseFloat(cs.marginTop) - gap) + 'px', borderTopWidth: '0px', borderBottomWidth: '0px' };
     panel.style.overflow = 'hidden';
@@ -241,7 +242,7 @@
       btn.classList.remove('is-busy');
       btn.removeAttribute('aria-disabled');
       btn.removeAttribute('aria-busy');
-      toast(TEXT.order);
+      window.chkGo('bestaetigung');   /* the order went through: the confirmation */
     }, 1600);
   }
 
@@ -297,9 +298,12 @@
     o.querySelector('.chk-legal__x').focus({ preventScroll: true });
   }
 
+  /* the checkout pages link up (step labels, back links, „Bearbeiten“): local files; the publish copies name Prüfen pruefen.html (window.CHK_PAGES) */
+  var PAGES = window.CHK_PAGES || { adresse: 'adresse.html', zahlungsart: 'zahlungsart.html', pruefen: 'index.html', bestaetigung: 'bestaetigung.html' };
+  window.chkGo = function (step, query) { location.href = PAGES[step] + (query || ''); };   /* same frame: the pages sit side by side in every artifact */
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-goto]');
-    if (g) { e.preventDefault(); toast(TEXT[g.getAttribute('data-goto')] || ''); return; }
+    if (g) { e.preventDefault(); var k = g.getAttribute('data-goto'); if (PAGES[k]) window.chkGo(k); else toast(TEXT[k] || ''); return; }
     var l = e.target.closest('[data-legal]');
     if (l && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLegal(l); return; }
     var o = e.target.closest('[data-order]');
@@ -362,7 +366,8 @@
   var lowMq = window.matchMedia ? window.matchMedia('(max-height: 37.5rem)') : null;   /* landscape phones: the bar would cover most of the screen */
   function placeFoot() {
     if (!foot || !barEl) return;
-    var inBar = !!(phoneMq && phoneMq.matches) && !(lowMq && lowMq.matches);
+    var rem = parseFloat(getComputedStyle(root).fontSize) || 16;   /* the live window size: media-query results can lag a rotation by one step (audit) */
+    var inBar = window.innerWidth <= 63.9375 * rem && window.innerHeight > 37.5 * rem;
     if (inBar && foot.parentNode !== barEl) barEl.insertBefore(foot, barEl.firstChild);
     if (!inBar && foot.parentNode !== footHome) footHome.insertBefore(foot, footNext);   /* pane (desktop) or the top drop-down (low phones) */
     barEl.classList.toggle('has-foot', inBar);
@@ -370,6 +375,8 @@
   }
   if (phoneMq && phoneMq.addEventListener) phoneMq.addEventListener('change', placeFoot);
   if (lowMq && lowMq.addEventListener) lowMq.addEventListener('change', placeFoot);
+  window.addEventListener('resize', placeFoot);   /* rotation: the media-query change event is not always fired (audit) */
+  window.addEventListener('orientationchange', placeFoot);
   placeFoot();
   if ('ResizeObserver' in window && barEl) new ResizeObserver(function () { barHeight(); }).observe(barEl);   /* the bar grows with the voucher */
 

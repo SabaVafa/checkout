@@ -1,0 +1,218 @@
+/* ═══ Kasse · Schritt 1 „Adresse“ (Prototyp) ═══
+   Runs after zahlungsart.js (shell: summary, voucher, order bar, legal pop-ups, window.chkToast). No network requests.
+   Privatkunde | Firma, delivery address, account and Adresszusatz open smoothly; „Musterstraße 12“ in Straße moves the 12 to
+   Hausnr.; the PLZ fills the Ort (demo list — the shop uses its PLZ lookup); e-mail typos get a one-tap fix; the PLZ rule follows
+   the country; fields are checked when left, „Weiter zur Zahlungsart“ (page or order bar) checks all, jumps to the first problem or opens step 2 */
+(function () {
+  var form = document.getElementById('adr-form');
+  if (!form) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* open / close, in layers (interruptible; reduced motion = instant):
+     open  — the height grows on a decelerating curve (340ms); the content follows 60ms later, item by item (40ms apart),
+             fading in and settling 6px down → up; a panel that ends below the visible area (or behind the phone's order bar)
+             is scrolled gently into view
+     close — the content fades out first (140ms), then the height folds on an ease-in-out curve (260ms)
+     startH: the height the panel grows from (the Adresszusatz link it replaces), so the row never jumps */
+  var EASE_OUT = 'cubic-bezier(0.2, 0, 0, 1)', EASE_IN_OUT = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  function items(el) {
+    if (el.classList.contains('field-wrapper') || el.classList.contains('alert')) return [];   /* a single field / note: the panel fades as one (the label has its own transform) */
+    var kids = el.children.length === 1 && el.firstElementChild.children.length ? el.firstElementChild.children : el.children;
+    return [].slice.call(kids).filter(function (k) { return !k.hidden; });
+  }
+  function reveal(el) {
+    var bar = document.querySelector('.chk-bar'), limit = innerHeight;
+    if (bar && getComputedStyle(bar).display !== 'none') limit = Math.min(limit, bar.getBoundingClientRect().top);
+    var r = el.getBoundingClientRect(), over = r.bottom + 16 - limit;
+    if (over > 0) window.scrollBy({ top: Math.min(over, r.top - 96), behavior: still ? 'auto' : 'smooth' });
+  }
+  function slide(el, open, done, startH) {
+    var from = el.hidden ? (startH || 0) : el.getBoundingClientRect().height;
+    if (el._anims) { el._anims.forEach(function (a) { a.onfinish = null; a.cancel(); }); el._anims = null; }
+    if (still || !el.animate) { el.hidden = !open; if (done) done(); return; }
+    el.hidden = false;
+    var cs = getComputedStyle(el), mt = cs.marginTop, to = open ? el.getBoundingClientRect().height : 0;
+    var box0 = { height: from + 'px' }, box1 = { height: to + 'px' };
+    if (parseFloat(mt) > 0) { box0.marginTop = from ? mt : '0px'; box1.marginTop = to ? mt : '0px'; }
+    ['paddingTop', 'paddingBottom'].forEach(function (p) {   /* padded panels (the note) start and end at 0, not at their padding */
+      if (parseFloat(cs[p]) > 0) { box0[p] = from && !startH ? cs[p] : '0px'; box1[p] = to ? cs[p] : '0px'; }
+    });
+    var parts = items(el), whole = !parts.length;
+    if (whole) { box0.opacity = from && !startH ? 1 : 0; box1.opacity = to ? 1 : 0; }
+    el.style.overflow = 'hidden';
+    var ms = open ? 340 : 260, lead = open ? 0 : (whole ? 0 : 120), total = ms + lead;
+    var box = el.animate([box0, box1], { duration: ms, delay: lead, easing: open ? EASE_OUT : EASE_IN_OUT, fill: 'both' });   /* holds the end state until the clean-up: no flash back to full height */
+    var fades = parts.map(function (p, i) {
+      return open
+        ? p.animate([{ opacity: 0, transform: 'translateY(-0.375rem)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60 + i * 40, easing: EASE_OUT, fill: 'backwards' })
+        : p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'forwards' });
+    });
+    if (open && parts.length) total = Math.max(total, 60 + (parts.length - 1) * 40 + 260);
+    var anims = el._anims = [box].concat(fades);
+    var end = function () {
+      if (el._anims !== anims) return;
+      el._anims = null;
+      anims.forEach(function (a) { a.onfinish = null; a.cancel(); });
+      el.style.overflow = '';
+      if (!open) el.hidden = true;
+      else reveal(el);
+      if (done) done();
+    };
+    setTimeout(end, total + 40);
+  }
+
+  /* kit checkboxes: the box follows the input */
+  [].forEach.call(form.querySelectorAll('.pay-card__same-in'), function (c) {
+    c.addEventListener('change', function () { c.nextElementSibling.classList.toggle('checked-filter', c.checked); });
+  });
+  $('adr-same').addEventListener('change', function () {
+    slide($('s-block'), !this.checked);
+    if (!this.checked) setTimeout(function () { $('s-vn').focus({ preventScroll: true }); }, 50);
+  });
+  $('adr-news').addEventListener('change', function () { slide($('adr-news-note'), this.checked); });
+  $('adr-acc').addEventListener('change', function () {
+    slide($('adr-pw-w'), this.checked);
+    if (this.checked) setTimeout(function () { $('adr-pw').focus({ preventScroll: true }); }, 50);
+  });
+
+  /* Privatkunde | Firma */
+  [].forEach.call(form.querySelectorAll('.adr-type__in'), function (r) {
+    r.addEventListener('change', function () {
+      [].forEach.call(form.querySelectorAll('.adr-type__opt'), function (o) {
+        var on = o.querySelector('input').checked;
+        o.classList.toggle('is-checked', on);
+        o.querySelector('.radio').classList.toggle('active', on);
+      });
+      slide($('adr-firm'), r.value === 'firma' && r.checked);
+    });
+  });
+
+  /* Adresszusatz behind its link */
+  [].forEach.call(form.querySelectorAll('[data-more]'), function (b) {
+    b.addEventListener('click', function () {
+      var w = $(b.getAttribute('aria-controls')), row = b.parentNode, h = row.getBoundingClientRect().height;
+      b.setAttribute('aria-expanded', 'true');
+      row.hidden = true;
+      slide(w, true, null, h);   /* grows out of the link's row: no jump */
+      w.querySelector('input').focus({ preventScroll: true });
+    });
+  });
+
+  /* password: show / hide */
+  var eye = form.querySelector('[data-eye]');
+  eye.addEventListener('click', function () {
+    var pw = $('adr-pw'), show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    eye.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen');
+  });
+
+  /* „Musterstraße 12a“ in Straße: the number moves to Hausnr. */
+  ['b', 's'].forEach(function (p) {
+    var str = $(p + '-str'), nr = $(p + '-nr');
+    str.addEventListener('blur', function () {
+      var m = str.value.trim().match(/^(.*\D)\s+(\d+\s?[a-zA-Z]?(?:\s?[-/]\s?\d+[a-zA-Z]?)?)$/);
+      if (m && !nr.value.trim()) { str.value = m[1].trim(); nr.value = m[2].replace(/\s+/g, ''); mark(nr, true); }
+    });
+  });
+
+  /* PLZ → Ort (demo list) and the PLZ rule per country */
+  var PLZ = { '72076': 'Tübingen', '72070': 'Tübingen', '72072': 'Tübingen', '72074': 'Tübingen', '72764': 'Reutlingen', '72762': 'Reutlingen',
+    '70173': 'Stuttgart', '10115': 'Berlin', '80331': 'München', '20095': 'Hamburg', '50667': 'Köln', '60311': 'Frankfurt am Main', '1010': 'Wien', '8001': 'Zürich' };
+  var LEN = { DE: 5, AT: 4, CH: 4 };
+  ['b', 's'].forEach(function (p) {
+    var plz = $(p + '-plz'), ort = $(p + '-ort'), land = $(p + '-land');
+    plz.addEventListener('input', function () {
+      var n = LEN[land.value];
+      if (n) plz.value = plz.value.replace(/\D/g, '').slice(0, n);
+      if (n && plz.value.length === n && PLZ[plz.value] && !ort.value.trim()) {
+        ort.value = PLZ[plz.value];
+        ort.classList.remove('adr-filled'); void ort.offsetWidth; ort.classList.add('adr-filled');
+        if (ort.parentNode.classList.contains('field--error')) mark(ort);
+      }
+    });
+    land.addEventListener('change', function () {
+      plz.inputMode = LEN[land.value] ? 'numeric' : 'text';
+      if (plz.value) mark(plz);
+    });
+  });
+
+  /* e-mail typo help: a domain one or two letters off a common one */
+  var DOMAINS = ['gmail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'yahoo.de', 'yahoo.com', 'outlook.de', 'outlook.com', 'hotmail.de', 'hotmail.com', 'icloud.com', 'freenet.de', 'posteo.de', 'aol.com', 'online.de'];
+  function dist(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) d[i] = [i];
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  var mail = $('adr-mail');
+  function suggest() {
+    var old = mail.parentNode.querySelector('.adr-suggest');
+    if (old) old.remove();
+    var v = mail.value.trim().toLowerCase(), at = v.lastIndexOf('@');
+    if (at < 1) return;
+    var dom = v.slice(at + 1), best = null;
+    if (DOMAINS.indexOf(dom) > -1) return;
+    DOMAINS.forEach(function (d) { var k = dist(dom, d); if (k <= 2 && (!best || k < best.k)) best = { d: d, k: k }; });
+    if (!best) return;
+    var fix = v.slice(0, at + 1) + best.d, s = document.createElement('span');
+    s.className = 'adr-suggest';
+    s.innerHTML = 'Meinten Sie <button type="button"></button>?';
+    s.querySelector('button').textContent = fix;
+    s.querySelector('button').addEventListener('click', function () { mail.value = fix; s.remove(); mark(mail); mail.focus(); });
+    mail.parentNode.appendChild(s);
+  }
+  mail.addEventListener('blur', suggest);
+
+  /* checks */
+  var fields = [].slice.call(form.querySelectorAll('.form-control'));
+  function shown(el) { return !el.closest('[hidden]'); }
+  function problem(el) {
+    var v = el.value.trim();
+    if (el.id === 'adr-tel' || el.id === 's-tel') return v && v.replace(/\D/g, '').length < 6 ? 'Nummer prüfen' : '';
+    if (!el.required) return '';
+    if (!v) return 'Bitte eingeben';
+    if (el.type === 'email') return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'E-Mail prüfen';
+    if (/-nr$/.test(el.id)) return /\d/.test(v) ? '' : 'Nummer prüfen';
+    if (/-plz$/.test(el.id)) { var n = LEN[$(el.id.replace('plz', 'land')).value]; return (n ? new RegExp('^\\d{' + n + '}$').test(v) : v.length >= 3) ? '' : 'PLZ prüfen'; }
+    if (el.id === 'adr-pw') return v.length < 8 ? 'Mind. 8 Zeichen' : '';
+    return '';
+  }
+  function mark(el, quiet) {
+    var msg = problem(el), w = el.parentNode, e = w.querySelector('.field__error');
+    if (quiet && msg) return false;
+    w.classList.toggle('field--error', !!msg);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (!msg) { if (e) e.remove(); return true; }
+    if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = el.id + '-e'; w.appendChild(e); }
+    e.textContent = msg;
+    return false;
+  }
+  fields.forEach(function (el) {
+    el.addEventListener('blur', function () { if (el.value.trim() || el.parentNode.classList.contains('field--error')) mark(el); });
+    el.addEventListener('input', function () { if (el.parentNode.classList.contains('field--error')) mark(el); });
+  });
+
+  /* „Weiter zur Zahlungsart“ (page button, Enter in a field, the order bar's button via form="adr-form") */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    /* prototype click-through: an untouched form goes straight to step 2; once something is typed, the checks apply */
+    var typed = fields.some(function (el) { return el.tagName !== 'SELECT' && el.value.trim(); });
+    if (!typed) { window.chkGo('zahlungsart'); return; }
+    var bad = fields.filter(function (el) { return shown(el) && !mark(el); });
+    if (bad.length) {
+      bad[0].focus({ preventScroll: true });
+      bad[0].scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+      return;
+    }
+    window.chkGo('zahlungsart');
+  });
+
+  /* „Anmelden“: the shop's login (prototype note) */
+  document.querySelector('[data-login]').addEventListener('click', function () {
+    if (window.chkToast) window.chkToast('Hier öffnet sich die Anmeldung mit E-Mail und Passwort; danach sind Ihre Adressen eingetragen.');
+  });
+})();

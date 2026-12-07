@@ -1,0 +1,44 @@
+/* ═══ EU label „Gesetzliche Gewährleistung“ (Prüfen, Karte abgelehnt) ═══
+   The full-size label (live file, 420 px on the live page) became a compact widget: the EU shield from the label, „Ihre
+   gesetzlichen Gewährleistungsrechte“, „Mindestens 2 Jahre in der EU · Bild ansehen“ and a chevron. Pressing it opens the
+   label in a side window — built like the cart's side cart (Cross-sell/Warenkorb, .ck-drawer): white panel from the right,
+   45 % backdrop, head with title and close, the label scrolls in the body. */
+.chk-gw { display: flex; align-items: center; gap: 0.875rem; width: 100%; max-width: 28rem; margin-top: var(--space-4);
+  padding: 0.75rem 1rem 0.75rem 0.875rem; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg);
+  background: var(--color-white); color: var(--color-digital-black); text-decoration: none; transition: border-color 0.15s ease; }
+.chk-gw:hover, .chk-gw:focus-visible { outline: none; border-color: var(--color-teal); }   /* kit: keyboard focus = the hover look, no ring */
+.chk-gw__icon { flex: none; width: 2.625rem; height: 3.5rem; }
+.chk-gw__txt { display: flex; flex-direction: column; gap: 0.125rem; flex: 1; min-width: 0; }
+.chk-gw__title { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.chk-gw__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-600); }
+.chk-gw__chev { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-digital-black); transition: color 0.15s ease; }
+.chk-gw:hover .chk-gw__chev, .chk-gw:focus-visible .chk-gw__chev { color: var(--color-teal); }   /* kit: colour on hover, no lift */
+
+/* side window */
+html.chk-gw-open { overflow: hidden; }   /* the page behind doesn't scroll while the window is open */
+.chk-gw-sheet { position: fixed; inset: 0; z-index: 10000; }
+.chk-gw-sheet__backdrop { position: absolute; inset: 0; background: color-mix(in srgb, var(--color-black) 45%, transparent); opacity: 0; transition: opacity 0.3s; }   /* the kit modal's 45 % black, from a token */
+.chk-gw-sheet__panel { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; width: min(var(--v1-pane, 30rem), 100%); height: 100%;   /* exactly the summary pane's width on desktop: it covers the grey pane fully (user) */
+  background: var(--color-white); box-shadow: var(--shadow-modal);
+  transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1); }
+.chk-gw-sheet.is-open .chk-gw-sheet__backdrop { opacity: 1; }
+.chk-gw-sheet.is-open .chk-gw-sheet__panel { transform: none; }
+.chk-gw-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  padding: var(--space-4) var(--space-5); border-bottom: 0.0625rem solid var(--color-graphite-300); }
+.chk-gw-sheet__title { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--color-digital-black); }
+.chk-gw-sheet__x { flex: none; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.75rem; padding: 0;
+  border: 0; border-radius: var(--radius); background: none; color: var(--color-graphite-900); cursor: pointer; }
+.chk-gw-sheet__x svg { width: 1.5rem; height: 1.5rem; }
+.chk-gw-sheet__x:hover, .chk-gw-sheet__x:focus-visible { outline: none; background: var(--color-graphite-100); }
+.chk-gw-sheet__body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-5); }
+.chk-gw-sheet__img { display: block; width: 100%; height: auto; }
+.chk-gw-sheet__more { display: inline-block; margin-top: var(--space-4); font-size: 0.875rem; color: var(--color-teal);
+  text-decoration: underline; text-underline-offset: 0.2em; }
+.chk-gw-sheet__more:hover { color: var(--color-teal-600); }
+@media (pointer: coarse) {   /* text link → 44px tap area without moving the line */
+  .chk-gw-sheet__more { position: relative; }
+  .chk-gw-sheet__more::after { content: ""; position: absolute; inset: -0.75rem -0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chk-gw, .chk-gw__chev, .chk-gw-sheet__backdrop, .chk-gw-sheet__panel { transition: none; }
+}

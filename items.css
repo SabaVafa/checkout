@@ -1,0 +1,107 @@
+/* ═══ Kasse · Prüfen: the products in the main column, as the cart lists them (2026-12-07) ═══
+   The user: „move all the products to the opposite side to have more space, the product list must be fully consistent with the
+   cart“. The cart prototype's list (Cross-sell/Warenkorb/warenkorb.html .ck-items / .ck-item) rule for rule — head „Artikel“ +
+   count, per product: image, name, Stückpreis | Anzahl, Hersteller, „Konfiguration ansehen“ + line total (struck former price
+   under it) — with kit tokens and rem; the cart's „Ändern | Entfernen“ become one „Bearbeiten“ (back to the cart) in the head,
+   as on the other review cards. Loaded by Prüfen and the card-declined page (built from it) */
+.chk-items {
+  --sp-1: var(--space-1); --sp-2: var(--space-2); --sp-3: var(--space-3); --sp-4: var(--space-4); --sp-5: var(--space-5); --sp-6: var(--space-6);
+  --white: var(--color-white); --graphite-100: var(--color-graphite-100); --graphite-300: var(--color-graphite-300); --graphite-700: var(--color-graphite-700);
+  --schwarz: var(--color-digital-black); --teal: var(--color-teal); --teal-600: var(--color-teal-600); --paper-white: var(--color-paper);
+  --text-muted: var(--color-graphite-600); --text-h4: 1.125rem; --text-body: 1rem; --text-body-sm: 0.875rem; --text-caption: 0.75rem;
+  --r-l: var(--radius-lg); --r-xl: var(--radius-xl); --green-text: color-mix(in srgb, var(--color-green) 72%, black);
+  margin-top: var(--space-10);   /* the review rhythm: card → card 2.5rem (phones 1.75rem) */
+}
+.ck-items { background: var(--white); border: 0.0625rem solid var(--graphite-300); border-radius: var(--r-xl); overflow: hidden; }
+.ck-items__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 0.0625rem solid var(--graphite-100); background: var(--paper-white); }
+.ck-items__titles { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--sp-3); min-width: 0; }
+.ck-items__title { margin: 0; font-size: var(--text-h4); font-weight: 700; color: var(--schwarz); letter-spacing: -0.01em; }
+.ck-items__count { font-size: var(--text-body-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ck-items__count strong { font-weight: 600; color: var(--schwarz); }
+.chk-items__edit { flex: none; font-size: 1rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
+.chk-items__edit:hover, .chk-items__edit:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+.ck-items__list { margin: 0; padding: 0; list-style: none; }
+.ck-item { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-5); padding: var(--sp-6); transition: background 0.15s; }
+.ck-item + .ck-item { border-top: 0.0625rem solid var(--graphite-100); }
+.ck-item:nth-of-type(2n) { background: color-mix(in srgb, var(--color-teal) 2.4%, transparent); }
+.ck-item:hover { background: color-mix(in srgb, var(--color-teal) 5.5%, transparent); }
+.ck-item__media { position: relative; width: 6.5rem; height: 6.5rem; border-radius: var(--r-l); background: var(--white); border: 0.0625rem solid var(--graphite-100); display: grid; place-items: center; overflow: hidden; }
+.ck-item__media img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: contain; }   /* pinned to the frame: a % height in the auto grid cell fell back to the photo's own ratio (the tall XDM10 overflowed); kit v2.50: fitted, not cut */
+.ck-item__main { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.ck-item__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-5); margin: 0; padding: 0; border: 0; }
+.ck-item__name { margin: 0; font-size: var(--text-h4); font-weight: 700; color: var(--schwarz); line-height: 1.3; letter-spacing: -0.01em; }
+.ck-item__pricebox { flex: 0 0 auto; }
+.ck-price { display: flex; flex-direction: column; gap: 0; min-width: 12.5rem; margin: 0; font-size: var(--text-body-sm); line-height: 1.5; }
+.ck-price__row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-5); padding-block: 0.125rem; }
+.ck-price dt { color: var(--graphite-700); white-space: nowrap; }
+.ck-price dd { margin: 0; color: var(--schwarz); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ck-live { margin: 0; font-size: var(--text-body-sm); line-height: 1.5; }
+.ck-live__row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--sp-3); padding-block: 0.125rem; }
+.ck-live dt { font-weight: 400; color: var(--graphite-700); }
+.ck-live dd { margin: 0; min-width: 0; font-weight: 600; color: var(--color-graphite-900); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ck-item__sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: var(--sp-4); row-gap: var(--sp-1); align-self: stretch; padding-top: var(--sp-4); border-top: 0.0625rem solid var(--graphite-300); }
+.ck-item__sum-price { display: flex; align-items: baseline; gap: var(--sp-4); margin-left: auto; }
+.ck-item__sum-label { font-size: var(--text-body-sm); font-weight: 700; color: var(--schwarz); }
+.ck-item__sum-val { display: flex; flex-direction: column; align-items: flex-end; }
+.ck-item__total { font-size: var(--text-h4); font-weight: 700; color: var(--schwarz); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ck-item__was { display: block; font-size: var(--text-caption); color: var(--text-muted); text-decoration: line-through; white-space: nowrap; }
+.ck-cfg-toggle { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0; border: 0; background: none; font: inherit; font-size: var(--text-body-sm); font-weight: 600; color: var(--graphite-700); cursor: pointer; }
+.ck-cfg-toggle svg { width: 1rem; height: 1rem; transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-cfg-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ck-cfg-toggle:hover, .ck-cfg-toggle:focus-visible { outline: none; color: var(--teal-600); }
+.ck-cfg-toggle:hover .ck-cfg-toggle__label, .ck-cfg-toggle:focus-visible .ck-cfg-toggle__label { text-decoration: underline; text-underline-offset: 0.1875rem; }
+.ck-item .ck-cfg { padding: var(--sp-1) var(--sp-4); border-radius: var(--r-l); background: var(--paper-white); border: 0.0625rem solid var(--graphite-300); }
+.ck-item:nth-of-type(2n) .ck-cfg, .ck-item:hover .ck-cfg { background: var(--white); }
+.ck-item .ck-cfg__row { grid-template-columns: 1.75rem minmax(0, 1fr) auto; }
+.ck-item .ck-cfg__p del { margin-left: 0.25rem; font-size: var(--text-caption); font-weight: 400; color: var(--text-muted); }
+/* wide: name | price box side by side, the price box spans two rows (subgrid), sum and options full width */
+@media (min-width: 35.0625rem) {
+  .ck-item__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-5); row-gap: var(--sp-4); align-items: start; container: ckmain / inline-size; }
+  .ck-item__head { display: contents; }
+  .ck-item__main > * { grid-column: 1; }
+  .ck-item__main > .ck-item__head > .ck-item__name { grid-column: 1; }
+  .ck-item__main > .ck-item__head > .ck-item__pricebox { grid-area: 1 / 2 / span 2; align-content: start; }
+  .ck-item__pricebox > .ck-price { align-self: start; }
+  .ck-item__main > .ck-cfg, .ck-item__main > .ck-item__sum { grid-column: 1 / -1; }
+}
+@container ckmain (max-width: 33rem) {
+  .ck-item__main > *, .ck-item__main > .ck-item__head > .ck-item__name, .ck-item__main > .ck-item__head > .ck-item__pricebox { grid-area: auto / 1 / auto / -1; }
+  .ck-item__main > .ck-item__head > .ck-item__pricebox { width: 100%; display: block; }
+}
+@media (max-width: 47.9375rem) { .chk-items { margin-top: 1.75rem; } }
+/* terms note + warranty widget: in the pane on desktop (terms right above the order button, the widget under „Ihre Vorteile“ —
+   user: „move the marked sections to the side section“), in the page flow below 64rem where the pane is the collapsed summary */
+.chk-terms.chk-terms--side, .chk-gw.chk-gw--side { display: none; }   /* doubled class: warranty.css loads later */
+@media (min-width: 64rem) {
+  .chk-terms--main, .chk-gw--main { display: none !important; }
+  .chk-side .chk-terms.chk-terms--side { display: flex; margin-top: var(--space-6); }
+  .chk-side .chk-terms--side + .chk-order { margin-top: var(--space-4); }
+  .chk-side .chk-gw.chk-gw--side { display: flex; max-width: none; margin-top: var(--space-4); }
+}
+/* terms note: the sentence in black, only the two links in the info blue (user) */
+.chk-terms .alert__title { color: var(--color-digital-black); }
+.chk-terms .alert__title a { color: var(--a-title); }
+/* the terms note keeps its block step after the order data (as .chk-card + .chk-terms): 1.75rem, from 48rem 2.5rem */
+.chk-items + .chk-terms { margin-top: 1.75rem; }
+@media (min-width: 48rem) { .chk-items + .chk-terms { margin-top: var(--space-10); } }
+/* desktop pane without the product list: one paper surface, title to bottom (the totals' paper no longer stops half-way) */
+@media (min-width: 64rem) {
+  [data-variant="1"] .chk-grid > .chk-side:not(:has(.chk-sum__cart)) { background: var(--color-paper); }
+  .chk-side:not(:has(.chk-sum__cart)) .chk-sum__zone { margin-top: 0; padding-top: 0.0625rem; border-top: 0; }   /* the title's hairline is the one divider (no double line); hairline → „Gutschein einlösen“ = its 22px down to the next hairline (user: top gap = bottom gap) */
+}
+@media (max-width: 35rem) {
+  .ck-item { grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--sp-3); row-gap: var(--sp-2); align-items: start; padding: var(--sp-4); }
+  .ck-item__media { width: 4rem; height: 4rem; grid-area: 1 / 1; }
+  .ck-item__main { display: contents; }
+  .ck-item__main > * { grid-column: 1 / -1; }
+  .ck-item__main > .ck-item__head { display: contents; }
+  .ck-item__main > .ck-item__head > .ck-item__name { grid-area: 1 / 2; }
+  .ck-item__main > .ck-item__head > .ck-item__pricebox { grid-column: 1 / -1; }
+  .ck-price { min-width: 0; }
+  .ck-item__name, .ck-item__total { font-size: var(--text-body); }
+  .ck-items__head { padding: var(--sp-4); }
+  .ck-cfg-toggle__more { display: none; }
+  .ck-item .ck-cfg { padding: 0 var(--sp-3) var(--sp-2); }
+}
+@media (pointer: coarse) { .ck-cfg-toggle { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { .ck-cfg-toggle svg, .ck-item { transition: none; } }

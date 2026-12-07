@@ -1,0 +1,319 @@
+  <title>Karte abgelehnt</title>
+  <script>
+    window.CHK_PAGES = {"adresse":"adresse.html","zahlungsart":"zahlungsart.html","pruefen":"pruefen.html","bestaetigung":"bestaetigung.html"};
+    /* the review page = Variante 1 (the „Vorher“ view and its switch were removed, 3 Dec 2026); set before first paint */
+    document.documentElement.lang = 'de'; document.documentElement.setAttribute('data-v', '1');
+  </script>
+  <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
+  <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
+  <link rel="stylesheet" href="zahlungsart.css?v=37">
+  <link rel="stylesheet" href="abgelehnt.css?v=1">
+  <link rel="stylesheet" href="trust.css?v=19">
+  <link rel="stylesheet" href="sidecart.css?v=3">
+  <link rel="stylesheet" href="items.css?v=11">
+  <link rel="stylesheet" href="warranty.css?v=4">
+  <header class="chk-hdr">
+    <div class="container chk-hdr__in"><div class="chk-hdr__row">
+      <a class="chk-hdr__logo" href="https://edelstahl-tuerklingel.de/"><img src="metzler/project/claude-code/assets/a0d88d631a71b9797587b5839bb4d3ba.svg" alt="Metzler – zur Startseite" width="226" height="38"></a>
+      <a class="nx-cart__back chk-hdr__back" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Zurück zum Warenkorb"><svg aria-hidden="true" data-icon="NAV-09-chevron-links" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg><span class="chk-hdr__long">Zurück zum Warenkorb</span><span class="chk-hdr__short">Warenkorb</span></a>
+    </div></div>
+  </header>
+  <main id="inhalt">
+    <section class="section section--sm chk-section">
+      <div class="container">
+      <div class="chk" data-variant="1">
+        <div class="chk-grid">
+          <div class="chk-top">
+            <h1 class="sr-only">Bestellung prüfen</h1>
+            <nav class="chk-steps chk-steps--all" aria-label="Bestellschritte">
+              <ol class="nx-flow__steps">
+                <li><a class="nx-flow__step is-done" href="adresse.html" data-goto="adresse"><span class="nx-flow__dot"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nx-flow__label">Adresse<span class="sr-only"> bearbeiten (Schritt 1, erledigt)</span></span></a></li>
+                <li class="nx-flow__line is-done" aria-hidden="true"></li>
+                <li><a class="nx-flow__step is-done" href="zahlungsart.html" data-goto="zahlungsart"><span class="nx-flow__dot"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nx-flow__label">Zahlungsart<span class="sr-only"> bearbeiten (Schritt 2, erledigt)</span></span></a></li>
+                <li class="nx-flow__line is-done" aria-hidden="true"></li>
+                <li><span class="nx-flow__step is-current" aria-current="step"><span class="nx-flow__dot">3</span><span class="nx-flow__label">Prüfen<span class="sr-only"> (Schritt 3 von 3, aktueller Schritt)</span></span></span></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="chk-main">
+            <section class="dec" id="dec" aria-labelledby="dec-h" hidden>
+              <div class="alert alert-danger dec__alert" role="alert" tabindex="-1">
+                <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-13-fehler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg></span>
+                <div class="alert__body"><p class="alert__title" id="dec-h">Ihre Karte wurde abgelehnt</p><p class="alert__text">Ihre Bank hat die Zahlung über <span data-total>3.393,99&nbsp;€</span> nicht freigegeben. Es wurde nichts abgebucht und Ihre Bestellung ist noch offen – alle Angaben bleiben erhalten. Den genauen Grund nennt Ihnen Ihre Bank.</p></div>
+              </div>
+              <h2 class="pay-sec__h dec__h">Wie möchten Sie bezahlen?</h2>
+              <fieldset class="pay-list" data-pay>
+                <legend class="sr-only">Zahlungsart wählen</legend>
+                <label class="pay-opt dec-same">
+                  <input class="pay-opt__in" type="radio" name="pay" value="Gleiche Karte" data-label="Visa&nbsp;•••• 1111" data-logo="visa" checked>
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">Erneut mit Visa&nbsp;•••• 1111</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-visa"></span></span></span>
+                  <span class="dec-tip">Tipp: Bestätigen Sie die Zahlung in Ihrer Banking-App oder prüfen Sie Ihr Kartenlimit – dann klappt es oft beim zweiten Versuch.</span>
+                </label>
+                <label class="pay-opt pay-opt--logos">
+                  <input class="pay-opt__in" type="radio" name="pay" value="Kredit- und Debitkarte" data-label="Kredit- und Debitkarte">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">Andere Karte verwenden</span><span class="pay-opt__sub">Visa, Mastercard, American Express</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-visa"></span></span><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-mastercard"></span></span><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-ae"></span></span></span>
+                  <span class="pay-opt__more">Ihre Kartendaten gehen verschlüsselt direkt an unseren Zahlungsanbieter (3-D&nbsp;Secure) – sie werden nicht im Shop gespeichert.</span>
+                </label>
+                <div class="pay-card" id="pay-card" role="group" aria-label="Kartendaten" hidden data-card>
+                  <ul class="pay-card__brands" aria-label="Akzeptierte Karten"><li data-brand="visa"><img src="cards/visa.png" alt="Visa" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="mastercard"><img src="cards/master-card.png" alt="Mastercard" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="ae"><img src="cards/american-express.png" alt="American Express" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="diners"><img src="cards/diners-club.png" alt="Diners Club" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="discover"><img src="cards/discover.png" alt="Discover" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="jcb"><img src="cards/jcb.png" alt="JCB" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="unionpay"><img src="cards/unionpay.png" alt="UnionPay" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="maestro"><img src="cards/maestro.png" alt="Maestro" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li><li data-brand="mir"><img src="cards/mir.png" alt="MIR" width="100" height="60" decoding="async"><span class="pay-card__tick" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li></ul>
+                  <div class="pay-card__grid">
+                    <div class="field-wrapper pay-card__wide">
+                      <input class="form-control pay-card__num" id="cc-num" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="23" placeholder=" " aria-describedby="cc-num-h cc-num-e">
+                      <label for="cc-num">Kartennummer</label>
+                      <span class="field__hint pay-card__issuer" id="cc-num-h" aria-live="polite"></span>
+                    </div>
+                    <div class="field-wrapper pay-card__wide">
+                      <input class="form-control" id="cc-name" type="text" value="Max Mustermann" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder=" " aria-describedby="cc-name-e">
+                      <label for="cc-name">Name des Karteninhabers</label>
+                    </div>
+                    <div class="field-wrapper">
+                      <input class="form-control" id="cc-exp" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder=" " aria-describedby="cc-exp-h cc-exp-e">
+                      <label for="cc-exp">Ablaufdatum</label>
+                      <span class="field__hint" id="cc-exp-h">MM/JJ, auf der Vorderseite</span>
+                    </div>
+                    <div class="field-wrapper">
+                      <input class="form-control" id="cc-cvc" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder=" " aria-describedby="cc-cvc-h cc-cvc-e">
+                      <label for="cc-cvc">Sicherheitsnummer</label>
+                      <span class="field__hint" id="cc-cvc-h">3&nbsp;Ziffern auf der Rückseite</span>
+                    </div>
+                  </div>
+                  <label class="checkbox-wrapper pay-card__same">
+                    <input class="pay-card__same-in" type="checkbox" checked aria-controls="cc-addr" data-same>
+                    <span class="checkbox checked-filter" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <span>Adresse des Karteninhabers gleicht Rechnungsadresse</span>
+                  </label>
+                  <div class="pay-card__grid pay-card__addr" id="cc-addr" role="group" aria-label="Adresse des Karteninhabers" hidden>
+                    <div class="field-wrapper pay-card__wide">
+                      <input class="form-control" id="cc-street" type="text" autocomplete="off" placeholder=" " aria-describedby="cc-street-e">
+                      <label for="cc-street">Straße und Hausnummer</label>
+                    </div>
+                    <div class="field-wrapper">
+                      <input class="form-control" id="cc-zip" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder=" " aria-describedby="cc-zip-e">
+                      <label for="cc-zip">PLZ</label>
+                    </div>
+                    <div class="field-wrapper">
+                      <input class="form-control" id="cc-city" type="text" autocomplete="off" placeholder=" " aria-describedby="cc-city-e">
+                      <label for="cc-city">Ort</label>
+                    </div>
+                    <div class="field-wrapper pay-card__wide">
+                      <select class="form-control" id="cc-country" aria-describedby="cc-country-e">
+                        <option>Deutschland</option><option>Österreich</option><option>Schweiz</option><option>Belgien</option><option>Dänemark</option><option>Frankreich</option><option>Italien</option><option>Luxemburg</option><option>Niederlande</option><option>Polen</option>
+                      </select>
+                      <label for="cc-country">Land</label>
+                    </div>
+                  </div>
+                </div>
+                <label class="pay-opt">
+                  <input class="pay-opt__in" type="radio" name="pay" value="PayPal" data-label="PayPal">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">PayPal</span><span class="pay-opt__sub">Mit Ihrem PayPal-Konto bezahlen</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-paypal"></span></span></span>
+                  <span class="pay-opt__more">Nach „Zahlungspflichtig bestellen“ geht es zu PayPal; danach kommen Sie automatisch zurück in den Shop.</span>
+                </label>
+                <label class="pay-opt">
+                  <input class="pay-opt__in" type="radio" name="pay" value="Später Bezahlen" data-label="Später Bezahlen">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">Später Bezahlen</span><span class="pay-opt__sub">Mit PayPal später oder in Raten bezahlen</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-paypal"></span></span></span>
+                  <span class="alert alert-info alert--flat pay-offer" role="note"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span><span class="alert__body"><span class="alert__title">0&nbsp;% eff. Jahreszins in 3, 6 oder 12&nbsp;Raten</span><span class="alert__text">Achtung! Kredite können bei Verzug zu Kosten führen. <a class="alert__link" href="#kreditangaben" data-credit aria-label="Details zur Ratenzahlung">Details</a></span></span></span>
+                  <span class="pay-opt__more">Sie wählen nach „Zahlungspflichtig bestellen“ bei PayPal, ob Sie nach 30&nbsp;Tagen oder in 3, 6 oder 12&nbsp;Monatsraten zahlen; die Kreditwürdigkeitsprüfung erfolgt bei PayPal.</span>
+                </label>
+                <label class="pay-opt">
+                  <input class="pay-opt__in" type="radio" name="pay" value="Google Pay" data-label="Google Pay">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">Google Pay</span><span class="pay-opt__sub">Mit der in Google gespeicherten Karte</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-google"></span></span></span>
+                  <span class="pay-opt__more">Sie bestätigen die Zahlung im letzten Schritt in Ihrem Google-Konto.</span>
+                </label>
+                <label class="pay-opt">
+                  <input class="pay-opt__in" type="radio" name="pay" value="Klarna" data-label="Klarna">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">Klarna</span><span class="pay-opt__sub">Rechnung, Ratenkauf, Sofortüberweisung oder Lastschrift</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-klarna"></span></span></span>
+                  <span class="pay-opt__more">Die genaue Zahlweise wählen Sie nach „Zahlungspflichtig bestellen“ bei Klarna.</span>
+                </label>
+                <label class="pay-opt">
+                  <input class="pay-opt__in" type="radio" name="pay" value="Vorkasse Überweisung" data-label="Vorkasse Überweisung">
+                  <span class="radio" aria-hidden="true"></span>
+                  <span class="pay-opt__body"><span class="pay-opt__name">Vorkasse Überweisung</span><span class="pay-opt__sub">Sie überweisen nach der Bestellung</span></span>
+                  <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-vorkasse"></span></span></span>
+                  <span class="pay-opt__more">Unsere Bankverbindung und den Verwendungszweck erhalten Sie per E-Mail. Wir versenden, sobald Ihre Zahlung eingegangen ist – das dauert je nach Bank 1–2&nbsp;Werktage.</span>
+                </label>
+                            </fieldset>
+            </section>
+            <div class="chk-card">
+              <section class="chk-grp is-open" aria-labelledby="v1-ship-t">
+                <div class="chk-grp__hd">
+                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-ship-t" aria-expanded="true" aria-controls="v1-ship-b" data-acc><span class="chk-grp__t">Liefer&shy;adresse</span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2><a class="chk-grp__edit" href="adresse.html" data-goto="adresse" aria-label="Lieferadresse bearbeiten">Bearbeiten</a>
+                </div>
+                <div class="fza-body is-open" id="v1-ship-b">
+                  <div class="fza-body-inner">
+                    <div class="chk-grp__bd">
+                      <dl class="chk-kv">
+                        <dt>Adresse:</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd>
+                        <dt>Telefon:</dt><dd>0176&nbsp;1234567</dd>
+                        <dt>E-Mail:</dt><dd><a class="chk-mail" href="mailto:max.mustermann@example.de">max.mustermann<wbr>@example.de</a></dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="chk-grp" aria-labelledby="v1-bill-t">
+                <div class="chk-grp__hd">
+                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-bill-t" aria-expanded="false" aria-controls="v1-bill-b" data-acc><span class="chk-grp__t chk-grp__t--note"><span class="chk-grp__tt">Rechnungs&shy;adresse</span><span class="chk-grp__note" data-same-as="v1-ship-b" data-own="v1-bill-b">Lieferadresse entspricht der Rechnungsadresse</span></span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2><a class="chk-grp__edit" href="adresse.html" data-goto="adresse" aria-label="Rechnungsadresse bearbeiten">Bearbeiten</a>
+                </div>
+                <p class="chk-grp__same" data-same-as="v1-ship-b" data-own="v1-bill-b">Lieferadresse entspricht der Rechnungsadresse</p>
+                <div class="fza-body" id="v1-bill-b" inert>
+                  <div class="fza-body-inner">
+                    <div class="chk-grp__bd">
+                      <dl class="chk-kv">
+                        <dt>Adresse:</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd>
+                        <dt>Telefon:</dt><dd>0176&nbsp;1234567</dd>
+                        <dt>E-Mail:</dt><dd><a class="chk-mail" href="mailto:max.mustermann@example.de">max.mustermann<wbr>@example.de</a></dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="chk-grp is-open" aria-labelledby="v1-pay-t">
+                <div class="chk-grp__hd">
+                  <h2 class="chk-grp__h"><button type="button" class="chk-grp__tg" id="v1-pay-t" aria-expanded="true" aria-controls="v1-pay-b" data-acc><span class="chk-grp__t">Versandart&nbsp;&amp; Zahlungsart</span><span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span></button></h2><a class="chk-grp__edit" href="zahlungsart.html" data-goto="zahlungsart" aria-label="Versandart und Zahlungsart bearbeiten">Bearbeiten</a>
+                </div>
+                <div class="fza-body is-open" id="v1-pay-b">
+                  <div class="fza-body-inner">
+                    <div class="chk-grp__bd">
+                      <dl class="chk-kv">
+                        <dt>Zahlungsart:</dt><dd class="chk-kv__logo" data-paid><span data-paid-label>Visa&nbsp;•••• 1111</span><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-visa" data-paid-logo></span></span></dd>
+                        <dt>Versandart:</dt><dd class="chk-kv__logo">DHL Paket<span class="ft-pay chk-logo" aria-hidden="true"><span class="ship-dhl"></span></span></dd>
+                        <dt>Versanddatum:</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <section class="ck-items chk-items" aria-labelledby="ci-h">
+              <div class="ck-items__head"><div class="ck-items__titles"><h2 class="ck-items__title" id="ci-h">Artikel</h2><span class="ck-items__count"><strong>7&nbsp;Artikel</strong><span aria-hidden="true"> · </span>6&nbsp;Positionen</span></div><a class="chk-items__edit" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Artikel im Warenkorb bearbeiten">Bearbeiten</a></div>
+              <ul class="ck-items__list">
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" width="396" height="864" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">999,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-1" aria-label="Konfiguration ansehen: Metzler XDM10 Video-Türsprechanlage | 3 Klingeltaster | Maxior"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">999,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-1" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/siebert-default-160.webp" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">89,99&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><span class="ck-item__sum-price"><span class="ck-item__sum-label">Zwischensumme:</span><span class="ck-item__sum-val"><span class="ck-item__total">89,99&nbsp;€</span></span></span></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/vdm10-colson-160.webp" srcset="products/vdm10-colson-160.webp 160w, products/vdm10-colson-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler VDM10 2.0 Video-Türsprechanlage | 1&nbsp;Klingeltaster | Colson</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">699,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-3" aria-label="Konfiguration ansehen: Metzler VDM10 2.0 Video-Türsprechanlage | 1 Klingeltaster | Colson"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">699,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-3" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Aufputz-Montagerahmen</span><span class="ck-cfg__p">25,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Netzteil 24&nbsp;V</span><span class="ck-cfg__p">25,00&nbsp;€</span></div></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/innenstation-ultra-160.webp" srcset="products/innenstation-ultra-160.webp 160w, products/innenstation-ultra-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Intercom Innenstation Ultra, 10&nbsp;Zoll Touchscreen, LAN PoE, schwarz</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">329,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><span class="ck-item__sum-price"><span class="ck-item__sum-label">Zwischensumme:</span><span class="ck-item__sum-val"><span class="ck-item__total">329,00&nbsp;€</span></span></span></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/lepo-160.webp" srcset="products/lepo-160.webp 160w, products/lepo-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">189,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">2</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-5" aria-label="Konfiguration ansehen: Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">378,00&nbsp;€</span><span class="ck-item__was"><span class="sr-only">statt </span>418,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-5" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/sdm10x-160.webp" srcset="products/sdm10x-160.webp 160w, products/sdm10x-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">899,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-6" aria-label="Konfiguration ansehen: Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">899,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-6" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">RFID-Kartenleser</span><span class="ck-cfg__p">50,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div>
+                  </div>
+                </li>
+              </ul>
+            </section>
+            <div class="alert alert-info alert--flat alert--compact chk-terms chk-terms--main" role="note">
+              <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+              <div class="alert__body"><p class="alert__title">Es gelten die <a href="https://edelstahl-tuerklingel.de/AGB" target="_blank" rel="noopener" data-legal="agb">Allgemeinen Geschäftsbedingungen</a>. Ich habe das <a href="https://edelstahl-tuerklingel.de/Widerrufsrecht" target="_blank" rel="noopener" data-legal="widerruf">Widerrufsrecht</a> zur Kenntnis genommen.</p></div>
+            </div>
+            <section class="chk-perks chk-perks--main" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
+            <a class="chk-gw chk-gw--main" href="legal/gewaehrleistung_de.jpg" target="_blank" rel="noopener" data-gw aria-haspopup="dialog"><img class="chk-gw__icon" src="legal/gewaehrleistung-icon.png" alt="" width="42" height="56"><span class="chk-gw__txt"><span class="chk-gw__title">Ihre gesetzlichen Gewährleistungsrechte</span><span class="chk-gw__sub">Mindestens 2&nbsp;Jahre in der EU · Bild&nbsp;ansehen</span></span><svg class="chk-gw__chev" aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></a>
+            <template id="chk-gw-tpl"><img class="chk-gw-sheet__img" src="legal/gewaehrleistung_de-840.jpg" srcset="legal/gewaehrleistung_de-840.jpg 840w, legal/gewaehrleistung_de.jpg 1219w" sizes="(min-width: 120rem) 32.5rem, (min-width: 75rem) 30.5rem, (min-width: 64rem) 23.5rem, (min-width: 30rem) 27.5rem, calc(100vw - 2.5rem)" width="1219" height="1668" alt="Gesetzliche Gewährleistung: Mindestens zwei Jahre gesetzliche Gewährleistung der Vertragsmäßigkeit für Waren, die in der Europäischen Union verkauft werden. Weitere Informationen: europa.eu/youreurope/garantien"><a class="chk-gw-sheet__more" href="https://edelstahl-tuerklingel.de/gesetzliche-gewaehrleistung" target="_blank" rel="noopener">Mehr zur gesetzlichen Gewährleistung<span class="sr-only"> (öffnet in neuem Tab)</span></a></template>
+          </div>
+          <div class="chk-side">
+          <button type="button" class="chk-sumbar" aria-expanded="false" aria-controls="sum-panel-v1" data-sumbar><span class="chk-sumbar__label">Bestellübersicht<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span><span class="chk-sumbar__total"><span class="sr-only">, Gesamtsumme </span><span data-total>3.393,99&nbsp;€</span></span></button>
+          <div class="chk-sumpanel" id="sum-panel-v1">
+          <aside class="nx-csum chk-sum" aria-labelledby="sum-v1">
+            <div class="chk-sum__head"><h2 class="h4 chk-sum__title" id="sum-v1">Bestellübersicht</h2></div>
+            <div class="chk-sum__zone">
+            <div class="chk-sum__foot" id="sum-foot-v1">
+            <div class="chk-voucher" data-voucher>
+              <button type="button" class="chk-voucher__toggle" aria-expanded="false" aria-controls="vch-panel-v1">Gutschein einlösen<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
+              <div class="chk-voucher__panel" id="vch-panel-v1">
+                <div class="chk-voucher__inner">
+                  <div class="chk-voucher__row">
+                    <div class="chk-voucher__field">
+                      <input class="form-control" type="text" id="vch-in-v1" placeholder=" " autocomplete="off" spellcheck="false" aria-describedby="vch-msg-v1">
+                      <label class="chk-voucher__label" for="vch-in-v1">Gutscheincode</label>
+                    </div>
+                    <button type="button" class="chk-voucher__apply">Einlösen</button>
+                  </div>
+                  <p class="chk-voucher__msg" id="vch-msg-v1" role="status"></p>
+                </div>
+              </div>
+            </div>
+            <hr class="nx-csum__hr chk-sum__hr">
+            <div class="nx-csum__row chk-sum__line chk-sum__disc" hidden><span data-disc-label>Gutschein</span><span data-disc>−0,00&nbsp;€</span></div>
+            <div class="nx-csum__row nx-csum__row--total"><span>Gesamtsumme</span><span data-total>3.393,99&nbsp;€</span></div>
+            <div class="nx-csum__row nx-csum__row--sub"><span>inkl. 19&nbsp;% USt.</span><span data-tax>541,90&nbsp;€</span></div>
+            <div class="nx-csum__row chk-sum__line chk-sum__ship"><span><a class="nx-link" href="https://edelstahl-tuerklingel.de/zahlung-und-versand" target="_blank" rel="noopener" data-legal="versand">Versandkosten</a><span class="chk-sum__carrier"><span aria-hidden="true"> · </span><span class="sr-only">, Versand mit </span>DHL Paket</span></span><span>0,00&nbsp;€</span></div>
+            </div>
+            <div class="alert alert-info alert--flat alert--compact chk-terms chk-terms--side" role="note">
+              <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+              <div class="alert__body"><p class="alert__title">Es gelten die <a href="https://edelstahl-tuerklingel.de/AGB" target="_blank" rel="noopener" data-legal="agb">Allgemeinen Geschäftsbedingungen</a>. Ich habe das <a href="https://edelstahl-tuerklingel.de/Widerrufsrecht" target="_blank" rel="noopener" data-legal="widerruf">Widerrufsrecht</a> zur Kenntnis genommen.</p></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg btn-block chk-order" data-order>Zahlungspflichtig bestellen</button>
+            <section class="chk-perks" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
+            <a class="chk-gw chk-gw--side" href="legal/gewaehrleistung_de.jpg" target="_blank" rel="noopener" data-gw aria-haspopup="dialog"><img class="chk-gw__icon" src="legal/gewaehrleistung-icon.png" alt="" width="42" height="56"><span class="chk-gw__txt"><span class="chk-gw__title">Ihre gesetzlichen Gewährleistungsrechte</span><span class="chk-gw__sub">Mindestens 2&nbsp;Jahre in der EU · Bild&nbsp;ansehen</span></span><svg class="chk-gw__chev" aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></a>
+            </div>
+          </aside>
+          </div>
+          </div>
+          <!-- checkout footer (live /Bestellvorgang): the kit footer, reduced to its checkout parts in pruefen.css (.chk-foot) -->
+          <div class="chk-foot"><div data-metzler-footer></div></div>
+        </div>
+        <div class="kaufleiste chk-bar">
+          <div class="kaufleiste__inner">
+            <p class="kaufleiste__info" id="kl-info-v1"><span class="kaufleiste__label">Gesamtsumme</span><span class="kaufleiste__price" data-total>3.393,99&nbsp;€</span><span class="kaufleiste__label">inkl. USt.</span></p>
+            <button type="button" class="kaufleiste__cta" data-order><span>Zahlungspflichtig bestellen</span></button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+  <script src="metzler/project/claude-code/bundle.js"></script>
+  <script src="zahlungsart.js?v=29"></script>
+  <script src="abgelehnt.js?v=4"></script>
+  <script src="warranty.js?v=1"></script>

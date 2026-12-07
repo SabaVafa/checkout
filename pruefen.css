@@ -21,13 +21,13 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    Grid (window wide, out of the 100rem container): margin minmax(gap, 1fr) | content | gap minmax(gap, 1fr) | paper pane ── */
 @media (min-width: 64rem) {
   :root { --chk-side: 25rem; --chk-gap: 3.5rem;
-          --v1-main: 52rem; --v1-side: 30rem; --v1-pad: 3rem; --v1-gap: 4rem;
+          --v1-main: 52rem; --v1-side: 29rem; --v1-pad: 2rem; --v1-gap: 5.5rem;   /* pane 33rem (was 36rem), the 3rem it frees become side room round the middle column: gap 4 → 5.5rem; inside the pane the padding is 2rem (was 3rem) so the content uses that room (user 2026-12-07) */
           --v1-pane: calc(var(--v1-side) + 2 * var(--v1-pad));
           --v1-cols: minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] minmax(var(--v1-gap), 1fr)
                      [pane-start] var(--v1-pane) [pane-end]; }
 }
-@media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2.5rem; --v1-gap: 2.5rem; } }
-@media (min-width: 120rem) { :root { --v1-side: clamp(30rem, 30rem + (100vw - 120rem) / 10, 32rem); } }
+@media (min-width: 64rem) and (max-width: 75rem) { :root { --chk-side: 22rem; --chk-gap: 2.5rem; --v1-side: 22rem; --v1-pad: 2rem; --v1-gap: 3rem; } }
+@media (min-width: 120rem) { :root { --v1-side: clamp(29rem, 29rem + (100vw - 120rem) / 10, 31rem); } }
 
 /* ── Checkout header (prototype element — not in the kit yet, proposed „Checkout header“): the live checkout and guideline 90 § 11
    („Keep the checkout header minimal, with no mega menu“) — logo + the way back to the cart; no trust bar, search, menu or icons.
@@ -601,7 +601,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-card + .chk-terms { margin-top: 1.75rem; }   /* block step: order data → legal (phones) … */
 @media (min-width: 48rem) { .chk-card + .chk-terms { margin-top: var(--space-10); } }   /* … from 48rem 2.5rem */
 /* EU label „Gesetzliche Gewährleistung“ right after the AGB notice, as on the live page (live file, 420 px wide there) */
-.chk-warranty { display: block; width: 100%; max-width: 26.25rem; height: auto; margin-top: var(--space-4); }
+/* .chk-warranty (full-size label) → widget + side window in warranty.css */
 .chk-terms .alert__title a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
 .chk-terms .alert__title a:hover,
 .chk-terms .alert__title a:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }   /* kit link hover look, no ring */
@@ -635,7 +635,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-legal { z-index: 10000; }
 .chk-legal .modal-dialog { max-width: 40rem; }
 .chk-legal .modal-title { font-size: 1.25rem; }
-.chk-legal__x { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.75rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-graphite-900); cursor: pointer; }
+.chk-legal__x { flex: none; display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.75rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-graphite-900); cursor: pointer; }
 .chk-legal__x svg { width: 1.125rem; height: 1.125rem; }
 .chk-legal__x:hover, .chk-legal__x:focus-visible { outline: none; background: var(--color-graphite-100); }
 .chk-legal__proto { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-paper); font-size: 0.875rem; color: var(--color-graphite-700); }
@@ -691,7 +691,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 @media (min-width: 64rem) { [data-variant="1"] .chk-foot .ft-desktop { padding-inline: var(--v1-gap); } }
 .chk-foot .ft-mid { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 1.25rem; }
 .chk-foot .ft-mid__payment { flex: 0 1 auto; }
-.chk-foot .ft-mid__payment .ft-pay { max-width: calc(4 * (3.25rem + 0.55rem)); }   /* four tiles a row (tile 3.25rem + its 0.55rem margin) */
+.chk-foot .ft-mid__payment .ft-pay { max-width: none; }   /* the payment logos run in one row like the shipping partners and wrap only where the footer gets narrow (user, 7 Dec 2026 — was four a row) */
 @container (max-width: 62.5rem) {
   [data-variant="1"] .chk-foot .ft-desktop { padding-inline: 1.5rem; }
   .chk-foot .ft-mid { column-gap: 1rem; }   /* 1366 laptops: the three still share one row */
