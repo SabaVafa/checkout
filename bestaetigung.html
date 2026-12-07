@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="zahlungsart.css?v=37">
   <link rel="stylesheet" href="trust.css?v=19">
   <link rel="stylesheet" href="sidecart.css?v=3">
-  <link rel="stylesheet" href="bestaetigung.css?v=12">
+  <link rel="stylesheet" href="bestaetigung.css?v=13">
 </head>
 <body>
   <header class="chk-hdr">
@@ -29,7 +29,7 @@
           <div class="chk-top ok-top">
             <div class="ok-hero">
               <svg class="ok-hero__mark" aria-hidden="true" data-icon="STA-02-haekchen-kreis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle class="ok-hero__ring" cx="12" cy="12" r="8.8" pathLength="1"/><path class="ok-hero__tick" d="M8.5 12.2l2.4 2.4 4.6-4.8" pathLength="1"/></svg>
-              <div class="ok-hero__txt"><h1 class="ok-hero__h" tabindex="-1">Vielen Dank für Ihre Bestellung!</h1><p class="ok-hero__lead">Bestellung <b class="ok-hero__num">2026-104817</b> · Bestätigung an <b>max.mustermann@example.de</b></p></div>
+              <div class="ok-hero__txt"><h1 class="ok-hero__h" tabindex="-1">Vielen Dank für Ihre Bestellung!</h1><p class="ok-hero__lead">Bestellung <b class="ok-hero__num">2026-104817</b> vom <span data-today>07.12.2026</span> · Bestätigung an <b>max.mustermann@example.de</b></p></div>
               <button type="button" class="ok-print" data-print>Drucken oder als PDF</button>
             </div>
           </div>
@@ -47,22 +47,25 @@
               </div>
             </section>
             <section class="ok-card ok-card--accent ok-paid" aria-labelledby="ok-paid-h" data-pay-paid hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b id="ok-paid-h">Zahlung erfolgreich</b><span>Bezahlt mit <span data-paid-with></span> · 3.393,99&nbsp;€</span></p></section>
-            <section class="ok-next" aria-labelledby="ok-next-h">
-              <h2 class="ok-next__h" id="ok-next-h">So geht es weiter</h2>
-              <ol class="ok-steps">
-                <li class="ok-steps__i is-done"><span class="ok-steps__dot" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Bestellung eingegangen<span class="sr-only"> (erledigt)</span></b><span data-today>Heute</span></li>
-                <li class="ok-steps__i is-next" data-step-pay><span class="ok-steps__dot" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Zahlungseingang</b><span data-step-pay-t>in 1–2 Werktagen</span></li>
-                <li class="ok-steps__i" data-step-ship><span class="ok-steps__dot" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Versand mit DHL</b><span>Sendungsnr. per E&#8209;Mail</span></li>
-                <li class="ok-steps__i"><span class="ok-steps__dot" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Zustellung</b><span>1–2 Werktage später</span></li>
-              </ol>
+            <section class="ok-info" aria-labelledby="ok-info-h">
+              <h2 class="ok-info__h" id="ok-info-h">Ihre Angaben</h2>
+              <dl class="ok-info__grid">
+                <div class="ok-info__i"><dt>Lieferadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
+                <div class="ok-info__i"><dt>Rechnungsadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
+                <div class="ok-info__i"><dt>E-Mail</dt><dd>max.mustermann<wbr>@example.de</dd><dt>Telefon</dt><dd>0176&nbsp;1234567</dd></div>
+                <div class="ok-info__i"><dt>Zahlungsart</dt><dd data-pay-label>Vorkasse Überweisung</dd><dd class="ok-info__note" data-pay-note>Eingang in 1–2&nbsp;Werktagen</dd></div>
+                <div class="ok-info__i"><dt>Versandart</dt><dd>DHL Paket</dd><dd class="ok-info__note">Sendungsnr. per E&#8209;Mail</dd></div>
+                <div class="ok-info__i"><dt>Versanddatum</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd><dd class="ok-info__note">Zustellung 1–2&nbsp;Werktage später</dd></div>
+              </dl>
             </section>
             <div class="ok-end">
               <form class="ok-acc" id="ok-acc" novalidate>
-                <p class="ok-acc__t"><b>Bestellung später wieder ansehen?</b> Kundenkonto mit einem Passwort (mind. 8&nbsp;Zeichen) anlegen.</p>
+                <p class="ok-acc__t"><b>Bestellung später wieder ansehen?</b> Konto mit Passwort (mind. 8&nbsp;Zeichen) anlegen.</p>
                 <div class="field-wrapper ok-acc__f"><input class="form-control" id="ok-pw" type="password" placeholder=" " autocomplete="new-password" spellcheck="false" aria-describedby="ok-pw-e"><label for="ok-pw">Passwort</label></div>
                 <button type="submit" class="btn btn-secondary ok-acc__btn">Konto anlegen</button>
               </form>
               <p class="ok-acc__done" role="status" hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Ihr Kundenkonto ist angelegt – die Zugangsdaten kommen per E&#8209;Mail.</p>
+              <div class="ok-acc ok-acc--member" data-member hidden><p class="ok-acc__t"><b>In Ihrem Kundenkonto gespeichert</b> Bestellung, Rechnung und Sendungsstatus finden Sie jederzeit unter „Meine Bestellungen“.</p><a class="btn btn-secondary ok-acc__btn" href="https://edelstahl-tuerklingel.de/Mein-Konto" target="_blank" rel="noopener">Meine Bestellungen</a></div>
               <a class="btn btn-primary btn-lg ok-shop ok-shop--main" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a>
             </div>
             <section class="chk-perks chk-perks--main" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
@@ -107,6 +110,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=29"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=7"></script>
+  <script src="bestaetigung.js?v=8"></script>
 </body>
 </html>

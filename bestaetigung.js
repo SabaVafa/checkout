@@ -12,21 +12,18 @@
   var h1 = $('.ok-hero__h');
   if (h1) h1.focus({ preventScroll: true });
 
-  /* today in the timeline */
+  /* the order date in the hero line */
   var today = $('[data-today]');
-  if (today) today.textContent = 'Heute, ' + new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  if (today) today.textContent = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“, the timeline moves on */
+  /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“ instead of the transfer; the details say so too */
   var paid = new URLSearchParams(location.search).get('zahlung');
   if (paid) {
     $('[data-pay-vorkasse]').hidden = true;
     $('[data-pay-paid]').hidden = false;
     $('[data-paid-with]').textContent = paid;
-    var step = $('[data-step-pay]');
-    step.classList.remove('is-next'); step.classList.add('is-done');
-    step.querySelector('b').innerHTML = 'Zahlung bestätigt<span class="sr-only"> (erledigt)</span>';
-    $('[data-step-pay-t]').textContent = 'Eingegangen';
-    $('[data-step-ship]').classList.add('is-next');
+    $('[data-pay-label]').textContent = paid;
+    $('[data-pay-note]').textContent = 'Zahlung eingegangen';
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.
@@ -73,8 +70,10 @@
     });
   });
 
-  /* account from just a password (kit field, kit error) */
+  /* account from just a password (kit field, kit error) — guests only; a logged-in customer (?konto=1 in the prototype) gets
+     the way to „Meine Bestellungen“ instead */
   var form = $('#ok-acc'), pw = $('#ok-pw');
+  if (new URLSearchParams(location.search).get('konto')) { form.hidden = true; $('[data-member]').hidden = false; }
   function mark(show) {
     var w = pw.parentNode, e = w.querySelector('.field__error'), bad = pw.value.trim().length < 8;
     if (!show && !w.classList.contains('field--error')) return !bad;

@@ -1,9 +1,9 @@
 /* ═══ Kasse · Bestellbestätigung (Prototyp) ═══
    Loads after zahlungsart.css (checkout shell: header, side-cart summary), trust.css and sidecart.css.
    A one-time page (it cannot be opened again), so everything fits the first screen on desktop (user: no scrolling, nothing
-   redundant): the thank-you row, the transfer card (QR | details side by side), what happens next in one row, an account from a
-   password in one line, print | continue. Paid orders show one „Zahlung erfolgreich“ row instead of the transfer.
-   Steps: hero → card 2rem, card → next 2rem, next → end 2rem (phones 1.5rem); cards 1.5rem padding (phones 1.25 / 1rem) */
+   redundant): the thank-you row, the transfer card (QR | details side by side), „Ihre Angaben“ (every input plus what happens next, three
+   columns), an account from a password in one line, print | continue. Paid orders show one „Zahlung erfolgreich“ row instead of the transfer.
+   Steps: hero → card 2rem, card → details 2rem, details → end 2rem (phones 1.5rem); cards 1.5rem padding (phones 1.25 / 1rem) */
 .ok [hidden] { display: none !important; }
 /* thank-you row: the kit check circle (draws itself once) beside the kit h1 */
 .ok-hero { display: flex; align-items: center; gap: var(--space-4); }
@@ -60,23 +60,19 @@
 .ok-paid p > span { font-size: 0.875rem; color: var(--color-graphite-700); }
 .ok-paid__icon { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-teal); color: var(--color-white); }
 .ok-paid__icon svg { width: 1.25rem; height: 1.25rem; }
-/* what happens next: four in a row — dot, then title and one line; a line joins the dots (teal up to the last step done) */
-.ok-next { margin-top: var(--space-8); }
-.ok-next__h { margin: 0 0 var(--space-4); font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }
-.ok-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--space-3); margin: 0; padding: 0; list-style: none; }
-.ok-steps__i { position: relative; display: grid; align-content: start; gap: 0.125rem; }
-.ok-steps__i:not(:last-child)::before { content: ""; position: absolute; top: calc(0.875rem - 0.0625rem); left: 2.25rem; right: calc(-1 * var(--space-3) + 0.5rem); height: 0.125rem; border-radius: 0.0625rem; background: var(--color-graphite-200); }
-.ok-steps__i.is-done:not(:last-child)::before { background: var(--color-teal); }
-.ok-steps__dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-bottom: var(--space-2); border: 0.0625rem solid var(--color-graphite-300); border-radius: 50%; background: var(--color-white); color: transparent; }
-.ok-steps__dot svg { width: 1rem; height: 1rem; }
-.ok-steps__i.is-next .ok-steps__dot { border-color: var(--color-teal); box-shadow: 0 0 0 0.25rem var(--color-teal-50); }
-.ok-steps__i.is-done .ok-steps__dot { border-color: var(--color-teal); background: var(--color-teal); color: var(--color-white); }
-.ok-steps__i b { font-size: 0.875rem; line-height: 1.4; color: var(--color-digital-black); }
-.ok-steps__i:not(.is-done):not(.is-next) b { color: var(--color-graphite-700); }
-.ok-steps__i > span:last-child { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
+/* the customer's inputs, built for a quick scan: three columns that line up over both rows (who · where | how · when), a quiet
+   grey label over each value, values in black, the step facts of the former timeline as a grey line under their value */
+.ok-info { margin-top: var(--space-8); }
+.ok-info__h { margin: 0 0 var(--space-4); font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }
+.ok-info__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); margin: 0; padding: var(--space-5) var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+.ok-info__i { display: grid; align-content: start; min-width: 0; }
+.ok-info__i dt { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
+.ok-info__i dd { margin: 0.125rem 0 0; font-size: 0.875rem; font-weight: 500; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
+.ok-info__i dd + dt { margin-top: var(--space-2); }   /* a second label in the same cell (Telefon under E-Mail) */
+.ok-info__i .ok-info__note { font-weight: 400; color: var(--color-graphite-700); }
 /* the end: account (one line, paper card) and the two actions */
 .ok-end { margin-top: var(--space-8); }
-.ok-acc { display: grid; grid-template-columns: minmax(0, 1fr) 13rem auto; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4) var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+.ok-acc { display: grid; grid-template-columns: minmax(0, 1fr) 11rem auto; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4) var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
 .ok-acc__t { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
 .ok-acc__t b { display: block; color: var(--color-digital-black); }
 .ok-acc .field-wrapper { margin: 0; }
@@ -84,6 +80,7 @@
 .ok-acc .field-wrapper .form-control:focus + label, .ok-acc .field-wrapper .form-control:not(:placeholder-shown) + label { background: linear-gradient(var(--color-paper) 0 0.5625rem, var(--color-white) 0.5625rem); }
 .ok-acc .field__error { background: linear-gradient(var(--color-white) 0 0.5rem, var(--color-paper) 0.5rem); }
 .ok-acc__btn { min-height: 2.75rem; white-space: nowrap; }
+.ok-acc--member { grid-template-columns: minmax(0, 1fr) auto; }   /* logged in: text | „Meine Bestellungen“ */
 .ok-acc__done { display: flex; align-items: center; gap: var(--space-3); margin: 0; padding: var(--space-4) var(--space-5); border: 0.0625rem solid var(--color-teal); border-radius: var(--radius-lg); background: var(--color-teal-50); font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
 .ok-acc__done .ok-paid__icon { width: 1.75rem; height: 1.75rem; }
 .ok-acc__done .ok-paid__icon svg { width: 1rem; height: 1rem; }
@@ -101,22 +98,19 @@
 /* tablets and phones: the QR goes (page and banking app share the screen), the rows stack */
 @media (max-width: 47.9375rem) {
   .ok-hero__mark { width: 2.5rem; height: 2.5rem; }
-  .ok > :first-child, .ok-next, .ok-end { margin-top: var(--space-6); }
+  .ok > :first-child, .ok-info, .ok-end { margin-top: var(--space-6); }
+  .ok-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .ok-qr { display: none !important; }
   .ok-pay__grid { grid-template-columns: minmax(0, 1fr); }
   .ok-bank__row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: var(--space-2) 0; }
   .ok-bank__row--mono .ok-bank__v { white-space: normal; }   /* phones: the IBAN may wrap between its groups, never under the copy button */
-  .ok-steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  .ok-steps__i { grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--space-3); }
-  .ok-steps__i .ok-steps__dot { grid-row: span 2; margin: 0; }
-  .ok-steps__i:not(:last-child)::before { top: 1.875rem; bottom: calc(-1 * var(--space-3) + 0.125rem); left: calc(0.875rem - 0.0625rem); right: auto; width: 0.125rem; height: auto; }
   .ok-acc { grid-template-columns: minmax(0, 1fr) auto; }
   .ok-acc__t { grid-column: 1 / -1; }
   .ok-hero { flex-wrap: wrap; }
   .ok-hero > .ok-print { order: 3; flex-basis: calc(100% - 2.5rem - var(--space-4)); margin: 0 0 0 calc(2.5rem + var(--space-4)); min-height: 2rem; }   /* under the text, on its line (the indent comes off its width) */
 }
 @media (max-width: 29.99rem) {
-  .ok-card { padding: var(--space-5) var(--space-4); }
+  .ok-card, .ok-info__grid { padding: var(--space-5) var(--space-4); }
   .ok-acc { grid-template-columns: minmax(0, 1fr); }
 }
 @media print {
