@@ -85,6 +85,14 @@
     return false;
   }
   pw.addEventListener('input', function () { mark(false); });
+  /* show / hide, as on the address step */
+  var eye = form.querySelector('[data-eye]');
+  eye.addEventListener('click', function () {
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    eye.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen');
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!mark(true)) { pw.focus(); return; }

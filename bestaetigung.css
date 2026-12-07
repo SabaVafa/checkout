@@ -60,27 +60,45 @@
 .ok-paid p > span { font-size: 0.875rem; color: var(--color-graphite-700); }
 .ok-paid__icon { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-teal); color: var(--color-white); }
 .ok-paid__icon svg { width: 1.25rem; height: 1.25rem; }
-/* the customer's inputs, built for a quick scan: three columns that line up over both rows (who · where | how · when), a quiet
-   grey label over each value, values in black, the step facts of the former timeline as a grey line under their value */
+/* the customer's inputs, sorted for a quick scan (hierarchy: section heading 18px → group title 14px bold → grey label → black
+   value → grey step fact): a delivery row and a bill + contact row with a hairline between, the columns
+   holding the same kind of fact (address | method | date or contact); the columns sized to their text (an address in two lines, the date notes and the e-mail in one).
+   Calm type: a grey label over a regular black value, the step facts in grey — no bold wall */
 .ok-info { margin-top: var(--space-8); }
 .ok-info__h { margin: 0 0 var(--space-4); font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }
-.ok-info__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); margin: 0; padding: var(--space-5) var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+.ok-info__card { padding: var(--space-5) var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+.ok-info__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(0, 1.05fr); gap: var(--space-4) var(--space-6); margin: 0; }
+.ok-info__g { margin: 0 0 var(--space-3); font-size: 0.875rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }   /* group title: one step under the section heading, above the grey field labels */
+.ok-info__grid + .ok-info__g { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 0.0625rem solid var(--color-graphite-200); }
 .ok-info__i { display: grid; align-content: start; min-width: 0; }
 .ok-info__i dt { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
-.ok-info__i dd { margin: 0.125rem 0 0; font-size: 0.875rem; font-weight: 500; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
-.ok-info__i dd + dt { margin-top: var(--space-2); }   /* a second label in the same cell (Telefon under E-Mail) */
-.ok-info__i .ok-info__note { font-weight: 400; color: var(--color-graphite-700); }
+.ok-info__i dd { margin: 0.125rem 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
+.ok-info__i .ok-info__note { margin-top: 0; color: var(--color-graphite-700); }
 /* the end: account (one line, paper card) and the two actions */
 .ok-end { margin-top: var(--space-8); }
-.ok-acc { display: grid; grid-template-columns: minmax(0, 1fr) 11rem auto; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4) var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
-.ok-acc__t { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
-.ok-acc__t b { display: block; color: var(--color-digital-black); }
+/* the account offer (guests): the benefit as the title, what it gives and the login in one line; under it the password (the
+   address step's field: eye toggle, hint) | „Konto anlegen“ | the privacy note */
+.ok-acc { display: grid; grid-template-columns: 16rem auto minmax(0, 1fr); grid-template-areas: "t t t" "f b l"; align-items: start; gap: var(--space-4); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+.ok-acc__t { grid-area: t; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.ok-acc__t b { display: block; margin-bottom: 0.125rem; color: var(--color-digital-black); }
+.ok-acc__login { display: block; }   /* the login on its own line */
+.ok-acc__mail { color: var(--color-digital-black); }
+.ok-acc__f { grid-area: f; }
+.ok-acc__f .form-control { padding-right: 3rem; }
+.ok-pw__eye { position: absolute; top: 0; right: 0; z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-graphite-700); cursor: pointer; }
+.ok-pw__eye svg { width: 1.25rem; height: 1.25rem; }
+.ok-pw__eye:hover, .ok-pw__eye:focus-visible { outline: none; color: var(--color-teal); }
+.ok-pw__hide, .ok-pw__eye[aria-pressed="true"] .ok-pw__show { display: none; }
+.ok-pw__eye[aria-pressed="true"] .ok-pw__hide { display: block; }
+.ok-acc__legal { grid-area: l; margin: 0; padding-top: 0.6875rem; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.ok-acc__legal a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+.ok-acc__legal a:hover, .ok-acc__legal a:focus-visible { outline: none; color: var(--color-teal-700); }
 .ok-acc .field-wrapper { margin: 0; }
 .ok-acc .form-control { background-color: var(--color-white); }
 .ok-acc .field-wrapper .form-control:focus + label, .ok-acc .field-wrapper .form-control:not(:placeholder-shown) + label { background: linear-gradient(var(--color-paper) 0 0.5625rem, var(--color-white) 0.5625rem); }
 .ok-acc .field__error { background: linear-gradient(var(--color-white) 0 0.5rem, var(--color-paper) 0.5rem); }
-.ok-acc__btn { min-height: 2.75rem; white-space: nowrap; }
-.ok-acc--member { grid-template-columns: minmax(0, 1fr) auto; }   /* logged in: text | „Meine Bestellungen“ */
+.ok-acc__btn { grid-area: b; min-height: 2.75rem; white-space: nowrap; }
+.ok-acc--member { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t b"; align-items: center; }   /* logged in: text | „Meine Bestellungen“ */
 .ok-acc__done { display: flex; align-items: center; gap: var(--space-3); margin: 0; padding: var(--space-4) var(--space-5); border: 0.0625rem solid var(--color-teal); border-radius: var(--radius-lg); background: var(--color-teal-50); font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
 .ok-acc__done .ok-paid__icon { width: 1.75rem; height: 1.75rem; }
 .ok-acc__done .ok-paid__icon svg { width: 1rem; height: 1rem; }
@@ -91,7 +109,8 @@
 @media (min-width: 64rem) {
   .ok-shop.ok-shop--main, .ok-hero > .ok-print { display: none; }
   .chk-side .ok-shop.ok-shop--side { display: flex; justify-content: center; margin-top: var(--space-6); }
-  .chk-side .ok-print.ok-print--side { display: flex; justify-content: center; width: 100%; margin-top: var(--space-2); }   /* the after-order actions together, under the totals */
+  .chk-side .ok-print.ok-print--side { display: flex; justify-content: center; width: 100%; margin-top: calc(var(--space-5) - 0.875rem); }   /* the after-order actions together, under the totals; button → link text = link text → trust box = box → pane end = 1.25rem (the link's 2.75rem tap area overhangs its text by 0.875rem each side) */
+  .chk-side .ok-print--side + .chk-perks { margin-top: calc(var(--space-5) - 0.875rem); }
 }
 .ok-print { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .ok-print:hover, .ok-print:focus-visible { outline: none; color: var(--color-teal-700); }
@@ -100,18 +119,21 @@
   .ok-hero__mark { width: 2.5rem; height: 2.5rem; }
   .ok > :first-child, .ok-info, .ok-end { margin-top: var(--space-6); }
   .ok-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .ok-info__grid > :first-child { grid-column: 1 / -1; }   /* phones: the address on its own line, the two facts beside each other under it */
   .ok-qr { display: none !important; }
   .ok-pay__grid { grid-template-columns: minmax(0, 1fr); }
   .ok-bank__row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: var(--space-2) 0; }
   .ok-bank__row--mono .ok-bank__v { white-space: normal; }   /* phones: the IBAN may wrap between its groups, never under the copy button */
-  .ok-acc { grid-template-columns: minmax(0, 1fr) auto; }
-  .ok-acc__t { grid-column: 1 / -1; }
+  .ok-acc { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t t" "f b" "l l"; }
+  .ok-acc.ok-acc--member { grid-template-areas: "t t" "b b"; }
+  .ok-acc__legal { padding-top: 0; }
   .ok-hero { flex-wrap: wrap; }
   .ok-hero > .ok-print { order: 3; flex-basis: calc(100% - 2.5rem - var(--space-4)); margin: 0 0 0 calc(2.5rem + var(--space-4)); min-height: 2rem; }   /* under the text, on its line (the indent comes off its width) */
 }
 @media (max-width: 29.99rem) {
-  .ok-card, .ok-info__grid { padding: var(--space-5) var(--space-4); }
-  .ok-acc { grid-template-columns: minmax(0, 1fr); }
+  .ok-card, .ok-info__card { padding: var(--space-5) var(--space-4); }
+  .ok-acc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "f" "b" "l"; }
+  .ok-acc.ok-acc--member { grid-template-areas: "t" "b"; }
 }
 @media print {
   .chk-hdr, .chk-side, .chk-foot, .chk-perks, .ok-end, .ok-copy, .ok-print { display: none !important; }
