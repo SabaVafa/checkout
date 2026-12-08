@@ -13,7 +13,7 @@
 .ok-thanks .kurzantwort__title { font-size: 1.875rem; line-height: 1.2; }   /* the page's h1 at the kit h1 size (30px, phones 24px) — the component's h3/h4 size read too small for the headline */
 .ok-thanks .kurzantwort__title:focus { outline: none; }
 .ok-thanks .kurzantwort__facts { margin: var(--space-1) 0 0; }
-.ok-thanks .kurzantwort__fact { padding: var(--space-3) var(--space-4); }
+.ok-thanks .kurzantwort__fact { padding: var(--space-3) var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); }   /* inner cards as everywhere on the page (transfer: QR | bank, details: two panels): 1px graphite-200, 8px (user: „also the inner cards“) */
 .ok-thanks .kurzantwort__fact dd { font-size: 1rem; white-space: normal; overflow-wrap: anywhere; }
 .ok-thanks__act { margin-top: var(--space-2); gap: var(--space-2) var(--space-5); }
 .ok-thanks__act .ok-shop { min-width: 14rem; min-height: 2.75rem; }
@@ -114,7 +114,7 @@
   :root { --ok-pane: 24rem; --ok-gap: 3rem;
           --v1-cols: [pane-start] var(--ok-pane) [pane-end] var(--ok-gap) [main-start] minmax(0, 1fr) [main-end]; }
   [data-variant="1"] .chk-grid { margin-inline: 0; }   /* in the container (the shell broke out to the window edges) */
-  [data-variant="1"] .chk-grid > .chk-side { grid-row: 1 / 3; margin-top: 0; border: 0; background: none; }   /* only the sticky card shows; the column just gives it room to stick */
+  [data-variant="1"] .chk-grid > .chk-side.ok-side.ok-side { grid-row: 1 / 3; margin-top: 0; border: 0; background: none; }   /* only the sticky card shows; the column just gives it room to stick (doubled class: items.css paints a pane without the product list paper — the grey column made the card's frame read as a box round the title only, user: „issue“) */
   [data-variant="1"] .ok-side .chk-sum { top: calc(var(--ok-hdr, 9.4375rem) + var(--space-6)); max-width: none; margin: var(--space-8) 0 var(--space-16); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }   /* top on the thank-you card's top; sticks 1.5rem under the shop header at its CURRENT height (it folds to its 70px logo row on scroll — bestaetigung.js keeps --ok-hdr; user: „scrolling down, huge space“) */
   [data-variant="1"] .chk-top.ok-top { padding-top: var(--space-8); }
   [data-variant="1"] .chk-grid > .chk-foot { grid-column: 1 / -1; grid-row: 3; margin-inline: calc(-1 * var(--chk-out)); }   /* the footer band edge to edge under both columns */
@@ -128,8 +128,11 @@
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --ok-pane: 20rem; --ok-gap: 2rem; } }
 @media (min-width: 64rem) and (max-height: 50rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + card taller than the window: the card scrolls with the page (never cut off) */
 @media (max-width: 63.9375rem) { .chk-grid > .ok-side { display: none; } }
-/* the order: Prüfen's list (items.css) one card step under the transfer, the totals closing the card on paper like its head */
-.ok > .chk-items.ok-items { margin-top: var(--space-6); }
+/* the order: Prüfen's list (items.css) one card step under the transfer, the totals closing the card on paper like its head.
+   One card system on this page (user: „just the top section … borderless … audit“): every card a 1px frame and the 8px kit
+   radius; neutral cards graphite-200 (thank-you = the kit Kurzantwort on-paper variant: white, paper tiles; the details card;
+   the product list), only the transfer — the one thing still to do — in teal */
+.ok > .chk-items.ok-items { margin-top: var(--space-6); border-color: var(--color-graphite-200); border-radius: var(--radius-lg); }
 .ok-total { padding: var(--space-4) var(--space-6); border-top: 0.0625rem solid var(--color-graphite-300); background: var(--color-paper); }
 .ok-total__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); font-variant-numeric: tabular-nums; }
 .ok-total__row > :last-child { white-space: nowrap; }
