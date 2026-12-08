@@ -43,14 +43,15 @@
 .ok-bank__row--mono .ok-bank__v { letter-spacing: 0.02em; }
 .ok-bank__row--mono .ok-bank__v, .ok-bank__row--key .ok-bank__v { white-space: nowrap; }   /* IBAN, BIC and the order number never break */
 .ok-bank__row--key .ok-bank__v { color: var(--color-teal); }
-/* copy: a quiet text button on the row's right; turns teal with a tick for 1.8s */
-.ok-copy { position: relative; flex: none; display: inline-grid; place-items: center; min-width: 4.5rem; min-height: 1.875rem; padding: 0 var(--space-2); border: 0; border-radius: var(--radius); background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
-.ok-copy::after { content: ""; position: absolute; inset: -0.4375rem 0; }   /* 44px tap height */
+/* copy: a quiet icon button on the row's right (user 2026-12-08: icons instead of „Kopieren“) — the kit copy icon in teal,
+   2.25rem square, teal-50 on hover; shows the kit tick for 1.8s */
+.ok-copy { position: relative; flex: none; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-teal); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.ok-copy svg { width: 1.25rem; height: 1.25rem; }
+.ok-copy::after { content: ""; position: absolute; inset: -0.25rem; }   /* 44px tap area */
 .ok-copy:hover, .ok-copy:focus-visible { outline: none; background: var(--color-teal-50); }
 .ok-copy > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.25rem; transition: opacity 0.15s, transform 0.2s cubic-bezier(0.2, 0, 0, 1); }
 .ok-copy__done { opacity: 0; transform: translateY(0.25rem); }
-.ok-copy__done svg { width: 0.875rem; height: 0.875rem; }
-.ok-copy.is-done { background: var(--color-teal); color: var(--color-white); }
+.ok-copy.is-done { background: none; color: var(--color-teal); }   /* done = the icon becomes the teal tick, nothing filled (user: the teal square was „too heavy“) */
 .ok-copy.is-done .ok-copy__t { opacity: 0; transform: translateY(-0.25rem); }
 .ok-copy.is-done .ok-copy__done { opacity: 1; transform: none; }
 .ok-note { margin: var(--space-4) 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
@@ -75,12 +76,11 @@
 .ok-info__row dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
 /* the end: account (one line, paper card) and the two actions */
 .ok-end { margin-top: var(--space-8); }
-/* the account offer (guests): the benefit as the title, what it gives and the login in one line; under it the password (the
-   address step's field: eye toggle, hint) | „Konto anlegen“ | the privacy note */
-.ok-acc { display: grid; grid-template-columns: 16rem auto minmax(0, 1fr); grid-template-areas: "t t t" "f b l"; align-items: start; gap: var(--space-4); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
+/* the account offer (guests): „Kundenkonto anlegen“, one line (benefit + login), the password (the address step's field with
+   the eye toggle) | „Konto anlegen“, one quiet line under them (password rule · privacy) */
+.ok-acc { display: grid; grid-template-columns: 16rem auto minmax(0, 1fr); grid-template-areas: "t t t" "f b ." "l l l"; align-items: start; gap: var(--space-4); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
 .ok-acc__t { grid-area: t; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
 .ok-acc__t b { display: block; margin-bottom: 0.125rem; color: var(--color-digital-black); }
-.ok-acc__login { display: block; }   /* the login on its own line */
 .ok-acc__mail { color: var(--color-digital-black); }
 .ok-acc__f { grid-area: f; }
 .ok-acc__f .form-control { padding-right: 3rem; }
@@ -89,7 +89,7 @@
 .ok-pw__eye:hover, .ok-pw__eye:focus-visible { outline: none; color: var(--color-teal); }
 .ok-pw__hide, .ok-pw__eye[aria-pressed="true"] .ok-pw__show { display: none; }
 .ok-pw__eye[aria-pressed="true"] .ok-pw__hide { display: block; }
-.ok-acc__legal { grid-area: l; margin: 0; padding-top: 0.6875rem; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.ok-acc__legal { grid-area: l; margin: calc(var(--space-2) - var(--space-4)) 0 0; font-size: 0.75rem; line-height: 1.45; color: var(--color-graphite-700); }   /* one quiet line 0.5rem under field | button: the password rule · privacy (user: „cluttered“) */
 .ok-acc__legal a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
 .ok-acc__legal a:hover, .ok-acc__legal a:focus-visible { outline: none; color: var(--color-teal-700); }
 .ok-acc .field-wrapper { margin: 0; }
@@ -125,7 +125,6 @@
   .ok-bank__row--mono .ok-bank__v { white-space: normal; }   /* phones: the IBAN may wrap between its groups, never under the copy button */
   .ok-acc { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t t" "f b" "l l"; }
   .ok-acc.ok-acc--member { grid-template-areas: "t t" "b b"; }
-  .ok-acc__legal { padding-top: 0; }
   .ok-hero { flex-wrap: wrap; }
   .ok-hero > .ok-print { order: 3; flex-basis: calc(100% - 2.5rem - var(--space-4)); margin: 0 0 0 calc(2.5rem + var(--space-4)); min-height: 2rem; }   /* under the text, on its line (the indent comes off its width) */
 }

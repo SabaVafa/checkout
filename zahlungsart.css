@@ -665,12 +665,11 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 /* ── Checkout footer (user, 3 Dec 2026: „like our live version … we need a checkout version of the footer“) = the live
    /Bestellvorgang footer: the kit footer ([data-metzler-footer], kit v2.57 has no checkout variant) reduced to its checkout
    parts — Versandpartner, payment methods (the eight the live checkout shows, in its order), the legal links with
-   „Vertrag widerrufen“ and the copyright line. Left out: logo, hotlines, link columns, social links, seals and the rating
-   slider (user, 8 Dec 2026: „remove from the checkout footer“).
+   „Vertrag widerrufen“, the copyright line and the rating as a small pill (below). Left out: logo, hotlines, link columns,
+   social links and seals.
    Desktop: it is the grid's last row and fills the white area only; the paper pane runs on beside it to the page end ── */
 .chk-foot .ft-top, .chk-foot .ft-top + .ft-hr,
 .chk-foot .ft-m-logo, .chk-foot .ft-m-contact, .chk-foot .ft-acc, .chk-foot .ft-m-social,
-.chk-foot .ft-mid__rating, .chk-foot .ft-m-rating,
 .chk-foot .pay-sepa, .chk-foot .pay-amazon { display: none; }
 .chk-foot .ship-dhl { order: 1; } .chk-foot .ship-dpd { order: 2; } .chk-foot .ship-hk { order: 3; }
 .chk-foot .pay-paypal { order: 1; } .chk-foot .pay-mastercard { order: 2; } .chk-foot .pay-visa { order: 3; } .chk-foot .pay-ae { order: 4; }
@@ -691,8 +690,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 }
 /* the band is narrower than the window, so the kit's window-width switches would cram it: it switches by its own width.
    Like the live checkout (user, 3 Dec 2026, screenshot „on small laptops the footer must be like this“): Versandpartner ·
-   payment tiles (the rating slider left the footer on 8 Dec 2026 — it is a row of the trust box now). Side padding: the page
-   gap, 1.5rem in a narrow band */
+   payment tiles · the rating pill. Side padding: the page gap, 1.5rem in a narrow band */
 .chk-foot { container-type: inline-size; }
 @media (min-width: 64rem) { [data-variant="1"] .chk-foot .ft-desktop { padding-inline: var(--v1-gap); } }
 /* badges (user, 8 Dec 2026: „not optimal or rhythmic“): Versandpartner and payment as one pair centred on the band's axis like
@@ -701,7 +699,46 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-foot .ft-mid { flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 1.5rem 3rem; }
 .chk-foot .ft-mid__payment { flex: 0 1 auto; }
 .chk-foot .ft-mid__payment .ft-pay { max-width: none; }   /* payment page (user, 7 Dec 2026: „stack badges“ = issue): the payment logos run in one row like the shipping partners and wrap only where the footer gets narrow (was four a row) */
-.chk-foot .ft-mid + .ft-hr { margin: 1.75rem 0 1rem; }   /* + the legal block's 0.75rem = 1.75rem */
+/* rating (user, 8 Dec 2026: „a small version of the slider from the live shop … in the footer in a professional and creative
+   way“): the live shop's compact pill — the three source logos overlapping, then the stars and the score of the slide the kit
+   slider shows (it rotates by itself: all sources 36.785 = Trusted Shops + Google + Trustpilot, then each source; the text
+   slides in, that source's logo comes to the front, the others dim — user: „it must slide over automatically“), no arrows. It sits on the
+   footer's divider, on the band's centre axis: the hairline runs out from both sides of the pill, badges → pill = pill →
+   first link row = 1.75rem */
+.chk-foot .ft-mid > .ft-mid__rating { flex: 1 0 100%; display: flex; align-items: center; gap: 1.25rem; margin: 0.25rem 0 1rem; }
+.chk-foot .ft-mid > .ft-mid__rating::before, .chk-foot .ft-mid > .ft-mid__rating::after { content: ""; flex: 1 1 0; height: 0.0625rem; background: var(--color-footer-line); }
+.chk-foot .ft-mid + .ft-hr { display: none; }   /* the pill's hairline is the divider */
+.chk-foot .ft-m-rating { display: flex; justify-content: center; }   /* phones: the same pill, centred (it is about as wide as the screen, so no side lines) */
+.chk-foot .ft-m-rating .ft-rating { width: auto; max-width: none; }
+/* wide band (≥ 76rem, big screens; user, 8 Dec 2026: „on big screens the footer content looks stack“): one row instead of a
+   centred stack — Versandpartner · payment · the pill (user: the rating at the row's end), 3rem apart, level with the tiles; the plain hairline under
+   the row again (1.75rem each side). Narrower bands keep the pill on the hairline */
+@container (min-width: 76rem) {
+  .chk-foot .ft-mid { flex-wrap: nowrap; align-items: flex-end; }
+  .chk-foot .ft-mid__shipping { order: 0; }
+  .chk-foot .ft-mid > .ft-mid__rating { order: 2; flex: none; margin: 0 0 0.25rem; }   /* centred on the 33px badge tiles (their list ends 8px under them) */
+  .chk-foot .ft-mid__payment { order: 1; }
+  .chk-foot .ft-mid > .ft-mid__rating::before, .chk-foot .ft-mid > .ft-mid__rating::after { content: none; }
+  .chk-foot .ft-mid + .ft-hr { display: block; margin: 1.75rem 0 1rem; }   /* + the legal block's 0.75rem = 1.75rem */
+}
+.chk-foot .ft-rating { flex: none; width: auto; min-width: 0; height: auto; padding: 0.375rem 0.875rem 0.375rem 0.375rem; gap: 0; border-radius: 999rem; background: color-mix(in srgb, var(--color-white) 8%, var(--color-teal-700)); }
+.chk-foot .ft-rating__nav { display: none; }
+.chk-foot .ft-rating__viewport { display: flex; align-items: center; height: auto; }
+.chk-foot .ft-rating__slide { display: contents; visibility: visible; }   /* the slides' parts line up in the pill: logos, then the total */
+.chk-foot .ft-rating__slide[data-source="overall"] .ft-rating__badge, .chk-foot .ft-rating__slide:not(.is-active) .ft-rating__body { display: none; }
+.chk-foot .ft-rating__slide:not([data-source="overall"]) .ft-rating__badge { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0.25rem; border-radius: 50%; background: var(--color-white); box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--color-white) 8%, var(--color-teal-700)); }
+.chk-foot .ft-rating__slide:not([data-source="overall"]) + .ft-rating__slide .ft-rating__badge { margin-left: -0.5rem; }   /* overlapping, each ringed in the pill colour */
+.chk-foot .ft-rating__body { order: 1; width: 12rem; margin-left: 0.625rem; gap: 0.125rem; animation: chk-rate-in 0.45s cubic-bezier(0.2, 0, 0, 1); }   /* as wide as the longest score line: the pill never changes size */
+@keyframes chk-rate-in { from { opacity: 0; transform: translateX(0.75rem); } to { opacity: 1; transform: none; } }
+.chk-foot .ft-rating__badge { transition: opacity 0.3s; }
+.chk-foot .ft-rating__slide.is-active .ft-rating__badge { position: relative; z-index: 1; }
+.chk-foot .ft-rating:has(.ft-rating__slide.is-active:not([data-source="overall"])) .ft-rating__slide:not(.is-active) .ft-rating__badge { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) { .chk-foot .ft-rating__body { animation: none; } .chk-foot .ft-rating__badge { transition: none; } }
+.chk-foot .ft-rating__stars { height: 0.75rem; gap: 0.125rem; }   /* compact (user: „it looks huge“): 40px pill — 28px logos, 12px stars and text */
+.chk-foot .ft-rating__stars svg { width: 0.75rem; height: 0.75rem; }
+.chk-foot .ft-rating__meta { height: auto; gap: 0.3125rem; font-size: 0.75rem; line-height: 1.2; }
+.chk-foot .ft-rating__text { font-weight: 700; color: var(--color-white); }
+.chk-foot .ft-rating__count { color: var(--color-footer-muted); }
 @container (max-width: 62.5rem) {
   [data-variant="1"] .chk-foot .ft-desktop { padding-inline: 1.5rem; }
 }

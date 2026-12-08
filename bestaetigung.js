@@ -41,7 +41,8 @@
     } catch (err) { /* the table is enough */ }
   }
 
-  /* copy: the clipboard API, else a hidden field + execCommand (sandboxed previews); the button says „Kopiert“ for 1.8s */
+  /* copy: the clipboard API, else a hidden field + execCommand (sandboxed previews); the button shows the tick and is named
+     „… kopiert“ for 1.8s */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return legacy(text); });
     return legacy(text);
