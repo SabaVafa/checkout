@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- „Kundenbewertungen“ in the trust box: drawn like trust/service.svg (black circle, off-white line drawing, same line weight) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 53.12 53.12">
+<circle fill="#000" cx="26.56" cy="26.56" r="26.56"/>
+<path fill="none" stroke="#fcfafa" stroke-width="1.7" stroke-linejoin="round" d="M26.56 13.9L29.85 22.87L39.4 23.23L31.89 29.13L34.5 38.32L26.56 33L18.62 38.32L21.23 29.13L13.72 23.23L23.27 22.87Z"/>
+</svg>

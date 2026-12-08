@@ -659,11 +659,13 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 
 /* ── Checkout footer (user, 3 Dec 2026: „like our live version … we need a checkout version of the footer“) = the live
    /Bestellvorgang footer: the kit footer ([data-metzler-footer], kit v2.57 has no checkout variant) reduced to its checkout
-   parts — Versandpartner, payment methods (the eight the live checkout shows, in its order), the rating, the legal links with
-   „Vertrag widerrufen“ and the copyright line. Left out: logo, hotlines, link columns, social links and seals.
+   parts — Versandpartner, payment methods (the eight the live checkout shows, in its order), the legal links with
+   „Vertrag widerrufen“ and the copyright line. Left out: logo, hotlines, link columns, social links, seals and the rating
+   slider (user, 8 Dec 2026: „remove from the checkout footer“).
    Desktop: it is the grid's last row and fills the white area only; the paper pane runs on beside it to the page end ── */
 .chk-foot .ft-top, .chk-foot .ft-top + .ft-hr,
 .chk-foot .ft-m-logo, .chk-foot .ft-m-contact, .chk-foot .ft-acc, .chk-foot .ft-m-social,
+.chk-foot .ft-mid__rating, .chk-foot .ft-m-rating,
 .chk-foot .pay-sepa, .chk-foot .pay-amazon { display: none; }
 .chk-foot .ship-dhl { order: 1; } .chk-foot .ship-dpd { order: 2; } .chk-foot .ship-hk { order: 3; }
 .chk-foot .pay-paypal { order: 1; } .chk-foot .pay-mastercard { order: 2; } .chk-foot .pay-visa { order: 3; } .chk-foot .pay-ae { order: 4; }
@@ -684,20 +686,19 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 }
 /* the band is narrower than the window, so the kit's window-width switches would cram it: it switches by its own width.
    Like the live checkout (user, 3 Dec 2026, screenshot „on small laptops the footer must be like this“): Versandpartner ·
-   payment tiles in two rows of four · rating in ONE row. A band too narrow for the kit's 25rem rating pill gets a compact pill
-   (16rem, score and count on two lines — still the kit slider with its arrows); only where even that cannot fit, the rating
-   moves under the tiles. Side padding: the page gap, 1.5rem in a narrow band */
+   payment tiles (the rating slider left the footer on 8 Dec 2026 — it is a row of the trust box now). Side padding: the page
+   gap, 1.5rem in a narrow band */
 .chk-foot { container-type: inline-size; }
 @media (min-width: 64rem) { [data-variant="1"] .chk-foot .ft-desktop { padding-inline: var(--v1-gap); } }
-.chk-foot .ft-mid { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 1.25rem; }
+/* badges (user, 8 Dec 2026: „not optimal or rhythmic“): Versandpartner and payment as one pair centred on the band's axis like
+   the links, copyright and button under the hairline (was: pushed to the two edges with a hole between), 3rem apart; on a
+   narrow band they wrap, still centred. One step around the hairline: badges → line = line → first link row = 1.75rem */
+.chk-foot .ft-mid { flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 1.5rem 3rem; }
 .chk-foot .ft-mid__payment { flex: 0 1 auto; }
 .chk-foot .ft-mid__payment .ft-pay { max-width: none; }   /* the payment logos run in one row like the shipping partners and wrap only where the footer gets narrow (user, 7 Dec 2026 — was four a row) */
+.chk-foot .ft-mid + .ft-hr { margin: 1.75rem 0 1rem; }   /* + the legal block's 0.75rem = 1.75rem */
 @container (max-width: 62.5rem) {
   [data-variant="1"] .chk-foot .ft-desktop { padding-inline: 1.5rem; }
-  .chk-foot .ft-mid { column-gap: 1rem; }   /* 1366 laptops: the three still share one row */
-  .chk-foot .ft-mid__rating .ft-rating { min-width: 0; width: 16rem; height: 4rem; }
-  .chk-foot .ft-mid__rating .ft-rating__viewport { height: 2.75rem; }
-  .chk-foot .ft-mid__rating .ft-rating__meta { flex-direction: column; align-items: flex-start; gap: 0.125rem; height: auto; }
 }
 
 /* ── „Bearbeiten“ — back to the cart, at the right end of the summary title row (user, 3 Dec 2026; live checkout „Warenkorb …

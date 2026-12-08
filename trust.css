@@ -15,6 +15,12 @@
 .chk-perks__list span { display: block; margin-top: 0.0625rem; font-size: 0.75rem; line-height: 1.45; color: var(--color-graphite-700); }
 .chk-perks__list a { color: var(--color-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; white-space: nowrap; }
 .chk-perks__list a:hover, .chk-perks__list a:focus-visible { outline: none; color: var(--color-teal-700); }
+/* the rating (user 2026-12-08: the footer's rating slider moves here): one calm row like the others — score as the title with
+   the kit stars after it (filled to 4,71 of 5, kit --color-star on graphite-300), the count (link to the reviews page) and the
+   other sources' scores as the text line; no slider, no arrows */
+.chk-perks__stars { display: inline-block; width: 5.3333rem; height: 1rem; margin-left: var(--space-2); vertical-align: -0.1875rem; }   /* 16px stars as in the kit footer rating (user: 11px looked „tiny“) */
+.chk-perks__stars-off { fill: var(--color-graphite-300); }
+.chk-perks__stars-on { fill: var(--color-star); }
 /* desktop pane: a white card within the content width (user: not full width), the pane's 2rem gap below it (user: „it needs
    gap at the bottom“), no outer borders; the dividers between rows are inset to the row text instead of running edge to edge */
 @media (min-width: 64rem) {

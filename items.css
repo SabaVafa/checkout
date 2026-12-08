@@ -16,9 +16,10 @@
 .ck-items__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4) var(--sp-6); border-bottom: 0.0625rem solid var(--graphite-100); background: var(--paper-white); }
 .ck-items__titles { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--sp-3); min-width: 0; }
 .ck-items__title { margin: 0; font-size: var(--text-h4); font-weight: 700; color: var(--schwarz); letter-spacing: -0.01em; }
-.ck-items__count { font-size: var(--text-body-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ck-items__count strong { font-weight: 600; color: var(--schwarz); }
-.chk-items__edit { flex: none; font-size: 1rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
+/* the count says „Stück“, not „Artikel“ again (user 2026-12-08: „repetitive“), and is typed like the review cards' head note
+   („Lieferadresse entspricht …“): one regular grey line; „Bearbeiten“ as on the review cards (14px / 500, 1px underline) */
+.ck-items__count { font-size: var(--text-body-sm); font-weight: 400; line-height: 1.4; color: var(--graphite-700); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chk-items__edit { flex: none; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-decoration-thickness: 0.0625rem; text-underline-offset: 0.2em; }
 .chk-items__edit:hover, .chk-items__edit:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
 .ck-items__list { margin: 0; padding: 0; list-style: none; }
 .ck-item { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-5); padding: var(--sp-6); transition: background 0.15s; }

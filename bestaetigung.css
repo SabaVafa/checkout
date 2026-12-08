@@ -1,9 +1,9 @@
 /* ═══ Kasse · Bestellbestätigung (Prototyp) ═══
    Loads after zahlungsart.css (checkout shell: header, side-cart summary), trust.css and sidecart.css.
    A one-time page (it cannot be opened again), so everything fits the first screen on desktop (user: no scrolling, nothing
-   redundant): the thank-you row, the transfer card (QR | details side by side), „Ihre Angaben“ (every input plus what happens next, three
-   columns), an account from a password in one line, print | continue. Paid orders show one „Zahlung erfolgreich“ row instead of the transfer.
-   Steps: hero → card 2rem, card → details 2rem, details → end 2rem (phones 1.5rem); cards 1.5rem padding (phones 1.25 / 1rem) */
+   redundant): the thank-you row, the transfer card (QR | details side by side), „Ihre Angaben“ (every input, built like the transfer
+   card), an account from a password in one line, print | continue. Paid orders show one „Zahlung erfolgreich“ row instead of the transfer.
+   Steps: hero → card 2rem, card → details card 1.5rem, details → end 2rem (phones 1.5rem); cards 1.5rem padding (phones 1.25 / 1rem) */
 .ok [hidden] { display: none !important; }
 /* thank-you row: the kit check circle (draws itself once) beside the kit h1 */
 .ok-hero { display: flex; align-items: center; gap: var(--space-4); }
@@ -60,20 +60,19 @@
 .ok-paid p > span { font-size: 0.875rem; color: var(--color-graphite-700); }
 .ok-paid__icon { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-teal); color: var(--color-white); }
 .ok-paid__icon svg { width: 1.25rem; height: 1.25rem; }
-/* the customer's inputs, sorted for a quick scan (hierarchy: section heading 18px → group title 14px bold → grey label → black
-   value → grey step fact): a delivery row and a bill + contact row with a hairline between, the columns
-   holding the same kind of fact (address | method | date or contact); the columns sized to their text (an address in two lines, the date notes and the e-mail in one).
-   Calm type: a grey label over a regular black value, the step facts in grey — no bold wall */
-.ok-info { margin-top: var(--space-8); }
-.ok-info__h { margin: 0 0 var(--space-4); font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }
-.ok-info__card { padding: var(--space-5) var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }
-.ok-info__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(0, 1.05fr); gap: var(--space-4) var(--space-6); margin: 0; }
-.ok-info__g { margin: 0 0 var(--space-3); font-size: 0.875rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }   /* group title: one step under the section heading, above the grey field labels */
-.ok-info__grid + .ok-info__g { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 0.0625rem solid var(--color-graphite-200); }
-.ok-info__i { display: grid; align-content: start; min-width: 0; }
-.ok-info__i dt { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
-.ok-info__i dd { margin: 0.125rem 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
-.ok-info__i .ok-info__note { margin-top: 0; color: var(--color-graphite-700); }
+/* the customer's inputs, built like the transfer card (same card, title + grey line, white panels of label | value rows with
+   hairlines): „Lieferung“ above „Rechnung & Kontakt“, the panel title as its first row, each value on one line. Hierarchy:
+   card title 18px → panel title 14px bold → grey label | regular black value — no bold wall (the step facts were removed,
+   user 2026-12-08) */
+.ok-info { margin-top: var(--space-6); }
+.ok-info__grid { display: grid; gap: var(--space-4); }
+.ok-info__box { min-width: 0; padding: 0 var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
+.ok-info__g { display: flex; align-items: center; min-height: 2.5rem; margin: 0; border-bottom: 0.0625rem solid var(--color-graphite-100); font-size: 0.875rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
+.ok-info__list { margin: 0; }
+.ok-info__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: 2.5rem; padding: 0.5rem 0; }   /* the bank rows' grid: label 8rem | value */
+.ok-info__row + .ok-info__row { border-top: 0.0625rem solid var(--color-graphite-100); }
+.ok-info__row dt { font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.ok-info__row dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
 /* the end: account (one line, paper card) and the two actions */
 .ok-end { margin-top: var(--space-8); }
 /* the account offer (guests): the benefit as the title, what it gives and the login in one line; under it the password (the
@@ -106,6 +105,7 @@
 .ok-shop.ok-shop--side { display: none; }
 .ok-shop--main { display: flex; justify-content: center; width: 100%; margin-top: var(--space-5); }
 .ok-print.ok-print--side { display: none; }
+.chk-side .chk-sum__foot > .chk-sum__hr { display: none; }   /* no voucher field here: its divider would only double the zone's line (user: „extra border“) */
 @media (min-width: 64rem) {
   .ok-shop.ok-shop--main, .ok-hero > .ok-print { display: none; }
   .chk-side .ok-shop.ok-shop--side { display: flex; justify-content: center; margin-top: var(--space-6); }
@@ -118,8 +118,7 @@
 @media (max-width: 47.9375rem) {
   .ok-hero__mark { width: 2.5rem; height: 2.5rem; }
   .ok > :first-child, .ok-info, .ok-end { margin-top: var(--space-6); }
-  .ok-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-  .ok-info__grid > :first-child { grid-column: 1 / -1; }   /* phones: the address on its own line, the two facts beside each other under it */
+  .ok-info__row { grid-template-columns: minmax(0, 1fr); padding: var(--space-2) 0; }   /* label over value (like the bank rows) */
   .ok-qr { display: none !important; }
   .ok-pay__grid { grid-template-columns: minmax(0, 1fr); }
   .ok-bank__row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: var(--space-2) 0; }
@@ -131,7 +130,7 @@
   .ok-hero > .ok-print { order: 3; flex-basis: calc(100% - 2.5rem - var(--space-4)); margin: 0 0 0 calc(2.5rem + var(--space-4)); min-height: 2rem; }   /* under the text, on its line (the indent comes off its width) */
 }
 @media (max-width: 29.99rem) {
-  .ok-card, .ok-info__card { padding: var(--space-5) var(--space-4); }
+  .ok-card { padding: var(--space-5) var(--space-4); }
   .ok-acc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "f" "b" "l"; }
   .ok-acc.ok-acc--member { grid-template-areas: "t" "b"; }
 }

@@ -16,14 +16,13 @@
   var today = $('[data-today]');
   if (today) today.textContent = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“ instead of the transfer; the details say so too */
+  /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“ instead of the transfer; the details name the method */
   var paid = new URLSearchParams(location.search).get('zahlung');
   if (paid) {
     $('[data-pay-vorkasse]').hidden = true;
     $('[data-pay-paid]').hidden = false;
     $('[data-paid-with]').textContent = paid;
     $('[data-pay-label]').textContent = paid;
-    $('[data-pay-note]').textContent = 'Zahlung eingegangen';
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.
@@ -81,7 +80,7 @@
     pw.setAttribute('aria-invalid', bad ? 'true' : 'false');
     if (!bad) { if (e) e.remove(); return true; }
     if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = 'ok-pw-e'; w.appendChild(e); }
-    e.textContent = pw.value.trim() ? 'Mind. 8 Zeichen' : 'Bitte eingeben';
+    e.textContent = pw.value.trim() ? 'Mindestens 8 Zeichen' : 'Bitte wählen Sie ein Passwort';
     return false;
   }
   pw.addEventListener('input', function () { mark(false); });

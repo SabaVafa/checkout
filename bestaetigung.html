@@ -10,10 +10,10 @@
   </script>
   <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
   <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
-  <link rel="stylesheet" href="zahlungsart.css?v=37">
-  <link rel="stylesheet" href="trust.css?v=19">
+  <link rel="stylesheet" href="zahlungsart.css?v=39">
+  <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=3">
-  <link rel="stylesheet" href="bestaetigung.css?v=20">
+  <link rel="stylesheet" href="bestaetigung.css?v=24">
 </head>
 <body>
   <header class="chk-hdr">
@@ -47,27 +47,28 @@
               </div>
             </section>
             <section class="ok-card ok-card--accent ok-paid" aria-labelledby="ok-paid-h" data-pay-paid hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b id="ok-paid-h">Zahlung erfolgreich</b><span>Bezahlt mit <span data-paid-with></span> · 3.393,99&nbsp;€</span></p></section>
-            <section class="ok-info" aria-labelledby="ok-info-h">
-              <h2 class="ok-info__h" id="ok-info-h">Ihre Angaben</h2>
-              <div class="ok-info__card">
-                <h3 class="ok-info__g" id="ok-info-g1">Lieferung</h3>
-                <dl class="ok-info__grid" aria-labelledby="ok-info-g1">
-                  <div class="ok-info__i"><dt>Lieferadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
-                  <div class="ok-info__i"><dt>Versandart</dt><dd>DHL Paket</dd><dd class="ok-info__note">Sendungsnr. per E&#8209;Mail</dd></div>
-                  <div class="ok-info__i"><dt>Versanddatum</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd><dd class="ok-info__note">Zustellung 1–2&nbsp;Werktage später</dd></div>
-                </dl>
-                <h3 class="ok-info__g" id="ok-info-g2">Rechnung &amp; Kontakt</h3>
-                <dl class="ok-info__grid" aria-labelledby="ok-info-g2">
-                  <div class="ok-info__i"><dt>Rechnungsadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
-                  <div class="ok-info__i"><dt>Zahlungsart</dt><dd data-pay-label>Vorkasse Überweisung</dd><dd class="ok-info__note" data-pay-note>Eingang in 1–2&nbsp;Werktagen</dd></div>
-                  <div class="ok-info__i"><dt>Kontakt</dt><dd>max.mustermann<wbr>@example.de</dd><dd>0176&nbsp;1234567</dd></div>
-                </dl>
+            <section class="ok-card ok-info" aria-labelledby="ok-info-h">
+              <div class="ok-pay__hd"><h2 class="ok-pay__h" id="ok-info-h">Ihre Angaben</h2><p class="ok-pay__sub">Wie bei der Bestellung angegeben · auch in Ihrer Bestätigungs&#8209;E&#8209;Mail</p></div>
+              <div class="ok-info__grid">
+                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-g1">Lieferung</h3>
+                  <dl class="ok-info__list" aria-labelledby="ok-info-g1">
+                    <div class="ok-info__row"><dt>Lieferadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
+                    <div class="ok-info__row"><dt>Versandart</dt><dd>DHL Paket</dd></div>
+                    <div class="ok-info__row"><dt>Versanddatum</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd></div>
+                  </dl></div>
+                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-g2">Rechnung &amp; Kontakt</h3>
+                  <dl class="ok-info__list" aria-labelledby="ok-info-g2">
+                    <div class="ok-info__row"><dt>Rechnungsadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
+                    <div class="ok-info__row"><dt>Zahlungsart</dt><dd data-pay-label>Vorkasse Überweisung</dd></div>
+                    <div class="ok-info__row"><dt>E&#8209;Mail</dt><dd>max.mustermann<wbr>@example.de</dd></div>
+                    <div class="ok-info__row"><dt>Telefon</dt><dd>0176&nbsp;1234567</dd></div>
+                  </dl></div>
               </div>
             </section>
             <div class="ok-end">
               <form class="ok-acc" id="ok-acc" novalidate aria-labelledby="ok-acc-h">
-                <p class="ok-acc__t"><b id="ok-acc-h">Ihre Bestellung jederzeit im Blick</b> Mit einem Kundenkonto sehen Sie Sendungsstatus und Rechnungen.<span class="ok-acc__login">Ihr Login: <span class="ok-acc__mail">max.mustermann<wbr>@example.de</span></span></p>
-                <div class="field-wrapper ok-acc__f"><input class="form-control" id="ok-pw" type="password" placeholder=" " autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="ok-pw-h ok-pw-e"><label for="ok-pw">Passwort</label><button type="button" class="ok-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="ok-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="ok-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="ok-eye-off-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#ok-eye-off-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button><span class="field__hint" id="ok-pw-h">Mindestens 8&nbsp;Zeichen</span></div>
+                <p class="ok-acc__t"><b id="ok-acc-h">Kundenkonto anlegen – nur noch ein Passwort wählen</b> Ihre Angaben werden übernommen – im Konto sehen Sie Sendungsstatus und Rechnungen.<span class="ok-acc__login">Ihre E&#8209;Mail für die Anmeldung: <span class="ok-acc__mail">max.mustermann<wbr>@example.de</span></span></p>
+                <div class="field-wrapper ok-acc__f"><input class="form-control" id="ok-pw" type="password" placeholder=" " autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="ok-pw-h ok-pw-e"><label for="ok-pw">Neues Passwort</label><button type="button" class="ok-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="ok-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="ok-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="ok-eye-off-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#ok-eye-off-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button><span class="field__hint" id="ok-pw-h">Mindestens 8&nbsp;Zeichen</span></div>
                 <button type="submit" class="btn btn-secondary ok-acc__btn">Konto anlegen</button>
                 <p class="ok-acc__legal">Es gilt unser <a href="https://edelstahl-tuerklingel.de/datenschutz" target="_blank" rel="noopener" data-legal="datenschutz">Datenschutz</a>.</p>
               </form>
@@ -75,7 +76,7 @@
               <div class="ok-acc ok-acc--member" data-member hidden><p class="ok-acc__t"><b>In Ihrem Kundenkonto gespeichert</b> Bestellung, Rechnung und Sendungsstatus finden Sie jederzeit unter „Meine Bestellungen“.</p><a class="btn btn-secondary ok-acc__btn" href="https://edelstahl-tuerklingel.de/Mein-Konto" target="_blank" rel="noopener">Meine Bestellungen</a></div>
               <a class="btn btn-primary btn-lg ok-shop ok-shop--main" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a>
             </div>
-            <section class="chk-perks chk-perks--main" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
+            <section class="chk-perks chk-perks--main" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li class="chk-perks__rate"><img src="trust/bewertung.svg" alt="" width="36" height="36" decoding="async"><div><b>Sehr gut bewertet: 4,71 von 5<svg class="chk-perks__stars" viewBox="0 0 128 24" aria-hidden="true"><defs><path id="pk-star-s" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><clipPath id="pk-rate-s"><rect width="120.2" height="24"/></clipPath></defs><g class="chk-perks__stars-off"><use href="#pk-star-s" x="0"/><use href="#pk-star-s" x="26"/><use href="#pk-star-s" x="52"/><use href="#pk-star-s" x="78"/><use href="#pk-star-s" x="104"/></g><g class="chk-perks__stars-on" clip-path="url(#pk-rate-s)"><use href="#pk-star-s" x="0"/><use href="#pk-star-s" x="26"/><use href="#pk-star-s" x="52"/><use href="#pk-star-s" x="78"/><use href="#pk-star-s" x="104"/></g></svg></b><span>Aus 36.785&nbsp;Kundenbewertungen – auch bei Trusted Shops (4,73), Google (4,63) und Trustpilot (4,42).</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
           </div>
           <div class="chk-side">
           <button type="button" class="chk-sumbar" aria-expanded="false" aria-controls="sum-panel-v1" data-sumbar><span class="chk-sumbar__label">Ihre Bestellung<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span><span class="chk-sumbar__total"><span class="sr-only">, Gesamtsumme </span><span data-total>3.393,99&nbsp;€</span></span></button>
@@ -102,7 +103,7 @@
             </div>
             <a class="btn btn-primary btn-lg btn-block ok-shop ok-shop--side" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a>
             <button type="button" class="ok-print ok-print--side" data-print>Drucken oder als PDF speichern</button>
-            <section class="chk-perks" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
+            <section class="chk-perks" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li class="chk-perks__rate"><img src="trust/bewertung.svg" alt="" width="36" height="36" decoding="async"><div><b>Sehr gut bewertet: 4,71 von 5<svg class="chk-perks__stars" viewBox="0 0 128 24" aria-hidden="true"><defs><path id="pk-star-m" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><clipPath id="pk-rate-m"><rect width="120.2" height="24"/></clipPath></defs><g class="chk-perks__stars-off"><use href="#pk-star-m" x="0"/><use href="#pk-star-m" x="26"/><use href="#pk-star-m" x="52"/><use href="#pk-star-m" x="78"/><use href="#pk-star-m" x="104"/></g><g class="chk-perks__stars-on" clip-path="url(#pk-rate-m)"><use href="#pk-star-m" x="0"/><use href="#pk-star-m" x="26"/><use href="#pk-star-m" x="52"/><use href="#pk-star-m" x="78"/><use href="#pk-star-m" x="104"/></g></svg></b><span>Aus 36.785&nbsp;Kundenbewertungen – auch bei Trusted Shops (4,73), Google (4,63) und Trustpilot (4,42).</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
             </div>
           </aside>
           </div>
@@ -117,6 +118,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=29"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=9"></script>
+  <script src="bestaetigung.js?v=11"></script>
 </body>
 </html>
