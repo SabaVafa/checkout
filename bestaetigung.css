@@ -63,17 +63,18 @@
 .ok-paid__icon svg { width: 1.25rem; height: 1.25rem; }
 /* the customer's inputs, built like the transfer card (same card, title + grey line, white panels of label | value rows with
    hairlines): „Lieferung“ above „Rechnung & Kontakt“, the panel title as its first row, each value on one line. Hierarchy:
-   card title 18px → panel title 14px bold → grey label | regular black value — no bold wall (the step facts were removed,
-   user 2026-12-08) */
+   card title 18px → panel title 16px bold → grey label 14px | regular black value 16px — no bold wall (the step facts were
+   removed, user 2026-12-08). Readable (user: „the text must meet the accessibility principles“): values at the 16px body size,
+   labels 14px graphite-700 on white = 7.5:1, values 17.8:1 (WCAG AA 4.5:1), line height 1.5 */
 .ok-info { margin-top: var(--space-6); }
 .ok-info__grid { display: grid; gap: var(--space-4); }
 .ok-info__box { min-width: 0; padding: 0 var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
-.ok-info__g { display: flex; align-items: center; min-height: 2.5rem; margin: 0; border-bottom: 0.0625rem solid var(--color-graphite-100); font-size: 0.875rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
+.ok-info__g { display: flex; align-items: center; min-height: 2.5rem; margin: 0; border-bottom: 0.0625rem solid var(--color-graphite-100); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
 .ok-info__list { margin: 0; }
 .ok-info__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: 2.5rem; padding: 0.5rem 0; }   /* the bank rows' grid: label 8rem | value */
 .ok-info__row + .ok-info__row { border-top: 0.0625rem solid var(--color-graphite-100); }
-.ok-info__row dt { font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
-.ok-info__row dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-digital-black); overflow-wrap: anywhere; }
+.ok-info__row dt { font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+.ok-info__row dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); overflow-wrap: anywhere; }
 /* the end: account (one line, paper card) and the two actions */
 .ok-end { margin-top: var(--space-8); }
 /* the account offer (guests): „Kundenkonto anlegen“, one line (benefit + login), the password (the address step's field with
@@ -101,19 +102,40 @@
 .ok-acc__done { display: flex; align-items: center; gap: var(--space-3); margin: 0; padding: var(--space-4) var(--space-5); border: 0.0625rem solid var(--color-teal); border-radius: var(--radius-lg); background: var(--color-teal-50); font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
 .ok-acc__done .ok-paid__icon { width: 1.75rem; height: 1.75rem; }
 .ok-acc__done .ok-paid__icon svg { width: 1rem; height: 1rem; }
-/* „Weiter einkaufen“: in the side pane under the totals on desktop, at the page end below 64rem (one copy per width) */
-.ok-shop.ok-shop--side { display: none; }
+/* „Weiter einkaufen“: one primary button closing the middle column (full width on phones, content width from 64rem); print
+   sits in the thank-you row's corner on every width */
 .ok-shop--main { display: flex; justify-content: center; width: 100%; margin-top: var(--space-5); }
-.ok-print.ok-print--side { display: none; }
-.chk-side .chk-sum__foot > .chk-sum__hr { display: none; }   /* no voucher field here: its divider would only double the zone's line (user: „extra border“) */
-@media (min-width: 64rem) {
-  .ok-shop.ok-shop--main, .ok-hero > .ok-print { display: none; }
-  .chk-side .ok-shop.ok-shop--side { display: flex; justify-content: center; margin-top: var(--space-6); }
-  .chk-side .ok-print.ok-print--side { display: flex; justify-content: center; width: 100%; margin-top: calc(var(--space-5) - 0.875rem); }   /* the after-order actions together, under the totals; button → link text = link text → trust box = box → pane end = 1.25rem (the link's 2.75rem tap area overhangs its text by 0.875rem each side) */
-  .chk-side .ok-print--side + .chk-perks { margin-top: calc(var(--space-5) - 0.875rem); }
-}
+@media (min-width: 64rem) { .ok-shop--main { display: inline-flex; width: auto; min-width: 16rem; } }
 .ok-print { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .ok-print:hover, .ok-print:focus-visible { outline: none; color: var(--color-teal-700); }
+/* ── Layout (user 2026-12-08: „placing product list on the middle section, remove the right pane fully, and add a fixed left
+   pane displaying the user info“): the shell's paper pane mirrored to the window's LEFT edge (26rem), under the shop header
+   (user: „on the thank you page we have to have the fixed header“ — the kit header, fixed, 9.4375rem) and sticky right under
+   it, holding only „Ihre Angaben“ (fits a 900px laptop; on lower windows it scrolls with the page instead of being cut off);
+   the middle column carries the thank-you (print in its corner), the transfer, the full product list with the totals, the
+   account offer and „Weiter einkaufen“ (no trust box after the order). The footer fills the white area right of the pane.
+   Phones: no pane — the details follow the products in the page flow ── */
+@media (min-width: 64rem) {
+  :root { --v1-side: 22rem;
+          --v1-cols: [pane-start] var(--v1-pane) [pane-end] minmax(var(--v1-gap), 1fr) [main-start] minmax(0, var(--v1-main)) [main-end] minmax(var(--v1-gap), 1fr); }
+  [data-variant="1"] .chk-grid > .chk-side { margin-top: 0; border-left: 0; border-right: 0.0625rem solid var(--color-graphite-200); }   /* starts under the shop header (the checkout's pane reached up to the window top) */
+  [data-variant="1"] .ok-side .chk-sum { top: var(--kit-header-h, 9.4375rem); }   /* sticks right under the fixed shop header */
+  [data-variant="1"] .chk-top.ok-top { padding-top: var(--space-8); }   /* the thank-you text on the line of „Ihre Angaben“ */
+  [data-variant="1"] .chk-grid > .chk-foot { grid-column: pane-end / -1; }
+  [data-variant="1"] .ok-side .chk-sum__head > .chk-sum__title { padding: 0 0 calc(var(--space-8) - 0.1875rem - 0.15625rem); }   /* one line, no count, no edit link: the shell's narrow-pane rule (count on a 2nd line) took 19px off — the title keeps its full 2rem | 1.6rem padding */
+  [data-variant="1"] .ok-side .chk-sum__title::after { right: calc(-1 * var(--v1-pad)); }   /* the title hairline ends at the pane's edge (it meets the header divider there); running right it would cross the products when the pane sticks */
+  .ok > .ok-info { display: none; }   /* the pane shows the details */
+  .ok-side .ok-info__box + .ok-info__box { margin-top: var(--space-4); }
+  .ok-side .ok-info__row { grid-template-columns: minmax(0, 1fr); padding: var(--space-2) 0; }   /* narrow pane: label over value */}
+@media (min-width: 64rem) and (max-height: 50rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + pane taller than the window: the pane scrolls with the page (never cut off) */
+@media (max-width: 63.9375rem) { .chk-grid > .ok-side { display: none; } }
+/* the order: Prüfen's list (items.css) one card step under the transfer, the totals closing the card on paper like its head */
+.ok > .chk-items.ok-items { margin-top: var(--space-6); }
+.ok-total { padding: var(--space-4) var(--space-6); border-top: 0.0625rem solid var(--color-graphite-300); background: var(--color-paper); }
+.ok-total__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); font-variant-numeric: tabular-nums; }
+.ok-total__row > :last-child { white-space: nowrap; }
+.ok-total__row--sum { margin-top: var(--space-2); font-size: 1.125rem; font-weight: 700; color: var(--color-digital-black); }
+@media (max-width: 35rem) { .ok-total { padding: var(--space-4); } }
 /* tablets and phones: the QR goes (page and banking app share the screen), the rows stack */
 @media (max-width: 47.9375rem) {
   .ok-hero__mark { width: 2.5rem; height: 2.5rem; }

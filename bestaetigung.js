@@ -22,7 +22,7 @@
     $('[data-pay-vorkasse]').hidden = true;
     $('[data-pay-paid]').hidden = false;
     $('[data-paid-with]').textContent = paid;
-    $('[data-pay-label]').textContent = paid;
+    [].forEach.call(document.querySelectorAll('[data-pay-label]'), function (d) { d.textContent = paid; });   /* the left pane and the phone copy */
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.

@@ -13,14 +13,11 @@
   <link rel="stylesheet" href="zahlungsart.css?v=47">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=3">
-  <link rel="stylesheet" href="bestaetigung.css?v=27">
+  <link rel="stylesheet" href="bestaetigung.css?v=32">
+  <link rel="stylesheet" href="items.css?v=12">
 </head>
 <body>
-  <header class="chk-hdr">
-    <div class="container chk-hdr__in"><div class="chk-hdr__row">
-      <a class="chk-hdr__logo" href="https://edelstahl-tuerklingel.de/"><img src="metzler/project/claude-code/assets/a0d88d631a71b9797587b5839bb4d3ba.svg" alt="Metzler – zur Startseite" width="226" height="38"></a>
-    </div></div>
-  </header>
+  <div data-metzler-header></div>
   <main id="inhalt">
     <section class="section section--sm chk-section">
       <div class="container">
@@ -47,17 +44,79 @@
               </div>
             </section>
             <section class="ok-card ok-card--accent ok-paid" aria-labelledby="ok-paid-h" data-pay-paid hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b id="ok-paid-h">Zahlung erfolgreich</b><span>Bezahlt mit <span data-paid-with></span> · 3.393,99&nbsp;€</span></p></section>
+            <section class="ck-items chk-items ok-items" aria-labelledby="ci-h">
+              <div class="ck-items__head"><div class="ck-items__titles"><h2 class="ck-items__title" id="ci-h">Ihre Bestellung</h2><span class="ck-items__count">7&nbsp;Stück<span aria-hidden="true"> · </span>6&nbsp;Positionen</span></div></div>
+              <ul class="ck-items__list">
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" width="396" height="864" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">999,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-1" aria-label="Konfiguration ansehen: Metzler XDM10 Video-Türsprechanlage | 3 Klingeltaster | Maxior"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">999,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-1" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/siebert-default-160.webp" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">89,99&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><span class="ck-item__sum-price"><span class="ck-item__sum-label">Zwischensumme:</span><span class="ck-item__sum-val"><span class="ck-item__total">89,99&nbsp;€</span></span></span></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/vdm10-colson-160.webp" srcset="products/vdm10-colson-160.webp 160w, products/vdm10-colson-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler VDM10 2.0 Video-Türsprechanlage | 1&nbsp;Klingeltaster | Colson</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">699,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-3" aria-label="Konfiguration ansehen: Metzler VDM10 2.0 Video-Türsprechanlage | 1 Klingeltaster | Colson"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">699,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-3" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Aufputz-Montagerahmen</span><span class="ck-cfg__p">25,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Netzteil 24&nbsp;V</span><span class="ck-cfg__p">25,00&nbsp;€</span></div></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/innenstation-ultra-160.webp" srcset="products/innenstation-ultra-160.webp 160w, products/innenstation-ultra-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Intercom Innenstation Ultra, 10&nbsp;Zoll Touchscreen, LAN PoE, schwarz</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">329,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><span class="ck-item__sum-price"><span class="ck-item__sum-label">Zwischensumme:</span><span class="ck-item__sum-val"><span class="ck-item__total">329,00&nbsp;€</span></span></span></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/lepo-160.webp" srcset="products/lepo-160.webp 160w, products/lepo-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">189,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">2</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-5" aria-label="Konfiguration ansehen: Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">378,00&nbsp;€</span><span class="ck-item__was"><span class="sr-only">statt </span>418,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-5" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div></div>
+                  </div>
+                </li>
+                <li class="ck-item">
+                  <div class="ck-item__media"><img src="products/sdm10x-160.webp" srcset="products/sdm10x-160.webp 160w, products/sdm10x-320.webp 320w" sizes="6.5rem" width="160" height="160" alt=""></div>
+                  <div class="ck-item__main">
+                    <div class="ck-item__head"><h3 class="ck-item__name">Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X</h3><div class="ck-item__pricebox"><dl class="ck-price"><div class="ck-price__row"><dt>Stückpreis:</dt><dd class="ck-item__unit">899,00&nbsp;€</dd></div><div class="ck-price__row"><dt>Anzahl:</dt><dd class="ck-item__menge">1</dd></div></dl></div></div>
+                    <dl class="ck-live"><div class="ck-live__row"><dt>Hersteller:</dt><dd>Metzler</dd></div></dl>
+                    <div class="ck-item__sum"><button type="button" class="ck-cfg-toggle" aria-expanded="false" aria-controls="ci-cfg-6" aria-label="Konfiguration ansehen: Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X"><span class="ck-cfg-toggle__label">Konfiguration<span class="ck-cfg-toggle__more"> ansehen</span></span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><span class="ck-item__sum-price"><span class="ck-item__sum-label">Preis wie konfiguriert:</span><span class="ck-item__sum-val"><span class="ck-item__total">899,00&nbsp;€</span></span></span></div>
+                    <div class="ck-cfg" id="ci-cfg-6" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">RFID-Kartenleser</span><span class="ck-cfg__p">50,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div>
+                  </div>
+                </li>
+              </ul>
+                          <div class="ok-total">
+                <div class="ok-total__row"><span><a class="nx-link" href="https://edelstahl-tuerklingel.de/zahlung-und-versand" target="_blank" rel="noopener" data-legal="versand">Versandkosten</a> · DHL Paket</span><span>0,00&nbsp;€</span></div>
+                <div class="ok-total__row ok-total__row--sum"><span>Gesamtsumme</span><span>3.393,99&nbsp;€</span></div>
+                <div class="ok-total__row ok-total__row--tax"><span>inkl. 19&nbsp;% USt.</span><span>541,90&nbsp;€</span></div>
+              </div>
+            </section>
             <section class="ok-card ok-info" aria-labelledby="ok-info-h">
               <div class="ok-pay__hd"><h2 class="ok-pay__h" id="ok-info-h">Ihre Angaben</h2><p class="ok-pay__sub">Wie bei der Bestellung angegeben · auch in Ihrer Bestätigungs&#8209;E&#8209;Mail</p></div>
               <div class="ok-info__grid">
-                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-g1">Lieferung</h3>
-                  <dl class="ok-info__list" aria-labelledby="ok-info-g1">
+                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-m1">Lieferung</h3>
+                  <dl class="ok-info__list" aria-labelledby="ok-info-m1">
                     <div class="ok-info__row"><dt>Lieferadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
                     <div class="ok-info__row"><dt>Versandart</dt><dd>DHL Paket</dd></div>
                     <div class="ok-info__row"><dt>Versanddatum</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd></div>
                   </dl></div>
-                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-g2">Rechnung &amp; Kontakt</h3>
-                  <dl class="ok-info__list" aria-labelledby="ok-info-g2">
+                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-m2">Rechnung &amp; Kontakt</h3>
+                  <dl class="ok-info__list" aria-labelledby="ok-info-m2">
                     <div class="ok-info__row"><dt>Rechnungsadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
                     <div class="ok-info__row"><dt>Zahlungsart</dt><dd data-pay-label>Vorkasse Überweisung</dd></div>
                     <div class="ok-info__row"><dt>E&#8209;Mail</dt><dd>max.mustermann<wbr>@example.de</dd></div>
@@ -76,37 +135,24 @@
               <div class="ok-acc ok-acc--member" data-member hidden><p class="ok-acc__t"><b>In Ihrem Kundenkonto gespeichert</b> Bestellung, Rechnung und Sendungsstatus finden Sie jederzeit unter „Meine Bestellungen“.</p><a class="btn btn-secondary ok-acc__btn" href="https://edelstahl-tuerklingel.de/Mein-Konto" target="_blank" rel="noopener">Meine Bestellungen</a></div>
               <a class="btn btn-primary btn-lg ok-shop ok-shop--main" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a>
             </div>
-            <section class="chk-perks chk-perks--main" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li class="chk-perks__rate"><img src="trust/bewertung.svg" alt="" width="36" height="36" decoding="async"><div><b>Sehr gut bewertet: 4,71 von 5<svg class="chk-perks__stars" viewBox="0 0 128 24" aria-hidden="true"><defs><path id="pk-star-s" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><clipPath id="pk-rate-s"><rect width="120.2" height="24"/></clipPath></defs><g class="chk-perks__stars-off"><use href="#pk-star-s" x="0"/><use href="#pk-star-s" x="26"/><use href="#pk-star-s" x="52"/><use href="#pk-star-s" x="78"/><use href="#pk-star-s" x="104"/></g><g class="chk-perks__stars-on" clip-path="url(#pk-rate-s)"><use href="#pk-star-s" x="0"/><use href="#pk-star-s" x="26"/><use href="#pk-star-s" x="52"/><use href="#pk-star-s" x="78"/><use href="#pk-star-s" x="104"/></g></svg></b><span>Aus 36.785&nbsp;Kundenbewertungen.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
           </div>
-          <div class="chk-side">
-          <button type="button" class="chk-sumbar" aria-expanded="false" aria-controls="sum-panel-v1" data-sumbar><span class="chk-sumbar__label">Ihre Bestellung<svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span><span class="chk-sumbar__total"><span class="sr-only">, Gesamtsumme </span><span data-total>3.393,99&nbsp;€</span></span></button>
-          <div class="chk-sumpanel" id="sum-panel-v1">
-          <aside class="nx-csum chk-sum" aria-labelledby="sum-v1">
-            <div class="chk-sum__head"><h2 class="h4 chk-sum__title" id="sum-v1">Ihre Bestellung<span class="ck-drawer__count"><span class="sr-only">, </span>7&nbsp;Artikel · 6&nbsp;Positionen</span></h2></div>
-            <section class="chk-sum__cart" aria-label="Ihre Artikel">
-            <div class="ck-drawer__list">
-              <div class="ck-mini" id="v1-ci-1" tabindex="-1"><div class="ck-mini__media"><img src="metzler/project/claude-code/assets/71d52e727a0183479d941f3d1b43e124.webp" alt="" width="396" height="864"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler XDM10 Video-Türsprechanlage | 3&nbsp;Klingeltaster | Maxior</p><p class="ck-mini__meta">Anzahl: 1</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-1" aria-label="Konfiguration ansehen: Metzler XDM10 Video-Türsprechanlage | 3 Klingeltaster | Maxior">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-1" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>999,00&nbsp;€</b></span></p></div></div>
-              <div class="ck-mini" id="v1-ci-2" tabindex="-1"><div class="ck-mini__media"><img src="products/siebert-default-160.webp" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Briefkasten aus hochwertigem Stahl | Siebert</p><p class="ck-mini__meta">Anzahl: 1</p><p class="ck-mini__price"><span>Zwischensumme</span><span><b>89,99&nbsp;€</b></span></p></div></div>
-              <div class="ck-mini" id="v1-ci-3" tabindex="-1"><div class="ck-mini__media"><img src="products/vdm10-colson-160.webp" srcset="products/vdm10-colson-160.webp 160w, products/vdm10-colson-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler VDM10 2.0 Video-Türsprechanlage | 1&nbsp;Klingeltaster | Colson</p><p class="ck-mini__meta">Anzahl: 1</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-3" aria-label="Konfiguration ansehen: Metzler VDM10 2.0 Video-Türsprechanlage | 1 Klingeltaster | Colson">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-3" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Aufputz-Montagerahmen</span><span class="ck-cfg__p">25,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">Netzteil 24&nbsp;V</span><span class="ck-cfg__p">25,00&nbsp;€</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>699,00&nbsp;€</b></span></p></div></div>
-              <div class="ck-mini" id="v1-ci-4" tabindex="-1"><div class="ck-mini__media"><img src="products/innenstation-ultra-160.webp" srcset="products/innenstation-ultra-160.webp 160w, products/innenstation-ultra-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Intercom Innenstation Ultra, 10&nbsp;Zoll Touchscreen, LAN PoE, schwarz</p><p class="ck-mini__meta">Anzahl: 1</p><p class="ck-mini__price"><span>Zwischensumme</span><span><b>329,00&nbsp;€</b></span></p></div></div>
-              <div class="ck-mini" id="v1-ci-5" tabindex="-1"><div class="ck-mini__media"><img src="products/lepo-160.webp" srcset="products/lepo-160.webp 160w, products/lepo-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo</p><p class="ck-mini__meta">Anzahl: 2</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-5" aria-label="Konfiguration ansehen: Metzler Briefkasten aus hochwertigem Stahl pulverbeschichtet | Lepo">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-5" hidden><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">Montage: Aufputz</span><span class="ck-cfg__p is-incl">inklusive</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>378,00&nbsp;€</b><del><span class="sr-only">statt </span>418,00&nbsp;€</del></span></p></div></div>
-              <div class="ck-mini" id="v1-ci-6" tabindex="-1"><div class="ck-mini__media"><img src="products/sdm10x-160.webp" srcset="products/sdm10x-160.webp 160w, products/sdm10x-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div><div class="ck-mini__main"><p class="ck-mini__name">Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X</p><p class="ck-mini__meta">Anzahl: 1</p><button type="button" class="ck-mini__cfg-toggle" aria-expanded="false" aria-controls="v1-cfg-6" aria-label="Konfiguration ansehen: Metzler Türsprechanlage mit Kamera | Gesichtserkennung | Touch-Display | Live-HD-Video | Ein- und Mehrfamilien | SDM10X">Konfiguration ansehen<svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="3.2 2.9 17.6 17.6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button><div class="ck-cfg" id="v1-cfg-6" hidden><div class="ck-cfg__row"><span class="ck-cfg__q">1×</span><span class="ck-cfg__n">RFID-Kartenleser</span><span class="ck-cfg__p">50,00&nbsp;€</span></div><div class="ck-cfg__row"><span class="ck-cfg__q"></span><span class="ck-cfg__n">System: IP</span><span class="ck-cfg__p is-incl">inklusive</span></div></div><p class="ck-mini__price"><span>Preis wie konfiguriert</span><span><b>899,00&nbsp;€</b></span></p></div></div>
-            </div>
-            </section>
-            <div class="chk-sum__zone">
-            <div class="chk-sum__foot" id="sum-foot-v1">
-            <hr class="nx-csum__hr chk-sum__hr">
-            <div class="nx-csum__row chk-sum__line chk-sum__disc" hidden><span data-disc-label>Gutschein</span><span data-disc>−0,00&nbsp;€</span></div>
-            <div class="nx-csum__row nx-csum__row--total"><span>Gesamtsumme</span><span data-total>3.393,99&nbsp;€</span></div>
-            <div class="nx-csum__row nx-csum__row--sub"><span>inkl. 19&nbsp;% USt.</span><span data-tax>541,90&nbsp;€</span></div>
-            <div class="nx-csum__row chk-sum__line chk-sum__ship"><span><a class="nx-link" href="https://edelstahl-tuerklingel.de/zahlung-und-versand" target="_blank" rel="noopener" data-legal="versand">Versandkosten</a><span class="chk-sum__carrier"><span aria-hidden="true"> · </span><span class="sr-only">, Versand mit </span>DHL Paket</span></span><span>0,00&nbsp;€</span></div>
-            </div>
-            <a class="btn btn-primary btn-lg btn-block ok-shop ok-shop--side" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a>
-            <button type="button" class="ok-print ok-print--side" data-print>Drucken oder als PDF speichern</button>
-            <section class="chk-perks" aria-label="Ihre Vorteile"><ul class="chk-perks__list"><li><img src="trust/ts-garantie.svg" alt="" width="36" height="36" decoding="async"><div><b>Trusted Shops Garantie</b><span>Dank des Trusted Shops Käuferschutzes kaufen Sie sicher ein.</span></div></li><li class="chk-perks__rate"><img src="trust/bewertung.svg" alt="" width="36" height="36" decoding="async"><div><b>Sehr gut bewertet: 4,71 von 5<svg class="chk-perks__stars" viewBox="0 0 128 24" aria-hidden="true"><defs><path id="pk-star-m" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><clipPath id="pk-rate-m"><rect width="120.2" height="24"/></clipPath></defs><g class="chk-perks__stars-off"><use href="#pk-star-m" x="0"/><use href="#pk-star-m" x="26"/><use href="#pk-star-m" x="52"/><use href="#pk-star-m" x="78"/><use href="#pk-star-m" x="104"/></g><g class="chk-perks__stars-on" clip-path="url(#pk-rate-m)"><use href="#pk-star-m" x="0"/><use href="#pk-star-m" x="26"/><use href="#pk-star-m" x="52"/><use href="#pk-star-m" x="78"/><use href="#pk-star-m" x="104"/></g></svg></b><span>Aus 36.785&nbsp;Kundenbewertungen.</span></div></li><li><img src="trust/service.svg" alt="" width="36" height="36" decoding="async"><div><b>Persönlicher Kundenservice</b><span>Mo–Fr unter <a href="tel:+4971213177310">+49&nbsp;(0)&nbsp;7121 / 317&nbsp;7310</a></span></div></li><li><img src="trust/versand.svg" alt="" width="36" height="36" decoding="async"><div><b>Versandkostenfrei</b><span>Ab 99&nbsp;€ innerhalb Deutschlands bei Paketversand (ausgenommen Sperrgut &amp; Spedition)</span></div></li></ul></section>
-            </div>
+          <div class="chk-side ok-side">
+          <aside class="nx-csum chk-sum" aria-labelledby="ok-side-h">
+            <div class="chk-sum__head"><h2 class="h4 chk-sum__title" id="ok-side-h">Ihre Angaben</h2></div>
+                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-s1">Lieferung</h3>
+                  <dl class="ok-info__list" aria-labelledby="ok-info-s1">
+                    <div class="ok-info__row"><dt>Lieferadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
+                    <div class="ok-info__row"><dt>Versandart</dt><dd>DHL Paket</dd></div>
+                    <div class="ok-info__row"><dt>Versanddatum</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd></div>
+                  </dl></div>
+                <div class="ok-info__box"><h3 class="ok-info__g" id="ok-info-s2">Rechnung &amp; Kontakt</h3>
+                  <dl class="ok-info__list" aria-labelledby="ok-info-s2">
+                    <div class="ok-info__row"><dt>Rechnungsadresse</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd></div>
+                    <div class="ok-info__row"><dt>Zahlungsart</dt><dd data-pay-label>Vorkasse Überweisung</dd></div>
+                    <div class="ok-info__row"><dt>E&#8209;Mail</dt><dd>max.mustermann<wbr>@example.de</dd></div>
+                    <div class="ok-info__row"><dt>Telefon</dt><dd>0176&nbsp;1234567</dd></div>
+                  </dl></div>
           </aside>
-          </div>
           </div>
           <!-- checkout footer (live /Bestellvorgang): the kit footer, reduced to its checkout parts in zahlungsart.css (.chk-foot) -->
           <div class="chk-foot"><div data-metzler-footer></div></div>
@@ -118,6 +164,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=29"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=12"></script>
+  <script src="bestaetigung.js?v=13"></script>
 </body>
 </html>
