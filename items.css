@@ -102,9 +102,18 @@
   .ck-price { min-width: 0; }
   .ck-item__name, .ck-item__total { font-size: var(--text-body); }
   .ck-items__head { padding: var(--sp-4); }
-  .ck-cfg-toggle__more { display: none; }
   .ck-item .ck-cfg { padding: 0 var(--sp-3) var(--sp-2); }
-  .ck-item__sum { margin-top: var(--sp-2); row-gap: var(--sp-2); }   /* + the 0.5rem row gap = 1rem above the divider, the same 1rem as under it and to the card edge; „Konfiguration“ → price line 0.5rem */
+  /* as the cart on phones (Cross-sell/Warenkorb, user 2026-12-08: „the same approach“): one receipt-style list — labels left,
+     values on the entry's right edge; the bottom row stacks: divider → „Konfiguration ansehen“ → the opened breakdown →
+     „Preis wie konfiguriert“ last, label left and amount right. The row dissolves into the entry's grid, its divider becomes
+     a ::before line (1rem above and below it = 0.5rem margin + the 0.5rem row gap), the line total moves behind the
+     breakdown with order: 1 */
+  .ck-live__row { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-4); }
+  .ck-live dd { justify-self: end; text-align: right; }
+  .ck-item__sum { display: contents; }
+  .ck-item__sum::before { content: ""; grid-column: 1 / -1; margin-block: var(--sp-2); border-top: 0.0625rem solid var(--graphite-300); }
+  .ck-item__sum > .ck-cfg-toggle { grid-column: 1 / -1; justify-self: start; }
+  .ck-item__sum > .ck-item__sum-price { grid-column: 1 / -1; order: 1; justify-content: space-between; margin: var(--sp-2) 0 0; }   /* „Konfiguration ansehen“ → price line 1rem */
 }
 @media (pointer: coarse) { .ck-cfg-toggle { min-height: 2.75rem; } .ck-item__sum .ck-cfg-toggle { margin-block: -0.6875rem; } }
 @media (prefers-reduced-motion: reduce) { .ck-cfg-toggle svg, .ck-item { transition: none; } }
