@@ -42,6 +42,24 @@
   window.addEventListener('resize', function () { clearTimeout(snapT); snapT = setTimeout(snapSteps, 100); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapSteps);
 
+  /* ── a step's button with missing or wrong input (user, 8 Dec 2026: errors instead of the old click-through; the summary panel
+     above the button was dropped — „the panel is not needed“): the fields show their own red marks and the first one gets the
+     focus, brought into view clear of the header and of the phone's order bar (measured). Used by Adresse (adresse.js),
+     Zahlungsart and Karte abgelehnt (card form below) ── */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function barH() {
+    var bar = document.querySelector('.chk-bar');
+    return bar && getComputedStyle(bar).position === 'fixed' && bar.offsetHeight ? bar.getBoundingClientRect().height : 0;
+  }
+  function inView(el) { var r = el.getBoundingClientRect(); return r.top >= 80 && r.bottom <= window.innerHeight - barH() - 8; }
+  window.chkFirstError = function (el) {
+    el.focus({ preventScroll: true });
+    if (inView(el)) return;
+    var how = barH() ? 'start' : 'center';   /* with the bar: just under the header, clear of the bar */
+    el.scrollIntoView({ block: how, behavior: calm ? 'auto' : 'smooth' });
+    setTimeout(function () { if (!inView(el)) el.scrollIntoView({ block: how }); }, 700);   /* no frames (background tab): straight there */
+  };
+
   /* ── v1 phones / tablets (< 64rem): Shopify-style summary band — „Bestellübersicht ⌄ … Gesamtsumme“ unfolds the summary.
      Disclosure: button + aria-expanded + aria-controls; the closed panel is inert (CSS also hides it after the motion).
      From 64rem the summary is always shown (sticky pane): never inert there ── */
@@ -663,10 +681,8 @@
     var cardInvalid = function () {
       if (!cardOpen) return false;
       var bad = fields.filter(function (el) { return !(same.checked && addrFields.indexOf(el) > -1) && !mark(el); });
-      if (!bad.length) return false;
-      bad[0].focus({ preventScroll: true });
-      bad[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
-      return true;
+      if (bad.length) window.chkFirstError(bad[0]);   /* every field shows its mark, the first one gets the focus */
+      return bad.length > 0;
     };
     window.chkCardInvalid = cardInvalid;   /* the card-declined page checks the new card with it */
     list.addEventListener('change', syncCard);
@@ -678,9 +694,8 @@
     var b = e.target.closest('[data-next]');
     if (!b) return;
     e.preventDefault();
-    /* card chosen and something typed: all four fields first. Prototype click-through: an untouched card form goes straight on */
-    var typed = card && [].some.call(card.querySelectorAll('input.form-control'), function (el) { return el.value.trim(); });
-    if (typed && cardInvalid()) return;
+    /* card chosen: its fields first — anything missing is marked and the first field gets the focus */
+    if (card && cardInvalid()) return;
     window.chkGo('pruefen');
   });
   /* ── „Details zur Ratenzahlung“: the credit details in the checkout pop-up (kit modal, as the legal pop-ups). Only values the

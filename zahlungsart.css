@@ -961,3 +961,4 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   .pay-credit__list dt { padding-bottom: 0; }
   .pay-credit__list dd { padding-top: 0.125rem; border-top: 0; text-align: left; }
 }
+

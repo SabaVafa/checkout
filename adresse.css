@@ -27,6 +27,11 @@
 .adr-f--nr { grid-column: span 4; }
 .adr-f--plz { grid-column: span 4; }
 .adr-f--ort { grid-column: span 8; }
+/* E-Mail | Telefon: one row, each with its hint under it — the Kontakt card loses a field row and the Rechnungsadresse moves up,
+   while the order (Kontakt first: login, autofill, early typo check) stays (user, 8 Dec 2026). Decided by the section's own width
+   (.pay-sec is the container): side by side only where both hints still fit on one line (≥ 34.5rem), else stacked */
+.adr-f--pair { grid-column: 1 / -1; }
+@container (min-width: 34.5rem) { .adr-f--pair { grid-column: span 6; } }
 @media (min-width: 40rem) {
   .adr-f--plz { grid-column: span 3; }
   .adr-f--ort { grid-column: span 5; }

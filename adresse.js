@@ -199,15 +199,9 @@
   /* „Weiter zur Zahlungsart“ (page button, Enter in a field, the order bar's button via form="adr-form") */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    /* prototype click-through: an untouched form goes straight to step 2; once something is typed, the checks apply */
-    var typed = fields.some(function (el) { return el.tagName !== 'SELECT' && el.value.trim(); });
-    if (!typed) { window.chkGo('zahlungsart'); return; }
+    /* every open field shows its own mark; the first one with a problem gets the focus (zahlungsart.js · chkFirstError) */
     var bad = fields.filter(function (el) { return shown(el) && !mark(el); });
-    if (bad.length) {
-      bad[0].focus({ preventScroll: true });
-      bad[0].scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-      return;
-    }
+    if (bad.length) { window.chkFirstError(bad[0]); return; }
     window.chkGo('zahlungsart');
   });
 
