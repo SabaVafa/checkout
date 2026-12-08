@@ -9,8 +9,18 @@
   [data-variant="1"] .chk-grid > .chk-side { background: var(--color-white); }
   /* the price section: paper, edge to edge, down to the pane's bottom edge */
   .chk-side .chk-sum__zone { margin: var(--space-4) calc(-1 * var(--v1-pad)) calc(-1 * var(--space-8)); padding: var(--space-4) var(--v1-pad) var(--space-5); border-top: 0.0625rem solid var(--color-graphite-300); background: var(--color-paper); }
-  /* list end: the side cart's white fade (40px) instead of a shadow; the top keeps its soft shadow under the head */
-  .ck-drawer__list::after { height: 2.5rem; margin-top: -2.5rem; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--color-white)); }
+  /* list edges = one scroll edge along the whole flow (cart side drawer too; user, 8 Dec 2026: „make the fade professional
+     … along the checkout“): no white wash over the last product — a soft eased shadow where the list runs under the fixed
+     price section (while more sit below) and under the head (once scrolled); the rows stay fully readable */
+  /* the list sits right on the price section's hairline (user: „now the section looks unprofessional“ — a 16 px white gap left
+     the shadow floating as a grey band): the rows carry their own 16 px padding, so a short list still breathes */
+  .chk-side .chk-sum__cart:has(.ck-drawer__list) { margin-bottom: 0; }
+  .chk-side .chk-sum__cart:has(.ck-drawer__list) ~ .chk-sum__zone { margin-top: 0; }
+  .ck-drawer__list::before, .ck-drawer__list::after { height: 0.75rem; transition: opacity 0.2s ease; }
+  .ck-drawer__list::before { margin-bottom: -0.75rem;
+    background: linear-gradient(to bottom, rgb(26 23 27 / 0.07), rgb(26 23 27 / 0.025) 45%, rgb(26 23 27 / 0)); }
+  .ck-drawer__list::after { margin-top: -0.75rem;
+    background: linear-gradient(to top, rgb(26 23 27 / 0.07), rgb(26 23 27 / 0.025) 45%, rgb(26 23 27 / 0)); }
 }
 /* totals, every size (pane, phone drop-down, order bar) — the side cart's .ck-drawer__sub / .ck-drawer__line */
 .chk-sum .nx-csum__row--total, .chk-bar .nx-csum__row--total { align-items: baseline; font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
