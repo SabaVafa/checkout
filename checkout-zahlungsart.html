@@ -6,7 +6,7 @@
   </script>
   <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
   <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
-  <link rel="stylesheet" href="zahlungsart.css?v=50">
+  <link rel="stylesheet" href="zahlungsart.css?v=53">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=5">
   <header class="chk-hdr">
@@ -70,6 +70,10 @@
 
             <section class="pay-sec" aria-labelledby="pay-h">
               <h2 class="pay-sec__h" id="pay-h">Zahlungsart</h2>
+              <div class="alert alert-danger alert--flat alert--compact pay-list__error" id="pay-e" role="alert" hidden>
+                <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-13-fehler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"/></svg></span>
+                <div class="alert__body"><p class="alert__title"></p></div>
+              </div>
               <fieldset class="pay-list" data-pay>
                 <legend class="sr-only">Zahlungsart wählen</legend>
                 <label class="pay-opt">
@@ -158,7 +162,7 @@
                   <span class="pay-opt__more">Die genaue Zahlweise wählen Sie nach „Zahlungspflichtig bestellen“ bei Klarna.</span>
                 </label>
                 <label class="pay-opt">
-                  <input class="pay-opt__in" type="radio" name="pay" value="Vorkasse Überweisung" data-label="Vorkasse Überweisung" checked>
+                  <input class="pay-opt__in" type="radio" name="pay" value="Vorkasse Überweisung" data-label="Vorkasse Überweisung">
                   <span class="radio" aria-hidden="true"></span>
                   <span class="pay-opt__body"><span class="pay-opt__name">Vorkasse Überweisung</span><span class="pay-opt__sub">Sie überweisen nach der Bestellung</span></span>
                   <span class="pay-opt__end"><span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-vorkasse"></span></span></span>
@@ -231,4 +235,4 @@
     </section>
   </main>
   <script src="metzler/project/claude-code/bundle.js"></script>
-  <script src="zahlungsart.js?v=37"></script>
+  <script src="zahlungsart.js?v=41"></script>

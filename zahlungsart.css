@@ -962,3 +962,9 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   .pay-credit__list dd { padding-top: 0.125rem; border-top: 0; text-align: left; }
 }
 
+/* no payment chosen and „Weiter“ pressed (zahlungsart.js · payMissing): the message in the kit alert frame (user: „based on the
+   design system the message must be in a frame“ — Alerts: danger, flat, compact, title only, role="alert"), right under the heading
+   and above the options; every option's radio in the kit error state (.radio.error, set by the script). Gone as soon as a way to
+   pay is chosen */
+.pay-list__error { margin: 0 0 var(--space-3); }
+.pay-list__error[hidden] { display: none; }

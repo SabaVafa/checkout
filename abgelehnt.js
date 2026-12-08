@@ -53,6 +53,8 @@
     e.stopPropagation();   /* the base script's demo order does not run here */
     if (b.classList.contains('is-busy')) return;
     var r = dec.querySelector('.pay-opt__in:checked');
+    /* after the decline nothing is preselected (user, 8 Dec 2026): no choice yet → the list is marked, the first way gets the focus */
+    if (declined && !r) { if (window.chkPayMissing) window.chkPayMissing(true); return; }
     if (declined && r && r.value === 'Kredit- und Debitkarte' && window.chkCardInvalid && window.chkCardInvalid()) return;
     busy(true);
     setTimeout(function () {

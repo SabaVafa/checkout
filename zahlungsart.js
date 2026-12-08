@@ -536,6 +536,22 @@
   list.addEventListener('change', sync);
   sync();
 
+  /* ── nothing chosen yet (no preselection — user, 8 Dec 2026: „do not preselect payment“): „Weiter zur Prüfung“ rings every
+     option in red and says it once under the heading; the first option gets the focus, choosing one clears it ── */
+  var payErr = document.getElementById('pay-e');
+  function payMissing(on) {
+    list.classList.toggle('is-error', on);
+    radios.forEach(function (r) { r.closest('.pay-opt').querySelector('.radio').classList.toggle('error', on); });   /* kit .radio.error */
+    if (payErr) {
+      payErr.hidden = !on;
+      payErr.querySelector('.alert__title').textContent = on ? 'Bitte wählen Sie eine Zahlungsart.' : '';   /* the kit alert's one line */
+      if (on) list.setAttribute('aria-describedby', 'pay-e'); else list.removeAttribute('aria-describedby');
+    }
+    if (on) window.chkFirstError(radios[0]);
+  }
+  list.addEventListener('change', function () { if (list.classList.contains('is-error')) payMissing(false); });
+  window.chkPayMissing = payMissing;   /* the card-declined page uses it for its list too */
+
   /* ── card form: opens under the chosen card tile. Number in groups (Amex 4-6-5) with the brand logo in the field, date with its
      slash, code 3 or 4 digits. Each field is checked when it is left (and again while an error shows); „Weiter“ checks all ── */
   var card = document.querySelector('[data-card]');
@@ -713,6 +729,7 @@
     var b = e.target.closest('[data-next]');
     if (!b) return;
     e.preventDefault();
+    if (!list.querySelector('.pay-opt__in:checked')) { payMissing(true); return; }   /* no way to pay chosen yet */
     /* card chosen: its fields first — anything missing is marked and the first field gets the focus */
     if (card && cardInvalid()) return;
     window.chkGo('pruefen');
