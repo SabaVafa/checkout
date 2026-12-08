@@ -12,3 +12,24 @@
   /* small buttons: „Adresszusatz hinzufügen“ (24px), „Drucken oder als PDF“ (32px), kit buttons in the content (42px) */
   .adr-more__btn, .ok-ticket .ok-print, main .btn { min-height: 2.75rem; }
 }
+
+/* ═══ Safe areas: iPhone notch, rounded screen corners, home indicator ═══
+   Needs viewport-fit=cover in each page's viewport meta — without it iOS reports every inset as 0, and the order bar's
+   existing env(safe-area-inset-bottom) padding did nothing (audit 8 Dec 2026). Elsewhere the insets are 0. */
+/* page side margins (kit token: page, header, footer, order bar via --kaufleiste-inset): at least the notch in landscape */
+html:root { --page-inset: max(1.25rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+@media (min-width: 48rem) { html:root { --page-inset: max(3.125rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); } }
+@media (min-width: 87.5625rem) { html:root { --page-inset: 6.25rem; } }
+/* warranty side window (tablet / desktop: full height on the right edge) */
+.chk-gw-sheet__panel { padding-right: env(safe-area-inset-right, 0px); }
+.chk-gw-sheet__head { padding-top: calc(var(--space-4) + env(safe-area-inset-top, 0px)); }/* order bar: the kit pads its row with a fixed 1.25rem on phones — keep its content clear of the notch in landscape */
+.kaufleiste__inner { padding-left: max(var(--kaufleiste-inset, 1.25rem), calc(env(safe-area-inset-left, 0px) + 0.5rem));
+  padding-right: max(var(--kaufleiste-inset, 1.25rem), calc(env(safe-area-inset-right, 0px) + 0.5rem)); }
+
+/* ═══ Accessibility (WCAG 2.2 AA) — audit 8 Dec 2026 ═══ */
+/* 1.4.3: the kit's resting field label (graphite-500, 2.4–2.6:1) → graphite-600 (≥ 5:1 on white and paper) */
+.field-wrapper label, .chk-voucher__label { color: var(--color-graphite-600); }
+/* 1.4.3: AGB / Widerrufsrecht links in the info notice were #0070E3 on paper = 4.39:1 → the darker info shade (≈ 6:1) */
+.chk-terms .alert__title a { color: color-mix(in srgb, #0070E3 78%, black); }
+/* 2.4.7: the step links („Adresse bearbeiten (Schritt 1 …)“) had no visible keyboard focus */
+.nx-flow__step:focus-visible { outline: 0.125rem solid var(--color-teal); outline-offset: 0.125rem; border-radius: var(--radius); }
