@@ -47,6 +47,7 @@
 .ck-item__total { font-size: var(--text-h4); font-weight: 700; color: var(--schwarz); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ck-item__was { display: block; font-size: var(--text-caption); color: var(--text-muted); text-decoration: line-through; white-space: nowrap; }
 .ck-cfg-toggle { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0; border: 0; background: none; font: inherit; font-size: var(--text-body-sm); font-weight: 600; color: var(--graphite-700); cursor: pointer; }
+.ck-item__sum .ck-cfg-toggle { margin-block: -0.5rem; }   /* its tap area overlaps the gaps around it, the row is as tall as its text (user: in-between space on phones) */
 .ck-cfg-toggle svg { width: 1rem; height: 1rem; transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
 .ck-cfg-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .ck-cfg-toggle:hover, .ck-cfg-toggle:focus-visible { outline: none; color: var(--teal-600); }
@@ -103,6 +104,7 @@
   .ck-items__head { padding: var(--sp-4); }
   .ck-cfg-toggle__more { display: none; }
   .ck-item .ck-cfg { padding: 0 var(--sp-3) var(--sp-2); }
+  .ck-item__sum { margin-top: var(--sp-2); row-gap: var(--sp-2); }   /* + the 0.5rem row gap = 1rem above the divider, the same 1rem as under it and to the card edge; „Konfiguration“ → price line 0.5rem */
 }
-@media (pointer: coarse) { .ck-cfg-toggle { min-height: 2.75rem; } }
+@media (pointer: coarse) { .ck-cfg-toggle { min-height: 2.75rem; } .ck-item__sum .ck-cfg-toggle { margin-block: -0.6875rem; } }
 @media (prefers-reduced-motion: reduce) { .ck-cfg-toggle svg, .ck-item { transition: none; } }

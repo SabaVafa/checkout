@@ -39,6 +39,13 @@ html.chk-gw-open { overflow: hidden; }   /* the page behind doesn't scroll while
   .chk-gw-sheet__more { position: relative; }
   .chk-gw-sheet__more::after { content: ""; position: absolute; inset: -0.75rem -0.25rem; }
 }
+/* phones: a bottom sheet like the kit cookie dialog — it rises from the bottom edge, rounded top, as tall as its content
+   (at most 85 % of the screen, the body scrolls) (user: „the window on mobile must be bottom up“) */
+@media (max-width: 47.9375rem) {
+  .chk-gw-sheet__panel { top: auto; bottom: 0; left: 0; width: 100%; height: auto; max-height: 85vh; max-height: 85dvh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(100%); }
+}
 @media (prefers-reduced-motion: reduce) {
   .chk-gw, .chk-gw__chev, .chk-gw-sheet__backdrop, .chk-gw-sheet__panel { transition: none; }
 }

@@ -174,6 +174,9 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-top, [data-variant="1"] .chk-main { max-width: 39rem; }
   [data-variant="1"] .chk-top { padding-top: var(--space-5); }   /* band → step bar: page head step (phones 1.25rem, from 48rem 2rem) */
   [data-variant="1"] .chk-grid > .chk-side { order: -1; margin: 0 calc(-1 * var(--page-inset)); padding: 0 var(--page-inset); background: var(--color-paper); border-bottom: 0.0625rem solid var(--color-graphite-200); }
+  /* Prüfen (and Abgelehnt): no band — the page itself lists the items and the Kaufleiste carries voucher, totals and the order
+     button, so the band only repeated them (user: „remove the marked part“) */
+  [data-variant="1"] .chk-grid:has(.chk-order) > .chk-side { display: none; }
   /* toggle = the page's disclosure pair (voucher toggle, header back link): label 1rem / 500 teal + kit chevron 1.25rem;
      the total right, h4 size bold; the whole row (4rem, Shopify 63 px) is the button */
   .chk-sumbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); width: 100%; max-width: 39rem; min-height: 4rem; margin: 0; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--color-digital-black); cursor: pointer; }
@@ -340,10 +343,11 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    end of the title line (user, 4 Dec 2026 — was a pencil cell at the left), the same link as the summary head: kit action link,
    teal 500 0.875rem, underlined. It lies over the toggle's free right part (the title keeps --chk-edit clear of it) and its tap
    area is the band's full height; DOM order = visual order (toggle, then link) */
-/* phone cards: a 2rem chevron cell (the whole title row is the toggle, so the target stays the full band) and a slim pad
-   around „Bearbeiten“ (0.25rem before, 0.5rem to the hairline) — so „Versandart & Zahlungsart“ and „Rechnungsadresse“
-   keep one line from 390px with 0.5rem before the link; 320px: 0.25rem pads, so „Rechnungsadresse“ is never split */
-.chk-grp__hd { --chk-ic: 2rem; --chk-edit: 5.25rem; position: relative; display: flex; align-items: stretch; background: var(--color-paper); }
+/* phone cards: a square 2.75rem chevron cell, as tall as the 2.75rem band (user: „the chevron section must be square“; the whole
+   title row is the toggle, so the target stays the full band) and a slim pad around „Bearbeiten“ (0.25rem before, 0.5rem to the
+   hairline) — so „Versandart & Zahlungsart“ and „Rechnungsadresse“ keep one line from 390px with 0.5rem before the link;
+   320px: 0.25rem pads, so „Rechnungsadresse“ is never split */
+.chk-grp__hd { --chk-ic: 2.75rem; --chk-edit: 5.25rem; position: relative; display: flex; align-items: stretch; background: var(--color-paper); }
 @container (max-width: 18.74rem) { .chk-grp__hd { --chk-edit: 4.875rem; } .chk-grp__hd .chk-grp__edit { padding: 0 var(--space-1); } }
 .chk-grp__edit { position: absolute; top: 0; right: var(--chk-ic); bottom: 0; z-index: 1; display: inline-flex; align-items: center; padding: 0 var(--space-2) 0 var(--space-1); font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--color-teal); text-decoration: underline; text-decoration-thickness: 0.0625rem; text-underline-offset: 0.2em; white-space: nowrap; transition: color 0.15s; }
 .chk-grp__edit:hover,
@@ -931,8 +935,10 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 @container (max-width: 20.99rem) {
   .pay-card__grid { grid-template-columns: minmax(0, 1fr); }
 }
-/* phones: a tile with several logos (cards) puts them on a row under its name, so the name keeps one line */
-@container (max-width: 24.99rem) {
+/* phones: the logos stay on the name's row wherever both fit at kit size (2 × 1rem pad + 1.25rem radio + 2 × 0.75rem gap +
+   „Kredit- und Debitkarte“ 9.3rem + 3 logos 8rem ≈ 22.06rem — from about 400px); narrower lists put them on a row under
+   the name, starting on its left edge, so the name keeps one line */
+@container (max-width: 22.12rem) {
   .pay-opt--logos .pay-opt__body { grid-row: 1; }
   .pay-opt--logos .radio { grid-row: 1; }
   .pay-opt--logos .pay-opt__end { grid-column: 2; grid-row: 2; justify-content: flex-start; margin-top: var(--space-2); }
