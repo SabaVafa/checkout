@@ -1,3 +1,5 @@
+/* the order is placed: the next checkout starts at „Adresse“ with no step reached (see the step bar script) */
+try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
 /* ═══ Kasse · Bestellbestätigung (Prototyp) ═══
    Runs after zahlungsart.js (shell: summary, legal pop-ups, window.chkToast). No network requests.
    The heading takes focus once (screen readers announce the order); today's date in the timeline; ?zahlung=<label> (from the

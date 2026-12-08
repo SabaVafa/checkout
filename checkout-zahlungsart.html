@@ -30,6 +30,27 @@
                 <li class="nx-flow__line" aria-hidden="true"></li>
                 <li><span class="nx-flow__step"><span class="nx-flow__dot">3</span><span class="nx-flow__label">Prüfen<span class="sr-only"> (Schritt 3 von 3)</span></span></span></li>
               </ol>
+              <script>
+                /* reached steps stay links (user, 8 Dec 2026: „if they are previously interacted and then moving back and forward must not
+                   deactivate them“): the furthest step reached is kept for the visit; on the way back the finished steps link with their
+                   tick, the furthest one with its number — before the first paint. A new order starts fresh (Bestätigung clears it). */
+                (function () {
+                  var GO = ['adresse', 'zahlungsart', 'pruefen'], HREF = ['adresse.html', 'zahlungsart.html', 'index.html'];
+                  var steps = document.currentScript.previousElementSibling.querySelectorAll('.nx-flow__step'), cur = 0, far, i;
+                  for (i = 0; i < steps.length; i++) if (steps[i].classList.contains('is-current')) cur = i;
+                  far = cur;
+                  try { far = Math.max(cur, +sessionStorage.getItem('chk-reached') || 0); sessionStorage.setItem('chk-reached', far); } catch (e) {}
+                  for (i = cur + 1; i <= far && i < steps.length; i++) {
+                    var s = steps[i], a = document.createElement('a'), done = i < far;
+                    var name = s.querySelector('.nx-flow__label').firstChild.nodeValue;
+                    a.className = 'nx-flow__step' + (done ? ' is-done' : '');
+                    a.href = HREF[i]; a.setAttribute('data-goto', GO[i]);
+                    a.innerHTML = '<span class="nx-flow__dot">' + (done ? '<svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : (i + 1)) + '</span><span class="nx-flow__label">' + name +
+                      '<span class="sr-only">' + (done ? ' bearbeiten (Schritt ' + (i + 1) + ', erledigt)' : ' (Schritt ' + (i + 1) + ' von 3, bereits besucht)') + '</span></span>';
+                    s.parentNode.replaceChild(a, s);
+                  }
+                })();
+              </script>
             </nav>
           </div>
           <div class="chk-main">
