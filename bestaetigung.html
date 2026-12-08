@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="zahlungsart.css?v=47">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=3">
-  <link rel="stylesheet" href="bestaetigung.css?v=36">
+  <link rel="stylesheet" href="bestaetigung.css?v=38">
   <link rel="stylesheet" href="items.css?v=12">
 </head>
 <body>
@@ -27,7 +27,7 @@
             <section class="kurzantwort ok-thanks" aria-labelledby="ok-thanks-h">
               <h1 class="kurzantwort__title ok-hero__h" id="ok-thanks-h" tabindex="-1">Vielen Dank für Ihre Bestellung!</h1>
               <dl class="kurzantwort__facts"><div class="kurzantwort__fact"><dt>Bestellnummer</dt><dd>2026-104817</dd></div><div class="kurzantwort__fact"><dt>Bestelldatum</dt><dd><span data-today>08.12.2026</span></dd></div><div class="kurzantwort__fact"><dt>Bestätigung an</dt><dd>max.mustermann<wbr>@example.de</dd></div></dl>
-              <div class="kurzantwort__links ok-thanks__act"><a class="btn btn-primary ok-shop" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a><button type="button" class="ok-print" data-print>Drucken oder als PDF</button></div>
+              <div class="kurzantwort__links ok-thanks__act"><a class="btn btn-primary ok-shop" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a><button type="button" class="btn btn-secondary ok-auth-open" aria-haspopup="dialog" aria-controls="ok-auth" data-auth-open>Anmelden oder registrieren</button><a class="btn btn-secondary ok-auth-open" href="https://edelstahl-tuerklingel.de/Mein-Konto" target="_blank" rel="noopener" data-member hidden>Meine Bestellungen</a><button type="button" class="ok-print" data-print>Drucken oder als PDF</button></div>
             </section>
           </div>
           <div class="chk-main ok">
@@ -124,16 +124,25 @@
                   </dl></div>
               </div>
             </section>
-            <div class="ok-end">
-              <form class="ok-acc" id="ok-acc" novalidate aria-labelledby="ok-acc-h">
-                <p class="ok-acc__t"><b id="ok-acc-h">Kundenkonto anlegen</b> Sendungsstatus und Rechnungen jederzeit im Blick – Login mit <span class="ok-acc__mail">max.mustermann<wbr>@example.de</span>.</p>
-                <div class="field-wrapper ok-acc__f"><input class="form-control" id="ok-pw" type="password" placeholder=" " autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="ok-pw-h ok-pw-e"><label for="ok-pw">Neues Passwort</label><button type="button" class="ok-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="ok-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="ok-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="ok-eye-off-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#ok-eye-off-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button></div>
-                <button type="submit" class="btn btn-secondary ok-acc__btn">Konto anlegen</button>
-                <p class="ok-acc__legal"><span id="ok-pw-h">Mindestens 8&nbsp;Zeichen</span> · Es gilt unser <a href="https://edelstahl-tuerklingel.de/datenschutz" target="_blank" rel="noopener" data-legal="datenschutz">Datenschutz</a>.</p>
-              </form>
-              <p class="ok-acc__done" role="status" hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Ihr Kundenkonto ist angelegt – Login mit max.mustermann@example.de und Ihrem Passwort.</p>
-              <div class="ok-acc ok-acc--member" data-member hidden><p class="ok-acc__t"><b>In Ihrem Kundenkonto gespeichert</b> Bestellung, Rechnung und Sendungsstatus finden Sie jederzeit unter „Meine Bestellungen“.</p><a class="btn btn-secondary ok-acc__btn" href="https://edelstahl-tuerklingel.de/Mein-Konto" target="_blank" rel="noopener">Meine Bestellungen</a></div>
-            </div>
+            <dialog class="modal-dialog modal-sm ok-auth" id="ok-auth" aria-labelledby="ok-auth-h">
+              <div class="modal-header"><h2 class="modal-title" id="ok-auth-h">Kundenkonto</h2><button type="button" class="modal-close" aria-label="Schließen" data-auth-close><svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+              <div class="modal-body">
+                <div class="tabs__bar ok-auth__tabs" role="tablist" aria-label="Kundenkonto"><button type="button" class="tabs__tab tabs__tab--active" role="tab" id="ok-tab-reg" aria-controls="ok-acc" aria-selected="true">Konto anlegen</button><button type="button" class="tabs__tab" role="tab" id="ok-tab-in" aria-controls="ok-login" aria-selected="false" tabindex="-1">Anmelden</button></div>
+                <form class="modal-form ok-auth__panel" id="ok-acc" role="tabpanel" aria-labelledby="ok-tab-reg" novalidate>
+                  <p>Sendungsstatus und Rechnungen jederzeit im Blick – Ihre Angaben aus dieser Bestellung werden übernommen.</p>
+                  <p class="ok-auth__login">Login: <b>max.mustermann<wbr>@example.de</b></p>
+                  <div class="field-wrapper ok-pwf"><input class="form-control" id="ok-pw" type="password" placeholder=" " autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="ok-pw-h ok-pw-e"><label for="ok-pw">Neues Passwort</label><button type="button" class="ok-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="ok-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="ok-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="ok-pw-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#ok-pw-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button><span class="field__hint" id="ok-pw-h">Mindestens 8&nbsp;Zeichen</span></div>
+                  <button type="submit" class="btn btn-primary btn-block">Konto anlegen</button>
+                  <p class="modal-form__note ok-auth__legal">Es gilt unser <a href="https://edelstahl-tuerklingel.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a>.</p>
+                </form>
+                <form class="modal-form ok-auth__panel" id="ok-login" role="tabpanel" aria-labelledby="ok-tab-in" novalidate hidden>
+                  <div class="field-wrapper"><input class="form-control" id="ok-li-mail" type="email" placeholder=" " autocomplete="username" spellcheck="false" autocapitalize="off" value="max.mustermann@example.de" aria-describedby="ok-li-mail-e"><label for="ok-li-mail">E-Mail-Adresse</label></div>
+                  <div class="field-wrapper ok-pwf"><input class="form-control" id="ok-li-pw" type="password" placeholder=" " autocomplete="current-password" spellcheck="false" autocapitalize="off" aria-describedby="ok-li-pw-e"><label for="ok-li-pw">Passwort</label><button type="button" class="ok-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="ok-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="ok-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="ok-li-pw-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#ok-li-pw-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button></div>
+                  <a class="link-right" href="https://edelstahl-tuerklingel.de/Passwort-vergessen" target="_blank" rel="noopener">Passwort vergessen?</a>
+                  <button type="submit" class="btn btn-primary btn-block">Anmelden</button>
+                </form>
+              </div>
+            </dialog>
           </div>
           <div class="chk-side ok-side">
           <aside class="nx-csum chk-sum" aria-labelledby="ok-side-h">
@@ -163,6 +172,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=29"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=15"></script>
+  <script src="bestaetigung.js?v=16"></script>
 </body>
 </html>

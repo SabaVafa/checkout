@@ -91,39 +91,83 @@
     });
   });
 
-  /* account from just a password (kit field, kit error) — guests only; a logged-in customer (?konto=1 in the prototype) gets
-     the way to „Meine Bestellungen“ instead */
-  var form = $('#ok-acc'), pw = $('#ok-pw');
-  if (new URLSearchParams(location.search).get('konto')) { form.hidden = true; $('[data-member]').hidden = false; }
-  function mark(show) {
-    var w = pw.parentNode, e = w.querySelector('.field__error'), bad = pw.value.trim().length < 8;
-    if (!show && !w.classList.contains('field--error')) return !bad;
-    w.classList.toggle('field--error', bad);
-    pw.setAttribute('aria-invalid', bad ? 'true' : 'false');
-    if (!bad) { if (e) e.remove(); return true; }
-    if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = 'ok-pw-e'; w.appendChild(e); }
-    e.textContent = pw.value.trim() ? 'Mindestens 8 Zeichen' : 'Bitte wählen Sie ein Passwort';
+  /* the account (user: login / signup from one button in the thank-you card, in a pop-up): the kit login modal as a native
+     <dialog> (focus stays inside, Esc closes, focus returns to the button) with the kit Tabs „Konto anlegen“ | „Anmelden“.
+     Done (or ?konto=1 in the prototype = logged in): the button becomes „Meine Bestellungen“ */
+  var dlg = $('#ok-auth'), openBtn = $('[data-auth-open]'), member = $('[data-member]');
+  function asMember(msg) { openBtn.hidden = true; member.hidden = false; if (msg) toast(msg); }
+  if (new URLSearchParams(location.search).get('konto')) asMember();
+  var tabs = [].slice.call(dlg.querySelectorAll('[role="tab"]'));
+  function panelOf(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+  function firstField(p) { return p.querySelector('input:not([readonly])'); }
+  function select(t, focusTab) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      x.classList.toggle('tabs__tab--active', on);
+      panelOf(x).hidden = !on;
+    });
+    if (focusTab) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {   /* arrow keys move between the two tabs (ARIA tabs pattern) */
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+    });
+  });
+  openBtn.addEventListener('click', function () {
+    dlg.showModal();
+    var p = panelOf(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]);
+    var f = p.id === 'ok-login' ? $('#ok-li-pw') : firstField(p);   /* login: the e-mail is filled in, so the password */
+    if (f) f.focus();
+  });
+  dlg.querySelector('[data-auth-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   /* a click on the backdrop */
+
+  /* kit field errors (the field's red line + message on its border) */
+  function fieldErr(input, msg) {
+    var w = input.closest('.field-wrapper'), e = w.querySelector('.field__error');
+    w.classList.toggle('field--error', !!msg);
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (!msg) { if (e) e.remove(); return true; }
+    if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = input.id + '-e'; w.appendChild(e); }
+    e.textContent = msg;
     return false;
   }
-  pw.addEventListener('input', function () { mark(false); });
-  /* show / hide, as on the address step */
-  var eye = form.querySelector('[data-eye]');
-  eye.addEventListener('click', function () {
-    var show = pw.type === 'password';
-    pw.type = show ? 'text' : 'password';
-    eye.setAttribute('aria-pressed', show ? 'true' : 'false');
-    eye.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen');
+  /* show / hide the password, as on the address step */
+  [].forEach.call(dlg.querySelectorAll('[data-eye]'), function (eye) {
+    var pw = eye.parentNode.querySelector('input');
+    eye.addEventListener('click', function () {
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+      eye.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen');
+    });
   });
-  form.addEventListener('submit', function (e) {
+  var regPw = $('#ok-pw'), liMail = $('#ok-li-mail'), liPw = $('#ok-li-pw');
+  function regCheck() { var v = regPw.value.trim(); return fieldErr(regPw, !v ? 'Bitte wählen Sie ein Passwort' : v.length < 8 ? 'Mindestens 8 Zeichen' : ''); }
+  regPw.addEventListener('input', function () { if (regPw.getAttribute('aria-invalid') === 'true') regCheck(); });
+  $('#ok-acc').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!mark(true)) { pw.focus(); return; }
-    form.hidden = true;
-    var done = form.parentNode.querySelector('.ok-acc__done');
-    done.hidden = false;
+    if (!regCheck()) { regPw.focus(); return; }
+    dlg.close();
+    asMember('Ihr Kundenkonto ist angelegt – die Bestellung ist darin gespeichert.');
+  });
+  $('#ok-login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var okMail = fieldErr(liMail, !liMail.value.trim() ? 'Bitte E-Mail-Adresse eingeben' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(liMail.value.trim()) ? '' : 'Bitte gültige E-Mail-Adresse eingeben');
+    var okPw = fieldErr(liPw, liPw.value ? '' : 'Bitte Passwort eingeben');
+    if (!okMail) { liMail.focus(); return; }
+    if (!okPw) { liPw.focus(); return; }
+    dlg.close();
+    asMember('Sie sind angemeldet – die Bestellung ist in Ihrem Konto gespeichert.');
   });
 
   /* print (blocked in some previews: then a note) */
-  [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {   /* hero (phones) + side pane (desktop) */
+  [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {   /* the thank-you card */
     b.addEventListener('click', function () {
       try { window.print(); } catch (e) { toast('Drucken ist in dieser Vorschau nicht möglich – im Shop öffnet sich hier der Druckdialog.'); }
     });
