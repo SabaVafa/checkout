@@ -16,6 +16,27 @@
   var today = $('[data-today]');
   if (today) today.textContent = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
+  /* the left pane sticks right under the shop header at its CURRENT height: scrolling down, the kit header folds to its logo
+     row (trust bar and category menu slide away) — --ok-hdr follows the visible bottom of its fixed rows (user: „scrolling down,
+     huge space“) */
+  function hdrBottom() {
+    var b = 0;
+    [].forEach.call(document.querySelectorAll('.hdr-row1, .hdr-row2, header.nav'), function (e) {   /* looked up each time: bundle.js draws the header after this script */
+      if (getComputedStyle(e).position !== 'fixed') return;
+      var r = e.getBoundingClientRect();
+      if (r.height && r.bottom > b) b = r.bottom;
+    });
+    document.documentElement.style.setProperty('--ok-hdr', Math.max(0, b) / 16 + 'rem');
+  }
+  var hdrRaf = 0;
+  function hdrSoon() { if (!hdrRaf) hdrRaf = requestAnimationFrame(function () { hdrRaf = 0; hdrBottom(); }); }
+  window.addEventListener('scroll', hdrSoon, { passive: true });
+  window.addEventListener('resize', hdrSoon);
+  window.addEventListener('load', hdrSoon);
+  document.addEventListener('DOMContentLoaded', hdrSoon);
+  document.addEventListener('transitionend', hdrSoon);   /* the rows slide: measure again when they arrive */
+  hdrSoon();
+
   /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“ instead of the transfer; the details name the method */
   var paid = new URLSearchParams(location.search).get('zahlung');
   if (paid) {
