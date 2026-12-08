@@ -22,19 +22,34 @@
   function hdrBottom() {
     var b = 0;
     [].forEach.call(document.querySelectorAll('.hdr-row1, .hdr-row2, header.nav'), function (e) {   /* looked up each time: bundle.js draws the header after this script */
-      if (getComputedStyle(e).position !== 'fixed') return;
+      var cs = getComputedStyle(e);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return;   /* a row the compact header hides in place (invisible, still 151px tall) does not count — user: „scrolling down, blank space“ */
       var r = e.getBoundingClientRect();
       if (r.height && r.bottom > b) b = r.bottom;
     });
     document.documentElement.style.setProperty('--ok-hdr', Math.max(0, b) / 16 + 'rem');
   }
-  var hdrRaf = 0;
-  function hdrSoon() { if (!hdrRaf) hdrRaf = requestAnimationFrame(function () { hdrRaf = 0; hdrBottom(); }); }
+  /* the header moves AFTER the scroll event (its own handler, then a slide; on some screens it hides completely — user: „issue“,
+     the card hung 100px under an empty top): measure every frame while scrolling and for 0.8s after, and whenever the header's
+     rows change their class or style */
+  var hdrUntil = 0, hdrLoop = false;
+  function hdrFrame() {
+    hdrBottom();
+    if (performance.now() < hdrUntil) requestAnimationFrame(hdrFrame); else hdrLoop = false;
+  }
+  function hdrSoon() {
+    hdrUntil = performance.now() + 800;
+    if (!hdrLoop) { hdrLoop = true; requestAnimationFrame(hdrFrame); }
+  }
   window.addEventListener('scroll', hdrSoon, { passive: true });
   window.addEventListener('resize', hdrSoon);
   window.addEventListener('load', hdrSoon);
-  document.addEventListener('DOMContentLoaded', hdrSoon);
-  document.addEventListener('transitionend', hdrSoon);   /* the rows slide: measure again when they arrive */
+  function hdrWatch() {
+    hdrSoon();
+    if ('MutationObserver' in window) new MutationObserver(hdrSoon).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hdrWatch); else hdrWatch();
+  document.addEventListener('transitionend', hdrSoon);
   hdrSoon();
 
   /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“ instead of the transfer; the details name the method */

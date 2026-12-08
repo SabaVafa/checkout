@@ -5,18 +5,31 @@
    card), an account from a password in one line, print | continue. Paid orders show one „Zahlung erfolgreich“ row instead of the transfer.
    Steps: hero → card 2rem, card → details card 1.5rem, details → end 2rem (phones 1.5rem); cards 1.5rem padding (phones 1.25 / 1rem) */
 .ok [hidden] { display: none !important; }
-/* the thank-you = the kit „Search · Kurzantwort“ card (user: „we need a premium card for the section“): teal-50 panel (its
-   label „Bestellung eingegangen“ removed by the user), the h1, the order facts as white tiles in one row (Bestellnummer |
-   Bestelldatum | Bestätigung an), then „Weiter einkaufen“ (the page's one primary button — up front, user: at the page end
-   „not professional“) and print. Text on the page's scale: tiles' values 16px bold, labels 12px */
-.ok-thanks { gap: var(--space-3); padding: var(--space-6); }
-.ok-thanks .kurzantwort__title { font-size: 1.875rem; line-height: 1.2; }   /* the page's h1 at the kit h1 size (30px, phones 24px) — the component's h3/h4 size read too small for the headline */
-.ok-thanks .kurzantwort__title:focus { outline: none; }
-.ok-thanks .kurzantwort__facts { margin: var(--space-1) 0 0; }
-.ok-thanks .kurzantwort__fact { padding: var(--space-3) var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); }   /* inner cards as everywhere on the page (transfer: QR | bank, details: two panels): 1px graphite-200, 8px (user: „also the inner cards“) */
-.ok-thanks .kurzantwort__fact dd { font-size: 1rem; white-space: normal; overflow-wrap: anywhere; }
-.ok-thanks__act { margin-top: var(--space-2); gap: var(--space-2) var(--space-5); }
-.ok-thanks__act .ok-shop { min-width: 14rem; min-height: 2.75rem; }
+/* the thank-you (user: „plain … redesigned creatively“ · „junior level“ · „remove the mark“ · „apply the color palette of the
+   cart for the top card“): in the cart summary's palette — paper card, 1px graphite-200, 8px; black h1 (30px, phones 24px),
+   one graphite-700 line, the cart's button pair (teal btn-primary „Weiter einkaufen“, teal btn-secondary account). Right: a
+   white ORDER TICKET framed like the page's inner cards — the order number large in teal with the bank rows' copy button, a
+   perforation with two punched notches (the card's paper, cut through the frame), then date and confirmation address, print */
+.ok-thanks { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; align-items: center; gap: var(--space-6); padding: var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); color: var(--color-digital-black); }
+.ok-thanks__main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.ok-thanks__h { margin: 0; font-size: 1.875rem; line-height: 1.2; color: var(--color-digital-black); }
+.ok-thanks__h:focus { outline: none; }
+.ok-thanks__sub { margin: 0; max-width: 32rem; font-size: 1rem; line-height: 1.5; color: var(--color-graphite-700); }
+.ok-thanks__act { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+.ok-thanks__act .btn { min-height: 2.75rem; }   /* sized by their text: both fit one row beside the ticket at 1440 */
+/* the ticket */
+.ok-ticket { min-width: 0; padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-digital-black); }
+.ok-ticket dl { margin: 0; }
+.ok-ticket dt { font-size: 0.75rem; line-height: 1.4; color: var(--color-graphite-700); }
+.ok-ticket dd { margin: 0.125rem 0 0; font-size: 1rem; font-weight: 700; line-height: 1.4; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }   /* the address breaks only at its <wbr> before the @, never mid-word */
+.ok-ticket__key dd { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: 1.5rem; line-height: 1.2; letter-spacing: 0.01em; color: var(--color-teal); }
+.ok-ticket__key .ok-copy { margin-right: calc(-1 * var(--space-2)); }
+.ok-ticket__perf { position: relative; margin: var(--space-4) calc(-1 * var(--space-5)); border-top: 0.125rem dashed var(--color-graphite-200); }
+.ok-ticket__perf::before, .ok-ticket__perf::after { content: ""; position: absolute; top: calc(-0.625rem - 0.0625rem); width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--color-paper); }   /* the punched notches, in the card's paper — centred on the ticket's frame, so they cut through it */
+.ok-ticket__perf::before { left: calc(-0.625rem - 0.0625rem); }
+.ok-ticket__perf::after { right: calc(-0.625rem - 0.0625rem); }
+.ok-ticket__facts { display: grid; gap: var(--space-3); }
+.ok-ticket .ok-print { min-height: 2rem; margin-top: var(--space-3); }
 .ok-nowrap { white-space: nowrap; }
 /* cards: one 1.5rem step between them, from the thank-you card down */
 .ok > :first-child { margin-top: var(--space-6); }
@@ -115,10 +128,8 @@
           --v1-cols: [pane-start] var(--ok-pane) [pane-end] var(--ok-gap) [main-start] minmax(0, 1fr) [main-end]; }
   [data-variant="1"] .chk-grid { margin-inline: 0; }   /* in the container (the shell broke out to the window edges) */
   [data-variant="1"] .chk-grid > .chk-side.ok-side.ok-side { grid-row: 1 / 3; margin-top: 0; border: 0; background: none; }   /* only the sticky card shows; the column just gives it room to stick (doubled class: items.css paints a pane without the product list paper — the grey column made the card's frame read as a box round the title only, user: „issue“) */
-  [data-variant="1"] .ok-side .chk-sum { top: calc(var(--ok-hdr, 9.4375rem) + var(--space-6)); max-width: none; margin: var(--space-8) 0 var(--space-16); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }   /* top on the thank-you card's top; sticks 1.5rem under the shop header at its CURRENT height (it folds to its 70px logo row on scroll — bestaetigung.js keeps --ok-hdr; user: „scrolling down, huge space“) */
+  [data-variant="1"] .ok-side .chk-sum { top: calc(var(--ok-hdr, 4.375rem) + var(--space-6)); max-width: none; margin: var(--space-8) 0 var(--space-16); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }   /* top on the thank-you card's top; sticks 1.5rem under the shop header at its CURRENT height (it folds to its 70px logo row on scroll — bestaetigung.js keeps --ok-hdr from its visible rows; user: „scrolling down, huge space“ · „blank space“). Before the script measures: the folded 4.375rem — the card only sticks once the page is scrolled, when the header is folded */
   [data-variant="1"] .chk-top.ok-top { padding-top: var(--space-8); }
-  [data-variant="1"] .chk-grid > .chk-foot { grid-column: 1 / -1; grid-row: 3; margin-inline: calc(-1 * var(--chk-out)); }   /* the footer band edge to edge under both columns */
-  [data-variant="1"] .chk-grid > .chk-foot .ft-desktop { padding-inline: var(--chk-out); }   /* its content on the container's edges */
   [data-variant="1"] .ok-side .chk-sum__head > .chk-sum__title { margin: 0 0 var(--space-4); padding: 0 0 var(--space-4); font-size: 1.125rem; }   /* card title, hairline under it across the card */
   [data-variant="1"] .ok-side .chk-sum__title::after { left: calc(-1 * var(--space-5)); right: calc(-1 * var(--space-5)); }
   .ok > .ok-info { display: none; }   /* the pane shows the details */
@@ -146,17 +157,22 @@
   .ok-pay__grid { grid-template-columns: minmax(0, 1fr); }
   .ok-bank__row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: var(--space-2) 0; }
   .ok-bank__row--mono .ok-bank__v { white-space: normal; }   /* phones: the IBAN may wrap between its groups, never under the copy button */
-  .ok-thanks { padding: var(--space-5) var(--space-4); }
-  .ok-thanks .kurzantwort__title { font-size: 1.5rem; }
-  .ok-thanks__act { justify-content: center; }
-  .ok-thanks__act .btn { flex: 1 1 100%; }   /* phones: full-width buttons, print centred under them */
+  .ok-thanks { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5) var(--space-4); }   /* phones: the ticket under the text */
+  .ok-thanks__h { font-size: 1.5rem; }
+  .ok-thanks__act { align-self: stretch; }
+  .ok-thanks__act .btn { flex: 1 1 100%; }   /* full-width buttons */
+  .ok-ticket { padding: var(--space-4); }
+  .ok-ticket__perf { margin-inline: calc(-1 * var(--space-4)); }
 }
 @media (max-width: 29.99rem) {
   .ok-card { padding: var(--space-5) var(--space-4); }
 }
 @media print {
-  .chk-hdr, .chk-side, .chk-foot, .chk-perks, .ok-copy, .ok-thanks__act, .ok-auth { display: none !important; }
-  .ok-card { break-inside: avoid; }
+  [data-metzler-header], .hdr-row1, .hdr-row2, header.nav, .hdr-mobile, [data-metzler-footer], .chk-side, .chk-perks, .ok-copy, .ok-thanks__act, .ok-print, .ok-auth { display: none !important; }
+  .ok-card, .ok-thanks { break-inside: avoid; }
+  .ok-thanks { border: 0.0625rem solid var(--color-graphite-300); background: none; color: var(--color-digital-black); }   /* printers drop backgrounds: the white text would vanish */
+  .ok-thanks__h, .ok-thanks__sub { color: var(--color-digital-black); }
+  .ok-ticket__perf::before, .ok-ticket__perf::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ok-copy, .ok-copy > span { transition: none; }
