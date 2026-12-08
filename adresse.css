@@ -42,6 +42,15 @@
 .adr-select__chev { position: absolute; top: 0.875rem; right: 0.875rem; width: 1rem; height: 1rem; color: var(--color-graphite-700); pointer-events: none; }
 .adr-select:hover .adr-select__chev { color: var(--color-teal); }
 .adr .form-control:-webkit-autofill { -webkit-box-shadow: 0 0 0 62.5rem var(--color-teal-50) inset; }   /* autofilled fields: a calm brand tint, not the browser's yellow */
+.adr .form-control:autofill { background-color: var(--color-teal-50); }   /* the standard selector (Firefox, Safari) */
+/* an autofilled field floats its label at once (the browser may keep :placeholder-shown until the field is touched) — the kit's
+   floated label, its patch paper above the line and the autofill tint below */
+.adr-card .field-wrapper .form-control:-webkit-autofill + label {
+  top: -0.5625rem; left: 0.6875rem; transform: none; padding: 0 0.3125rem; font-size: 0.75rem; color: var(--color-black);
+  background: linear-gradient(var(--color-paper) 0 0.5625rem, var(--color-teal-50) 0.5625rem); }
+.adr-card .field-wrapper .form-control:autofill + label {
+  top: -0.5625rem; left: 0.6875rem; transform: none; padding: 0 0.3125rem; font-size: 0.75rem; color: var(--color-black);
+  background: linear-gradient(var(--color-paper) 0 0.5625rem, var(--color-teal-50) 0.5625rem); }
 /* Adresszusatz: a link in its own grid row under Straße — the row gap above and below equals every other field row
    (an open second address line confuses more than it helps) */
 .adr-more { display: flex; }

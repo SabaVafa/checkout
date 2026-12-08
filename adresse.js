@@ -111,10 +111,14 @@
   /* „Musterstraße 12a“ in Straße: the number moves to Hausnr. */
   ['b', 's'].forEach(function (p) {
     var str = $(p + '-str'), nr = $(p + '-nr');
-    str.addEventListener('blur', function () {
+    var split = function () {
       var m = str.value.trim().match(/^(.*\D)\s+(\d+\s?[a-zA-Z]?(?:\s?[-/]\s?\d+[a-zA-Z]?)?)$/);
       if (m && !nr.value.trim()) { str.value = m[1].trim(); nr.value = m[2].replace(/\s+/g, ''); mark(nr, true); }
-    });
+    };
+    str.addEventListener('blur', split);
+    /* browser autofill has no house-number field: it puts the whole address line („Musterstraße 12“) into Straße without a
+       blur — the change it fires splits it the same way */
+    str.addEventListener('change', split);
   });
 
   /* PLZ → Ort (demo list) and the PLZ rule per country */
