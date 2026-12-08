@@ -87,8 +87,13 @@
                 <div class="adr-card">
                   <div class="adr-grid">
                     <div class="adr-f adr-f--full adr-firm" id="adr-firm" hidden><div class="adr-grid">
+                      <!-- shown with „Firma“ (user, 8 Dec 2026; kit v2.37: the live shop's note as the compact flat info alert, one line) -->
+                      <div class="adr-f adr-f--full"><div class="alert alert-info alert--flat alert--compact" role="note">
+                        <span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg></span>
+                        <div class="alert__body"><p class="alert__title">USt-IdNr. nur für Firmen außerhalb Deutschlands. Firmen aus Deutschland: Feld bitte nicht ausfüllen!</p></div>
+                      </div></div>
                       <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="b-firma" type="text" placeholder=" " autocomplete="billing organization" required aria-describedby="b-firma-e"><label for="b-firma">Firma</label></div>
-                      <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="b-ust" type="text" placeholder=" " autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="b-ust-h b-ust-e"><label for="b-ust">USt-IdNr. (optional)</label><span class="field__hint" id="b-ust-h">Für Rechnungen ohne Umsatzsteuer innerhalb der EU</span></div>
+                      <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="b-ust" type="text" placeholder=" " autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="b-ust-e"><label for="b-ust">USt-IdNr. (optional)</label></div>
                     </div></div>
                     <div class="field-wrapper adr-f adr-f--half"><input class="form-control" id="b-vn" type="text" placeholder=" " autocomplete="billing given-name" required autocapitalize="words" aria-describedby="b-vn-e"><label for="b-vn">Vorname</label></div>
                     <div class="field-wrapper adr-f adr-f--half"><input class="form-control" id="b-nn" type="text" placeholder=" " autocomplete="billing family-name" required autocapitalize="words" aria-describedby="b-nn-e"><label for="b-nn">Nachname</label></div>
@@ -197,7 +202,7 @@
     </section>
   </main>
   <script src="metzler/project/claude-code/bundle.js"></script>
-  <script src="zahlungsart.js?v=29"></script>
+  <script src="zahlungsart.js?v=30"></script>
   <script src="adresse.js?v=8"></script>
 </body>
 </html>

@@ -23,6 +23,24 @@
     if (own && own !== text(note.getAttribute('data-same-as'))) note.textContent = own;
   });
 
+  /* ── step numbers in the exact middle of their box (user, 8 Dec 2026: „the number must be center aligned“): the bar's labels
+     have fractional widths, so a box lands between screen pixels — its border blurs over two pixels while the figure snaps to
+     one and reads a pixel off-centre. Each box is moved onto whole device pixels (transform only, layout untouched), again on
+     resize and once the fonts are in. ── */
+  function snapSteps() {
+    var dpr = window.devicePixelRatio || 1;
+    [].forEach.call(document.querySelectorAll('.chk-steps .nx-flow__dot'), function (d) {
+      d.style.transform = '';
+      var r = d.getBoundingClientRect(), x = r.left + window.scrollX, y = r.top + window.scrollY;
+      var dx = (Math.round(x * dpr) - x * dpr) / dpr, dy = (Math.round(y * dpr) - y * dpr) / dpr;
+      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) d.style.transform = 'translate(' + dx.toFixed(3) + 'px, ' + dy.toFixed(3) + 'px)';
+    });
+  }
+  snapSteps();
+  var snapT;
+  window.addEventListener('resize', function () { clearTimeout(snapT); snapT = setTimeout(snapSteps, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapSteps);
+
   /* ── v1 phones / tablets (< 64rem): Shopify-style summary band — „Bestellübersicht ⌄ … Gesamtsumme“ unfolds the summary.
      Disclosure: button + aria-expanded + aria-controls; the closed panel is inert (CSS also hides it after the motion).
      From 64rem the summary is always shown (sticky pane): never inert there ── */
