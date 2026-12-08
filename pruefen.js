@@ -1,6 +1,25 @@
 /* Kasse · „Prüfen“ — prototype behaviour (accordion, summary band, voucher, demo toasts). No network requests. */
 (function () {
   var root = document.documentElement;
+  /* ── a refresh starts the prototype over (user, 8 Dec 2026: „after refresh go back to the default version“): the browser would
+     restore typed values, ticks and the chosen options — every control goes back to its markup default and the page opens at
+     the top. Moving between pages (links, back / forward) keeps everything as it is ── */
+  (function () {
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (!nav || nav.type !== 'reload') return;
+    [].forEach.call(document.querySelectorAll('input, select, textarea'), function (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;
+      else if (el.tagName === 'SELECT') {
+        var def = [].filter.call(el.options, function (o) { return o.defaultSelected; })[0];
+        el.selectedIndex = def ? def.index : 0;
+      } else if (!/^(hidden|submit|button|reset)$/.test(el.type)) el.value = el.defaultValue;
+    });
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      window.addEventListener('load', function () { window.scrollTo(0, 0); setTimeout(function () { history.scrollRestoration = 'auto'; }, 0); });   /* again after load: the browser may restore late */
+    }
+  })();
   /* ── review groups: kit accordion (Section 04 .fza-body / .fza-icon), open on load except Rechnungsadresse (closed, user decision;
      its closed body is inert in the markup), no stored state ── */
   document.addEventListener('click', function (e) {

@@ -47,7 +47,11 @@
                   var steps = document.currentScript.previousElementSibling.querySelectorAll('.nx-flow__step'), cur = 0, far, i;
                   for (i = 0; i < steps.length; i++) if (steps[i].classList.contains('is-current')) cur = i;
                   far = cur;
-                  try { far = Math.max(cur, +sessionStorage.getItem('chk-reached') || 0); sessionStorage.setItem('chk-reached', far); } catch (e) {}
+                  try {
+                    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                    if (nav && nav.type === 'reload') sessionStorage.removeItem('chk-reached');   /* a refresh starts over */
+                    far = Math.max(cur, +sessionStorage.getItem('chk-reached') || 0); sessionStorage.setItem('chk-reached', far);
+                  } catch (e) {}
                   for (i = cur + 1; i <= far && i < steps.length; i++) {
                     var s = steps[i], a = document.createElement('a'), done = i < far;
                     var name = s.querySelector('.nx-flow__label').firstChild.nodeValue;
@@ -231,7 +235,7 @@
     </section>
   </main>
   <script src="metzler/project/claude-code/bundle.js"></script>
-  <script src="pruefen.js?v=120"></script>
+  <script src="pruefen.js?v=122"></script>
   <script src="warranty.js?v=1"></script>
 </body>
 </html>
