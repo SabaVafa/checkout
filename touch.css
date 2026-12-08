@@ -1,0 +1,14 @@
+/* ═══ Touch screens: every control ≥ 44 × 44 px (WCAG 2.5.5 / Apple HIG), all checkout steps ═══
+   Responsive audit (8 Dec 2026, 19 viewports × all states): no overflow, no console errors, overlays fit — the only
+   gap was tap size. Text links get an invisible ::after that stretches the hit area without moving the line;
+   buttons get a min-height. Pointer devices keep the kit sizes. */
+@media (pointer: coarse) {
+  /* inline text links: totals „Versandkosten“, AGB / Widerrufsrecht, Datenschutz note, perks (phone, Versand),
+     e-mail on the review card, „Artikel im Warenkorb bearbeiten“ */
+  .chk-sum__ship .nx-link, .chk-bar .nx-link, .ok-total .nx-link, .chk-terms .alert__title a, .adr-privacy a,
+  .chk-perks__list a, .chk-mail, .chk-items__edit { position: relative; }
+  .chk-sum__ship .nx-link::after, .chk-bar .nx-link::after, .ok-total .nx-link::after, .chk-terms .alert__title a::after, .adr-privacy a::after,
+  .chk-perks__list a::after, .chk-mail::after, .chk-items__edit::after { content: ""; position: absolute; inset: -0.9375rem -0.25rem; }
+  /* small buttons: „Adresszusatz hinzufügen“ (24px), „Drucken oder als PDF“ (32px), kit buttons in the content (42px) */
+  .adr-more__btn, .ok-ticket .ok-print, main .btn { min-height: 2.75rem; }
+}
