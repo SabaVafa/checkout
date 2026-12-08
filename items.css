@@ -102,7 +102,7 @@
   .ck-price { min-width: 0; }
   .ck-item__name, .ck-item__total { font-size: var(--text-body); }
   .ck-items__head { padding: var(--sp-4); }
-  .ck-item .ck-cfg { padding: 0 var(--sp-3) var(--sp-2); }
+  .ck-item .ck-cfg { padding: 0 var(--sp-3); }   /* the rows bring their own 0.5rem above and below: text centred in the box (was 0 top, 0.5rem bottom) */
   /* as the cart on phones (Cross-sell/Warenkorb, user 2026-12-08: „the same approach“): one receipt-style list — labels left,
      values on the entry's right edge; the bottom row stacks: divider → „Konfiguration ansehen“ → the opened breakdown →
      „Preis wie konfiguriert“ last, label left and amount right. The row dissolves into the entry's grid, its divider becomes

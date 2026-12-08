@@ -592,6 +592,10 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .ck-cfg__q { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .ck-cfg__p { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ck-cfg__p.is-incl { font-size: 0.75rem; color: color-mix(in srgb, var(--color-green) 72%, black); }   /* the cart's --green-text */
+/* a breakdown with no quantity in any row (only included options, e.g. „Montage: Aufputz“) drops the empty quantity column:
+   the names start on the box's text edge instead of 2.25rem in; boxes with a „1×“ keep it, so their names stay on one line */
+.ck-cfg:not(:has(.ck-cfg__q:not(:empty))) .ck-cfg__row { grid-template-columns: minmax(0, 1fr) auto; }
+.ck-cfg:not(:has(.ck-cfg__q:not(:empty))) .ck-cfg__q { display: none; }
 @media (prefers-reduced-motion: reduce) { .ck-mini__cfg-toggle svg, .ck-drawer__list::before, .ck-drawer__list::after { transition: none; } }
 /* the entry a strip tile jumped to: one teal-50 flash so the eye finds it, then it fades */
 .ck-mini { scroll-margin-block: 5rem 1.5rem; transition: background-color 0.8s ease; }
