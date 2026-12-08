@@ -16,7 +16,7 @@
 .ok-thanks__h:focus { outline: none; }
 .ok-thanks__sub { margin: 0; max-width: 32rem; font-size: 1rem; line-height: 1.5; color: var(--color-graphite-700); }
 .ok-thanks__act { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
-.ok-thanks__act .btn { min-height: 2.75rem; }   /* sized by their text: both fit one row beside the ticket at 1440 */
+/* the two buttons are the kit default .btn (42 px), sized by their text: both fit one row beside the ticket at 1440 */
 /* the ticket */
 .ok-ticket { min-width: 0; padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-digital-black); }
 .ok-ticket dl { margin: 0; }

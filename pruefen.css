@@ -486,9 +486,11 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 /* v1 summary ladder — 4 rows of one pair (total + USt.) · 12 cost lines → total · 16 around every hairline and between badges ·
    24 above the order button · 40 box padding: the button gets the largest step inside the box (it ends the summary) */
 [data-variant="1"] .chk-order { margin-top: var(--space-6); }
-/* kit Button › Sizes: .btn-lg is 50 px (3.125rem). The kit CSS only sets .btn { height: 2.625rem }, so .btn-lg rendered at 42 px — set here.
-   Its text 1.1rem (17.6 px) is off the kit type scale (12 · 14 · 16 · 18): body-lg 1.125rem / 600 here. Both are kit issues to report */
-.chk-sum .btn-lg { height: 3.125rem; font-size: 1.125rem; font-weight: 600; }
+/* kit Button › Sizes: .btn-lg is 50 px (3.125rem). The kit CSS only sets .btn { height: 2.625rem }, so .btn-lg rendered at 42 px — set here
+   for every main button of a step („Weiter zur Zahlungsart“, „Weiter zur Prüfung“, „Zahlungspflichtig bestellen“ — and „Zur Kasse“ in
+   the cart), user's choice of the README (8 Dec 2026). Its text 1.1rem (17.6 px) is off the kit type scale (12 · 14 · 16 · 18): body-lg
+   1.125rem / 600 here. Both are kit issues to report */
+.chk .btn-lg { height: 3.125rem; font-size: 1.125rem; font-weight: 600; }
 
 /* ── Phones (< 48rem): the order button is fixed to the bottom — kit „Product page · Kaufleiste“ (fixed, safe-area inset,
    hidden by the kit from 48rem) without the product thumb: Gesamtsumme | „Zahlungspflichtig bestellen“ in full (§ 312j BGB).
