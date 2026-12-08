@@ -294,6 +294,10 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-steps a.nx-flow__step.is-done:active .nx-flow__dot { background: var(--color-teal-700); border-color: var(--color-teal-700); }
 .chk-steps a.nx-flow__step:not(.is-done):active .nx-flow__dot { border-color: var(--color-teal-700); color: var(--color-teal-700); }
 .chk-steps a.nx-flow__step:active .nx-flow__label { color: var(--color-teal-700); }
+/* only finished steps are links: the current and the upcoming steps are plain markers — no pointer, no hover (the kit
+   underlines every step label on hover; user: „before interacting with the pages the links must not be interactive“) */
+.chk-steps span.nx-flow__step { cursor: default; }
+.chk-steps span.nx-flow__step:hover .nx-flow__label { color: inherit; text-decoration: none; }
 /* v1: all three labels on every width (v0 data). Kit container rule (≤ 36rem) puts the labels under the dots;
    from 19.5rem the row stays inline with the kit's narrow sizes, so the bar is one line on 360–430 px phones */
 .chk-steps--all { container-type: inline-size; }
