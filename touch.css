@@ -10,7 +10,7 @@
   .chk-sum__ship .nx-link::after, .chk-bar .nx-link::after, .ok-total .nx-link::after, .chk-terms .alert__title a::after, .adr-privacy a::after,
   .chk-perks__list a::after, .chk-mail::after, .chk-items__edit::after { content: ""; position: absolute; inset: -0.9375rem -0.25rem; }
   /* small buttons: „Adresszusatz hinzufügen“ (24px), „Drucken oder als PDF“ (32px), kit buttons in the content (42px) */
-  .adr-more__btn, .ok-ticket .ok-print, main .btn { min-height: 2.75rem; }
+  .adr-more__btn, .ok-print,main .btn { min-height: 2.75rem; }
 }
 
 /* ═══ Safe areas: iPhone notch, rounded screen corners, home indicator ═══

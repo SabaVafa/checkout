@@ -31,7 +31,9 @@
 .ok-thanks__h { margin: 0; font-size: 1.875rem; line-height: 1.2; color: var(--color-digital-black); }
 .ok-thanks__h:focus { outline: none; }
 .ok-thanks__sub { margin: 0; max-width: 32rem; font-size: 1rem; line-height: 1.5; color: var(--color-graphite-700); }
-.ok-thanks__act { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+.ok-thanks__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+/* print: the quiet text link after the two buttons (it prints the whole page, so it sits with the page's actions); where the
+   row is too narrow it wraps under them on the buttons' left edge */
 /* the two buttons are the kit default .btn (42 px), sized by their text: both fit one row beside the ticket at 1440 */
 /* the ticket */
 /* stub: teal-50 like the coupon's stub, notches on its left corners, the perforation on its left edge (stops at the notches) */
@@ -48,7 +50,6 @@
 .ok-ticket__key .ok-copy { margin-right: calc(-1 * var(--space-2)); }
 .ok-ticket__perf { margin: var(--space-4) 0; border-top: 0.0625rem solid var(--color-teal-100); }   /* inside the stub a quiet hairline — the card's tear line is the perforation */
 .ok-ticket__facts { display: grid; gap: var(--space-3); }
-.ok-ticket .ok-print { min-height: 2rem; margin-top: var(--space-3); }
 .ok-nowrap { white-space: nowrap; }
 /* cards: one 1.5rem step between them, from the thank-you card down */
 .ok > :first-child { margin-top: var(--space-6); }
@@ -187,6 +188,7 @@
   .ok-thanks__h { font-size: 1.5rem; }
   .ok-thanks__act { align-self: stretch; }
   .ok-thanks__act .btn { flex: 1 1 100%; }   /* full-width buttons */
+  .ok-thanks__act .ok-print { flex: 1 1 100%; justify-content: center; }   /* print centred under them */
 }
 @media (max-width: 29.99rem) {
   .ok-card { padding: var(--space-5) var(--space-4); }
