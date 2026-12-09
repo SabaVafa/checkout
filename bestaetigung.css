@@ -10,24 +10,43 @@
    one graphite-700 line, the cart's button pair (teal btn-primary „Weiter einkaufen“, teal btn-secondary account). Right: a
    white ORDER TICKET framed like the page's inner cards — the order number large in teal with the bank rows' copy button, a
    perforation with two punched notches (the card's paper, cut through the frame), then date and confirmation address, print */
-.ok-thanks { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; align-items: center; gap: var(--space-6); padding: var(--space-6); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); color: var(--color-digital-black); }
-.ok-thanks__main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+/* 2026-12-09 (user: „make it unique design wise“): the whole card is ONE order ticket in the cart coupon's language
+   (Cross-sell/Warenkorb .ck-ticket) — a white message part and a teal-50 stub, torn apart by a dashed perforation with two
+   real, see-through notches. Each part is its own 1px outline: the part's background is the outline colour with the notch
+   quarter-circles cut out (mask), a fill layer 1px inside has the same cuts 1px larger, so the line runs unbroken along the
+   edges and around the notches; the perforation stops at them. Phones: the stub under the message, the tear line across */
+.ok-thanks { --tb: var(--color-graphite-200); --n: 0.625rem; display: grid; grid-template-columns: minmax(0, 1fr) 18rem; align-items: stretch; color: var(--color-digital-black); }
+.ok-thanks__main, .ok-ticket { position: relative; isolation: isolate; min-width: 0; background: var(--tb);
+  --cut: radial-gradient(circle at var(--c1), transparent calc(var(--n) - 0.25px), #000 calc(var(--n) + 0.25px)),
+    radial-gradient(circle at var(--c2), transparent calc(var(--n) - 0.25px), #000 calc(var(--n) + 0.25px));
+  -webkit-mask: var(--cut); -webkit-mask-composite: source-in; mask: var(--cut); mask-composite: intersect; }
+.ok-thanks__main::before, .ok-ticket::before { content: ""; position: absolute; inset: var(--in); z-index: -1; border-radius: var(--ri); background: var(--fill);
+  --cut-i: radial-gradient(circle at var(--i1), transparent calc(var(--n) + 0.75px), #000 calc(var(--n) + 1.25px)),
+    radial-gradient(circle at var(--i2), transparent calc(var(--n) + 0.75px), #000 calc(var(--n) + 1.25px));
+  -webkit-mask: var(--cut-i); -webkit-mask-composite: source-in; mask: var(--cut-i); mask-composite: intersect; }
+/* message part: notches on its right corners, the seam side has no outline */
+.ok-thanks__main { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-3); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-6);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg); --fill: var(--color-white); --in: 1px 0 1px 1px; --ri: calc(var(--radius-lg) - 1px) 0 0 calc(var(--radius-lg) - 1px);
+  --c1: 100% 0; --c2: 100% 100%; --i1: 100% -1px; --i2: 100% calc(100% + 1px); }
 .ok-thanks__h { margin: 0; font-size: 1.875rem; line-height: 1.2; color: var(--color-digital-black); }
 .ok-thanks__h:focus { outline: none; }
 .ok-thanks__sub { margin: 0; max-width: 32rem; font-size: 1rem; line-height: 1.5; color: var(--color-graphite-700); }
 .ok-thanks__act { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
 /* the two buttons are the kit default .btn (42 px), sized by their text: both fit one row beside the ticket at 1440 */
 /* the ticket */
-.ok-ticket { min-width: 0; padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-digital-black); }
+/* stub: teal-50 like the coupon's stub, notches on its left corners, the perforation on its left edge (stops at the notches) */
+.ok-ticket { display: flex; flex-direction: column; justify-content: center; padding: var(--space-6) var(--space-5) var(--space-6) var(--space-6); color: var(--color-digital-black);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0; --fill: var(--color-teal-50); --in: 1px 1px 1px 0; --ri: 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0;
+  --c1: 0 0; --c2: 0 100%; --i1: 0 -1px; --i2: 0 calc(100% + 1px); }
+.ok-ticket::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 0.125rem; background: repeating-linear-gradient(to bottom, var(--color-graphite-300) 0 0.375rem, transparent 0.375rem 0.75rem);
+  --cut-p: radial-gradient(circle at 0 0, transparent calc(var(--n) + 2px), #000 calc(var(--n) + 2.5px)), radial-gradient(circle at 0 100%, transparent calc(var(--n) + 2px), #000 calc(var(--n) + 2.5px));
+  -webkit-mask: var(--cut-p); -webkit-mask-composite: source-in; mask: var(--cut-p); mask-composite: intersect; }
 .ok-ticket dl { margin: 0; }
 .ok-ticket dt { font-size: 0.75rem; line-height: 1.4; color: var(--color-graphite-700); }
 .ok-ticket dd { margin: 0.125rem 0 0; font-size: 1rem; font-weight: 700; line-height: 1.4; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }   /* the address breaks only at its <wbr> before the @, never mid-word */
 .ok-ticket__key dd { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: 1.5rem; line-height: 1.2; letter-spacing: 0.01em; color: var(--color-teal); }
 .ok-ticket__key .ok-copy { margin-right: calc(-1 * var(--space-2)); }
-.ok-ticket__perf { position: relative; margin: var(--space-4) calc(-1 * var(--space-5)); border-top: 0.125rem dashed var(--color-graphite-200); }
-.ok-ticket__perf::before, .ok-ticket__perf::after { content: ""; position: absolute; top: calc(-0.625rem - 0.0625rem); width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--color-paper); }   /* the punched notches, in the card's paper — centred on the ticket's frame, so they cut through it */
-.ok-ticket__perf::before { left: calc(-0.625rem - 0.0625rem); }
-.ok-ticket__perf::after { right: calc(-0.625rem - 0.0625rem); }
+.ok-ticket__perf { margin: var(--space-4) 0; border-top: 0.0625rem solid var(--color-teal-100); }   /* inside the stub a quiet hairline — the card's tear line is the perforation */
 .ok-ticket__facts { display: grid; gap: var(--space-3); }
 .ok-ticket .ok-print { min-height: 2rem; margin-top: var(--space-3); }
 .ok-nowrap { white-space: nowrap; }
@@ -157,12 +176,17 @@
   .ok-pay__grid { grid-template-columns: minmax(0, 1fr); }
   .ok-bank__row { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: var(--space-2) 0; }
   .ok-bank__row--mono .ok-bank__v { white-space: normal; }   /* phones: the IBAN may wrap between its groups, never under the copy button */
-  .ok-thanks { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5) var(--space-4); }   /* phones: the ticket under the text */
+  /* phones: the stub under the message, the tear line across with the notches on the left and right edge */
+  .ok-thanks { grid-template-columns: minmax(0, 1fr); }
+  .ok-thanks__main { padding: var(--space-6) var(--space-4) var(--space-5); border-radius: var(--radius-lg) var(--radius-lg) 0 0; --in: 1px 1px 0 1px;
+    --ri: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; --c1: 0 100%; --c2: 100% 100%; --i1: -1px 100%; --i2: calc(100% + 1px) 100%; }
+  .ok-ticket { padding: var(--space-5) var(--space-4); border-radius: 0 0 var(--radius-lg) var(--radius-lg); --in: 0 1px 1px 1px;
+    --ri: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px); --c1: 0 0; --c2: 100% 0; --i1: -1px 0; --i2: calc(100% + 1px) 0; }
+  .ok-ticket::after { right: 0; bottom: auto; width: auto; height: 0.125rem; background: repeating-linear-gradient(to right, var(--color-graphite-300) 0 0.375rem, transparent 0.375rem 0.75rem);
+    --cut-p: radial-gradient(circle at 0 0, transparent calc(var(--n) + 2px), #000 calc(var(--n) + 2.5px)), radial-gradient(circle at 100% 0, transparent calc(var(--n) + 2px), #000 calc(var(--n) + 2.5px)); }
   .ok-thanks__h { font-size: 1.5rem; }
   .ok-thanks__act { align-self: stretch; }
   .ok-thanks__act .btn { flex: 1 1 100%; }   /* full-width buttons */
-  .ok-ticket { padding: var(--space-4); }
-  .ok-ticket__perf { margin-inline: calc(-1 * var(--space-4)); }
 }
 @media (max-width: 29.99rem) {
   .ok-card { padding: var(--space-5) var(--space-4); }
@@ -170,9 +194,10 @@
 @media print {
   [data-metzler-header], .hdr-row1, .hdr-row2, header.nav, .hdr-mobile, [data-metzler-footer], .chk-side, .chk-perks, .ok-copy, .ok-thanks__act, .ok-print, .ok-auth { display: none !important; }
   .ok-card, .ok-thanks { break-inside: avoid; }
-  .ok-thanks { border: 0.0625rem solid var(--color-graphite-300); background: none; color: var(--color-digital-black); }   /* printers drop backgrounds: the white text would vanish */
+  /* printers drop backgrounds (the masked outline would vanish): plain 1px frames, no cuts */
+  .ok-thanks__main, .ok-ticket { -webkit-mask: none; mask: none; background: none; border: 0.0625rem solid var(--color-graphite-300); }
+  .ok-thanks__main::before, .ok-ticket::before, .ok-ticket::after { display: none; }
   .ok-thanks__h, .ok-thanks__sub { color: var(--color-digital-black); }
-  .ok-ticket__perf::before, .ok-ticket__perf::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ok-copy, .ok-copy > span { transition: none; }

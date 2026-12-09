@@ -40,6 +40,7 @@
 .ck-live__row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--sp-3); padding-block: 0.125rem; }
 .ck-live dt { font-weight: 400; color: var(--graphite-700); }
 .ck-live dd { margin: 0; min-width: 0; font-weight: 600; color: var(--color-graphite-900); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ck-live__row--group, .ck-live__row--pair { margin-top: 0.625rem; }   /* the cart's spec groups (colour, engraving lines with their font size), 2026-12-09: specs 1:1 from the cart */
 .ck-item__sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;   /* „Konfiguration“ on the price line's baseline, also when the old price adds a second line (user) */ column-gap: var(--sp-6);   /* groups 1.5rem apart, label → amount 0.5rem: the label reads as the price's (was 1rem both) */ row-gap: var(--sp-1); align-self: stretch; padding-top: var(--sp-4); border-top: 0.0625rem solid var(--graphite-300); }
 .ck-item__sum-price { display: flex; align-items: baseline; gap: var(--sp-2); margin-left: auto; }
 .ck-item__sum-label { font-size: var(--text-body-sm); font-weight: 700; color: var(--schwarz); }

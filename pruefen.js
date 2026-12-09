@@ -174,7 +174,7 @@
      demo code WILLKOMMEN10 = 10 % — shows the „Gutschein“ row and recalculates Gesamtsumme + USt.; a wrong code removes it ── */
   var ICON_INFO = '<svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg>';
   var ICON_X = '<svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  var BASE = 3393.99;   /* Gesamtsumme incl. 19 % USt., shipping free */
+  var BASE = 3828.89;   /* Gesamtsumme incl. 19 % USt., shipping free */
   var eur = function (n) { return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
   [].forEach.call(document.querySelectorAll('[data-voucher]'), function (wrap) {
     var toggle = wrap.querySelector('.chk-voucher__toggle');
