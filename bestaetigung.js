@@ -64,8 +64,9 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.
-     Built from the same values as the table; desktop and tablet only (CSS) — on a phone the page and the banking app share
-     one screen. No library (blocked CDN): no box, the table stays */
+     Built from the same values as the table; desktop and tablet show it — on a phone the page and the banking app share one
+     screen, so it opens only from „QR-Code anzeigen“ (a second device, or an app that reads a screenshot). No library
+     (blocked CDN): no box, no link, the table stays */
   var qrBox = $('[data-qr]');
   if (qrBox && !paid && window.qrcode) {
     var d = qrBox.dataset;
@@ -76,6 +77,16 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
       qr.make();
       qrBox.querySelector('[data-qr-code]').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
       qrBox.hidden = false;
+      var more = $('[data-qr-more]');
+      if (more) {
+        more.hidden = false;
+        more.addEventListener('click', function () {
+          var open = more.getAttribute('aria-expanded') !== 'true';
+          more.setAttribute('aria-expanded', String(open));
+          more.textContent = open ? 'QR-Code ausblenden' : 'QR-Code anzeigen';
+          qrBox.classList.toggle('is-open', open);
+        });
+      }
     } catch (err) { /* the table is enough */ }
   }
 

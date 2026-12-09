@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="zahlungsart.css?v=55">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=5">
-  <link rel="stylesheet" href="bestaetigung.css?v=53">
+  <link rel="stylesheet" href="bestaetigung.css?v=54">
   <link rel="stylesheet" href="items.css?v=12">
   <link rel="stylesheet" href="touch.css?v=4">
 </head>
@@ -42,7 +42,7 @@
             <section class="ok-card ok-card--accent ok-pay" aria-labelledby="ok-pay-h" data-pay-vorkasse>
               <div class="ok-pay__hd"><h2 class="ok-pay__h" id="ok-pay-h">Jetzt <span class="ok-nowrap">3.828,89&nbsp;€</span> überweisen</h2><p class="ok-pay__sub">innerhalb von 7&nbsp;Tagen · Versand nach Zahlungseingang · Bankdaten auch per E&#8209;Mail</p></div>
               <div class="ok-pay__grid">
-                <div class="ok-qr" data-qr data-name="Metzler GmbH" data-iban="DE12345678901234567890" data-bic="ABCDDEFFXXX" data-amount="3828.89" data-ref="2026-104817" hidden><div class="ok-qr__code" data-qr-code role="img" aria-label="GiroCode: Überweisung von 3.828,89 € an Metzler GmbH, Verwendungszweck 2026-104817"></div><p class="ok-qr__t">Mit der Banking-App scannen</p></div>
+                <div class="ok-qr" id="ok-qr" data-qr data-name="Metzler GmbH" data-iban="DE12345678901234567890" data-bic="ABCDDEFFXXX" data-amount="3828.89" data-ref="2026-104817" hidden><div class="ok-qr__code" data-qr-code role="img" aria-label="GiroCode: Überweisung von 3.828,89 € an Metzler GmbH, Verwendungszweck 2026-104817"></div><p class="ok-qr__t">Mit der Banking-App scannen</p></div>
                 <dl class="ok-bank">
                   <div class="ok-bank__row"><dt>Empfänger</dt><dd><span class="ok-bank__v">Metzler GmbH</span><button type="button" class="ok-copy" data-copy="Metzler GmbH" aria-label="Empfänger kopieren" title="Kopieren"><span class="ok-copy__t"><svg aria-hidden="true" data-icon="kopieren-vorschlag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2"/><path d="M15.25 8.75V5.75a2 2 0 0 0-2-2h-7.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h3"/></svg></span><span class="ok-copy__done" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></dd></div>
                   <div class="ok-bank__row ok-bank__row--mono"><dt>IBAN</dt><dd><span class="ok-bank__v">DE12&nbsp;3456 7890&nbsp;1234 5678&nbsp;90</span><button type="button" class="ok-copy" data-copy="DE12345678901234567890" aria-label="IBAN kopieren" title="Kopieren"><span class="ok-copy__t"><svg aria-hidden="true" data-icon="kopieren-vorschlag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2"/><path d="M15.25 8.75V5.75a2 2 0 0 0-2-2h-7.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h3"/></svg></span><span class="ok-copy__done" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></dd></div>
@@ -50,6 +50,7 @@
                   <div class="ok-bank__row ok-bank__row--key"><dt>Verwendungszweck</dt><dd><span class="ok-bank__v">2026-104817</span><button type="button" class="ok-copy" data-copy="2026-104817" aria-label="Verwendungszweck kopieren" title="Kopieren"><span class="ok-copy__t"><svg aria-hidden="true" data-icon="kopieren-vorschlag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2"/><path d="M15.25 8.75V5.75a2 2 0 0 0-2-2h-7.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h3"/></svg></span><span class="ok-copy__done" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></dd></div>
                 </dl>
               </div>
+              <button type="button" class="ok-qr-more" aria-expanded="false" aria-controls="ok-qr" data-qr-more hidden>QR-Code anzeigen</button>
             </section>
             <section class="ok-card ok-card--accent ok-paid" aria-labelledby="ok-paid-h" data-pay-paid hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b id="ok-paid-h">Zahlung erfolgreich</b><span>Bezahlt mit <span data-paid-with></span> · 3.828,89&nbsp;€</span></p></section>
             <section class="ck-items chk-items ok-items" aria-labelledby="ci-h">
@@ -180,6 +181,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=42"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=19"></script>
+  <script src="bestaetigung.js?v=20"></script>
 </body>
 </html>
