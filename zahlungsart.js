@@ -71,12 +71,14 @@
     return bar && getComputedStyle(bar).position === 'fixed' && bar.offsetHeight ? bar.getBoundingClientRect().height : 0;
   }
   function inView(el) { var r = el.getBoundingClientRect(); return r.top >= 80 && r.bottom <= window.innerHeight - barH() - 8; }
-  window.chkFirstError = function (el) {
+  /* box: what to bring into view when the focused control is not itself visible (the payment radios are clipped inputs) */
+  window.chkFirstError = function (el, box) {
+    var to = box || el;
     el.focus({ preventScroll: true });
-    if (inView(el)) return;
+    if (inView(to)) return;
     var how = barH() ? 'start' : 'center';   /* with the bar: just under the header, clear of the bar */
-    el.scrollIntoView({ block: how, behavior: calm ? 'auto' : 'smooth' });
-    setTimeout(function () { if (!inView(el)) el.scrollIntoView({ block: how }); }, 700);   /* no frames (background tab): straight there */
+    to.scrollIntoView({ block: how, behavior: calm ? 'auto' : 'smooth' });
+    setTimeout(function () { if (!inView(to)) to.scrollIntoView({ block: how }); }, 700);   /* no frames (background tab): straight there */
   };
 
   /* ── v1 phones / tablets (< 64rem): Shopify-style summary band — „Bestellübersicht ⌄ … Gesamtsumme“ unfolds the summary.
@@ -547,7 +549,9 @@
       payErr.querySelector('.alert__title').textContent = on ? 'Bitte wählen Sie eine Zahlungsart.' : '';   /* the kit alert's one line */
       if (on) list.setAttribute('aria-describedby', 'pay-e'); else list.removeAttribute('aria-describedby');
     }
-    if (on) window.chkFirstError(radios[0]);
+    /* user 2026-12-09: „pressing cta before selection, users must be scrolled to the top/first item“ — the section heading,
+       so „Zahlungsart“, the red line and the first options show together */
+    if (on) window.chkFirstError(radios[0], list.closest('.pay-sec') || radios[0].closest('.pay-opt'));
   }
   list.addEventListener('change', function () { if (list.classList.contains('is-error')) payMissing(false); });
   window.chkPayMissing = payMissing;   /* the card-declined page uses it for its list too */

@@ -435,7 +435,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s linear 0.28s; }
 .chk-voucher.is-open .chk-voucher__panel { grid-template-rows: 1fr; opacity: 1; visibility: visible;
   transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease 0.04s, visibility 0s; }
-.chk-voucher__inner { min-height: 0; overflow: hidden; padding-top: 0; transition: padding-top 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+.chk-voucher__inner { min-height: 0; overflow: hidden; padding-top: 0; transition: padding 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
 .chk-voucher.is-open .chk-voucher__inner { padding-top: 0.75rem; }   /* room for the floated label */
 /* field + button in one row: kit field (.form-control, 2.775rem, v2.38) + kit .btn .btn-secondary medium (2.625rem), centred on one line.
    Secondary, not primary: the order button below is the one primary action of the box. The kit has no field + button pairing yet */
@@ -784,6 +784,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-bar > .chk-sum__foot { display: block; max-width: 39rem; margin: 0 auto; padding: var(--space-1) var(--page-inset, 1rem) var(--space-3); }
   [data-variant="1"] .chk-bar > .chk-sum__foot .chk-voucher__toggle { min-height: 2.75rem; }
   [data-variant="1"] .chk-bar > .chk-sum__foot .chk-sum__hr { margin: 0 0 var(--space-2); }
+  [data-variant="1"] .chk-bar > .chk-sum__foot .chk-voucher.is-open .chk-voucher__inner { padding-bottom: var(--space-3); }   /* open: the hairline 0.75rem under the field (it ran along the field's bottom edge and vanished in it, user: „fix the divider“) */
   [data-variant="1"] .chk-bar > .chk-sum__foot .nx-csum__row--total { margin-top: var(--space-2); font-size: 1.125rem; }   /* the same total as the band at the top: one size (18px), not 18 there and 20 here */
   [data-variant="1"] .chk-bar.has-foot .kaufleiste__info { display: none; }
   [data-variant="1"] .chk-bar { border-radius: 0; }   /* a straight top edge (user: „remove the radius“) — the kit's rounded sheet top looked like a floating card */
@@ -818,7 +819,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    „Zurück zur Adresse“ + „Weiter zur Prüfung“. Kit parts: radio, payment tiles, info alert */
 
 /* ── Sections: one heading level; 2.5rem between sections (phones 1.75rem) ── */
-.pay-sec { container-type: inline-size; margin-top: var(--space-10); }   /* the tile grid measures its own section, not the page */
+.pay-sec { container-type: inline-size; margin-top: var(--space-10); scroll-margin-top: var(--space-6); }   /* the tile grid measures its own section, not the page; „nothing chosen“ scrolls its heading 1.5rem under the top */
 .chk-main > .pay-sec:first-child { margin-top: 0; }   /* the first block starts right under the step bar */
 .pay-sec__h { margin: 0 0 var(--space-3); font-size: 1.125rem; font-weight: 700; line-height: 1.25; color: var(--color-digital-black); }
 
@@ -939,13 +940,13 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 @container (max-width: 20.99rem) {
   .pay-card__grid { grid-template-columns: minmax(0, 1fr); }
 }
-/* phones: the logos stay on the name's row wherever both fit at kit size (2 × 1rem pad + 1.25rem radio + 2 × 0.75rem gap +
-   „Kredit- und Debitkarte“ 9.3rem + 3 logos 8rem ≈ 22.06rem — from about 400px); narrower lists put them on a row under
-   the name, starting on its left edge, so the name keeps one line */
+/* phones: the logos never drop under the name (user 2026-12-09: „fix the wrap on mobile“). Below about 400px (the name +
+   3 logos at the phone tile size no longer fit one row) every tile's logos go one step smaller (36 × 22.5px, same size in
+   all tiles) and the gaps 0.5rem — „Kredit- und Debitkarte“ + 3 logos then fit one row down to a 375px phone; narrower,
+   the name breaks into two balanced lines beside the logos, never the logos */
 @container (max-width: 22.12rem) {
-  .pay-opt--logos .pay-opt__body { grid-row: 1; }
-  .pay-opt--logos .radio { grid-row: 1; }
-  .pay-opt--logos .pay-opt__end { grid-column: 2; grid-row: 2; justify-content: flex-start; margin-top: var(--space-2); }
+  .pay-opt { column-gap: var(--space-2); }
+  .pay-opt .chk-logo > span { width: 2.25rem; height: 1.40625rem; }
 }
 @media (max-width: 29.99rem) {
   .pay-detail { padding: var(--space-3) var(--space-4); }
