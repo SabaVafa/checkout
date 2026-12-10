@@ -80,11 +80,35 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
       var more = $('[data-qr-more]');
       if (more) {
         more.hidden = false;
+        /* opens and closes in the checkout's drop-down motion (zahlungsart.js: time by distance, soft ease-out to open, a
+           closing box 20 % quicker); the grid's row gap above it moves with it, so the link under it glides */
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         more.addEventListener('click', function () {
           var open = more.getAttribute('aria-expanded') !== 'true';
           more.setAttribute('aria-expanded', String(open));
           more.textContent = open ? 'QR-Code ausblenden' : 'QR-Code anzeigen';
-          qrBox.classList.toggle('is-open', open);
+          var grid = qrBox.parentNode;
+          if (qrBox._anim) { var run = qrBox._anim; qrBox._anim = null; run.forEach(function (x) { x.cancel(); }); }
+          qrBox.classList.add('is-open');
+          if (still || !qrBox.animate) { qrBox.classList.toggle('is-open', open); return; }
+          var gap = parseFloat(getComputedStyle(grid).rowGap) || 0, h = qrBox.offsetHeight, cs = getComputedStyle(qrBox);
+          var ms = Math.min(420, Math.max(240, 200 + h * 0.3));
+          var full = { height: h + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, borderTopWidth: cs.borderTopWidth, borderBottomWidth: cs.borderBottomWidth, opacity: 1 };
+          var shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', borderTopWidth: '0px', borderBottomWidth: '0px', opacity: 0 };
+          var t = open
+            ? { duration: ms, easing: 'cubic-bezier(0.33, 0, 0.2, 1)' }
+            : { duration: Math.round(ms * 0.8), easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' };
+          qrBox.style.overflow = 'hidden'; qrBox.style.boxSizing = 'border-box';
+          /* the grid's gap above the code (a negative margin cannot shrink a grid gap) grows with it: the link never jumps */
+          var g0 = { rowGap: '0px' }, g1 = { rowGap: gap + 'px' };
+          var a = qrBox.animate(open ? [shut, full] : [full, shut], t), b = grid.animate(open ? [g0, g1] : [g1, g0], t);
+          var both = qrBox._anim = [a, b];
+          a.finished.then(function () {
+            if (qrBox._anim !== both) return;
+            qrBox._anim = null; qrBox.style.overflow = ''; qrBox.style.boxSizing = '';
+            if (!open) qrBox.classList.remove('is-open');
+            both.forEach(function (x) { x.cancel(); });
+          }, function () {});
         });
       }
     } catch (err) { /* the table is enough */ }

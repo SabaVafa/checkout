@@ -116,8 +116,11 @@
     if (open) { panel.hidden = false; reveal(btn, panel); }   /* measured at the final height, scrolls while the box opens */
     disclose(panel, open, scrollable);
   });
-  /* height + fade in the page's one motion (0.28s, ease-out); the grid's row gap is part of it, so nothing below jumps */
-  var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  /* height + fade in the page's drop-down motion (user 2026-12-10: „smooth and professional“ — as zahlungsart.js): the time
+     follows the distance (240–420ms, a closing box 20 % quicker), opening on a soft ease-out (the kit accordion's quint moved 100px in the first frame: a pop), closing on the
+     standard curve; the grid's row gap is part of it, so nothing below jumps */
+  var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)', EASE_OPEN = 'cubic-bezier(0.33, 0, 0.2, 1)';
+  function motionMs(d, open) { var ms = Math.min(420, Math.max(240, 200 + d * 0.3)); return Math.round(open ? ms : ms * 0.8); }
   function disclose(panel, open, done) {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still || !panel.animate) { panel.hidden = !open; if (done) done(); return; }
@@ -127,7 +130,7 @@
     var full = { height: panel.offsetHeight + 'px', opacity: 1, marginTop: cs.marginTop, borderTopWidth: cs.borderTopWidth, borderBottomWidth: cs.borderBottomWidth };
     var shut = { height: '0px', opacity: 0, marginTop: (parseFloat(cs.marginTop) - gap) + 'px', borderTopWidth: '0px', borderBottomWidth: '0px' };
     panel.style.overflow = 'hidden';
-    var a = panel.animate(open ? [shut, full] : [full, shut], { duration: 280, easing: EASE });
+    var a = panel.animate(open ? [shut, full] : [full, shut], { duration: motionMs(panel.offsetHeight, open), easing: open ? EASE_OPEN : EASE });
     panel._anim = a;
     /* the promise, not the finish event: it settles even where no frame is painted (background tab); a cancelled run stays silent */
     a.finished.then(function () {

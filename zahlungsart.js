@@ -84,20 +84,46 @@
   /* ── v1 phones / tablets (< 64rem): Shopify-style summary band — „Bestellübersicht ⌄ … Gesamtsumme“ unfolds the summary.
      Disclosure: button + aria-expanded + aria-controls; the closed panel is inert (CSS also hides it after the motion).
      From 64rem the summary is always shown (sticky pane): never inert there ── */
+  /* the page's drop-down motion (user 2026-12-10: „smooth and professional“): the time follows the distance the eye sees
+     (240–420ms, a closing box 20 % quicker), opening on a soft ease-out (the kit accordion's quint moved 100px in the first frame: a pop), closing on the standard curve */
+  var EASE_OPEN = 'cubic-bezier(0.33, 0, 0.2, 1)', EASE_SHUT = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  function motionMs(d, open) { var ms = Math.min(420, Math.max(240, 200 + d * 0.3)); return Math.round(open ? ms : ms * 0.8); }
   var sumMq = window.matchMedia ? window.matchMedia('(max-width: 63.9375rem)') : null;
   [].forEach.call(document.querySelectorAll('[data-sumbar]'), function (btn) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     var side = btn.closest('.chk-side');
+    var body = panel.firstElementChild;   /* the summary: fades and settles 0.5rem while its box opens */
     function sync() {
       var open = btn.getAttribute('aria-expanded') === 'true';
       side.classList.toggle('is-open', open);
       panel.inert = !!(sumMq && sumMq.matches) && !open;
     }
+    function stop() {
+      if (panel._run) { var run = panel._run; panel._run = null; run.forEach(function (a) { a.cancel(); }); }
+      panel.style.overflow = '';
+    }
+    /* the summary is taller than a phone screen (6 products ≈ 1100px): only the part in view is animated — down to the order
+       bar — so it moves at a calm speed instead of racing 1100px in 0.28s; the rest lies below the fold. Closing keeps the
+       content visible while the box folds (it used to fade out first and leave an empty box) */
     btn.addEventListener('click', function () {
-      btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
-      sync();
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (calm || !panel.animate || !(sumMq && sumMq.matches)) { stop(); sync(); return; }
+      var from = panel.getBoundingClientRect().height;
+      stop();
+      if (open) { side.classList.add('is-open'); panel.inert = false; }
+      var room = Math.max(1, window.innerHeight - barH() - panel.getBoundingClientRect().top);
+      var a = Math.min(from, room), b = open ? Math.min(panel.offsetHeight, room) : 0, ms = motionMs(Math.abs(b - a), open);
+      panel.style.overflow = 'hidden';
+      var box = panel.animate([{ height: a + 'px' }, { height: b + 'px' }], { duration: ms, easing: open ? EASE_OPEN : EASE_SHUT, fill: 'forwards' });
+      var fade = open
+        ? body.animate([{ opacity: 0, transform: 'translateY(-0.5rem)' }, { opacity: 1, transform: 'none' }], { duration: Math.max(ms - 40, 180), delay: 40, easing: EASE_OPEN, fill: 'backwards' })
+        : body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+      var run = panel._run = [box, fade];
+      /* the promise settles even where no frame is painted (background tab); a newer click cancels this run silently */
+      box.finished.then(function () { if (panel._run !== run) return; sync(); stop(); }, function () {});
     });
-    if (sumMq && sumMq.addEventListener) sumMq.addEventListener('change', sync);
+    if (sumMq && sumMq.addEventListener) sumMq.addEventListener('change', function () { stop(); sync(); });
     sync();
   });
 
@@ -112,7 +138,7 @@
     var box = item.closest('.fza-body, .chk-sumpanel');   /* a closed accordion or the closed summary band opens first */
     var tg = box && document.querySelector('[aria-controls="' + box.id + '"]');
     var wait = 0;
-    if (tg && tg.offsetParent && tg.getAttribute('aria-expanded') !== 'true') { tg.click(); wait = 300; }
+    if (tg && tg.offsetParent && tg.getAttribute('aria-expanded') !== 'true') { tg.click(); wait = box.classList.contains('chk-sumpanel') ? 440 : 300; }
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(function () {
       item.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
@@ -137,7 +163,8 @@
     if (open) { panel.hidden = false; reveal(btn, panel); }   /* measured at the final height, scrolls while the box opens */
     disclose(panel, open, scrollable);
   });
-  /* height + fade in the page's one motion (0.28s, ease-out); the grid's row gap is part of it, so nothing below jumps */
+  /* height + fade in the page's drop-down motion (motionMs: time by distance, soft ease-out to open); the grid's row gap is part
+     of it, so nothing below jumps */
   var EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
   function disclose(panel, open, done) {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -148,7 +175,7 @@
     var full = { height: panel.offsetHeight + 'px', opacity: 1, marginTop: cs.marginTop, borderTopWidth: cs.borderTopWidth, borderBottomWidth: cs.borderBottomWidth };
     var shut = { height: '0px', opacity: 0, marginTop: (parseFloat(cs.marginTop) - gap) + 'px', borderTopWidth: '0px', borderBottomWidth: '0px' };
     panel.style.overflow = 'hidden';
-    var a = panel.animate(open ? [shut, full] : [full, shut], { duration: 280, easing: EASE });
+    var a = panel.animate(open ? [shut, full] : [full, shut], { duration: motionMs(panel.offsetHeight, open), easing: open ? EASE_OPEN : EASE_SHUT });
     panel._anim = a;
     /* the promise, not the finish event: it settles even where no frame is painted (background tab); a cancelled run stays silent */
     a.finished.then(function () {
