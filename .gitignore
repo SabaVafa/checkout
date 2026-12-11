@@ -5,6 +5,12 @@ _kit-check-v0/
 # local Claude Code permissions (personal)
 .claude/settings.local.json
 
+# analytics source data (chatbot export, product catalog, Zammad tool with its access token in config.json): never pushed
+/DATA Analytics/
+
+# meeting decks (PowerPoint) built from the analysis: kept local
+/praesentation/
+
 # Metzler UI Kit download: guidelines, component docs, kit tools and the asset library stay local.
 # Only what index.html loads at runtime is tracked.
 /metzler/*
