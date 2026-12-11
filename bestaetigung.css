@@ -79,12 +79,23 @@
 .ok-copy { position: relative; flex: none; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: var(--radius); background: none; color: var(--color-teal); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
 .ok-copy svg { width: 1.25rem; height: 1.25rem; }
 .ok-copy::after { content: ""; position: absolute; inset: -0.25rem; }   /* 44px tap area */
-.ok-copy:hover, .ok-copy:focus-visible { outline: none; background: var(--color-teal-50); }
+.ok-copy:focus-visible { outline: none; background: var(--color-teal-50); }
+@media (hover: hover) { .ok-copy:hover { background: var(--color-teal-50); } }   /* touch screens keep no hover square after a tap (user screenshot 2026-12-11) */
 .ok-copy > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 0.25rem; transition: opacity 0.15s, transform 0.2s cubic-bezier(0.2, 0, 0, 1); }
 .ok-copy__done { opacity: 0; transform: translateY(0.25rem); }
 .ok-copy.is-done { background: none; color: var(--color-teal); }   /* done = the icon becomes the teal tick, nothing filled (user: the teal square was „too heavy“) */
 .ok-copy.is-done .ok-copy__t { opacity: 0; transform: translateY(-0.25rem); }
-.ok-copy.is-done .ok-copy__done { opacity: 1; transform: none; }
+.ok-copy.is-done .ok-copy__done { opacity: 1; transform: none; animation: ok-pop 0.32s cubic-bezier(0.2, 0, 0, 1); }
+/* copied (user 2026-12-11: the bare tick looked „plain … not professional“): the tick pops in and a teal „✓ Kopiert“ pill rises
+   above the button for 1.8s — the kit tooltip shadow, white 0.75rem / 700 on teal, a small arrow on the button; no layout shift */
+.ok-copy > .ok-copy__tip { position: absolute; right: 0; bottom: calc(100% + 0.5rem); z-index: 3; display: inline-flex; align-items: center; gap: 0.25rem;
+  padding: 0.3125rem 0.625rem 0.3125rem 0.5rem; border-radius: var(--radius); background: var(--color-teal); color: var(--color-white); box-shadow: var(--shadow-tooltip);
+  font-size: 0.75rem; font-weight: 700; line-height: 1.2; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateY(0.25rem) scale(0.96); transform-origin: 100% 100%; transition: opacity 0.18s, transform 0.22s cubic-bezier(0.2, 0, 0, 1); }
+.ok-copy__tip svg { flex: none; width: 0.875rem; height: 0.875rem; }
+.ok-copy__tip::after { content: ""; position: absolute; top: 100%; right: 0.8125rem; border: 0.3125rem solid transparent; border-top-color: var(--color-teal); }   /* arrow over the icon's centre */
+.ok-copy.is-done > .ok-copy__tip { opacity: 1; transform: none; }
+@keyframes ok-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
 .ok-note { margin: var(--space-4) 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 /* paid orders: one row */
 .ok-paid { display: flex; align-items: center; gap: var(--space-4); padding-block: var(--space-5); }
@@ -207,5 +218,6 @@
   .ok-thanks__h, .ok-thanks__sub { color: var(--color-digital-black); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ok-copy, .ok-copy > span { transition: none; }
+  .ok-copy, .ok-copy > span, .ok-copy > .ok-copy__tip { transition: none; }
+  .ok-copy.is-done .ok-copy__done { animation: none; }
 }

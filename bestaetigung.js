@@ -54,6 +54,23 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
   document.addEventListener('transitionend', hdrSoon);
   hdrSoon();
 
+  /* the kit sizes its header spacer on every resize from the header's CURRENT height. On iPhones the address bar resizes the
+     window while scrolling, after the kit has hidden the trust bar (scrolled > 150px): the spacer shrank to the 50px compact
+     header and, back at the top, the full 90px header covered the thank-you card — it looked stuck (user 2026-12-11). Keep the
+     spacer at the tallest header seen for this width (the kit file stays untouched) */
+  var spMax = 0, spW = window.innerWidth;
+  function spacerGuard() {
+    var sp = document.querySelector('.metzler-header-spacer');
+    if (!sp) return;
+    if (window.innerWidth !== spW) { spW = window.innerWidth; spMax = 0; sp.style.minHeight = ''; }   /* rotation / a real resize: measure afresh */
+    var h = sp.getBoundingClientRect().height;
+    if (h > spMax) { spMax = h; sp.style.minHeight = spMax / 16 + 'rem'; }   /* min-height wins over the kit's smaller inline height */
+  }
+  window.addEventListener('resize', function () { setTimeout(spacerGuard, 0); });   /* after the kit's own resize handler */
+  window.addEventListener('load', spacerGuard);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(spacerGuard);
+  setTimeout(spacerGuard, 0);
+
   /* paid orders (?zahlung=Visa%20••••%201111): „Zahlung erfolgreich“ instead of the transfer; the details name the method */
   var paid = new URLSearchParams(location.search).get('zahlung');
   if (paid) {
@@ -132,6 +149,11 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
     });
   }
   [].forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    /* „✓ Kopiert“ pill above the button (user 2026-12-11: the bare tick looked plain); the button's label carries it for screen readers */
+    var tip = document.createElement('span');
+    tip.className = 'ok-copy__tip'; tip.setAttribute('aria-hidden', 'true');
+    tip.innerHTML = (b.querySelector('.ok-copy__done') || {}).innerHTML + '<span>Kopiert</span>';
+    b.appendChild(tip);
     b.addEventListener('click', function () {
       var label = b.getAttribute('aria-label').replace(' kopieren', '');
       copyText(b.getAttribute('data-copy')).then(function () {
