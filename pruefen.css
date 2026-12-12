@@ -837,6 +837,9 @@ html[data-review="2"] .chk-rv { display: block; }
   /* divider as an inset shadow, not a border: a border took 1px from the 2nd and 3rd columns, so the same e-mail fitted in
      Rechnungsadresse and wrapped in Lieferadresse (user screenshot, 13 Dec 2026) — now all three columns get the same width */
   .chk-col + .chk-col { border-top: 0; box-shadow: inset 0.0625rem 0 0 var(--color-graphite-200); }
+  /* the line runs through the paper band too (its fill painted over the column's shadow), so every title heads its own column
+     instead of the band reading as one detached strip (design review, 13 Dec 2026) */
+  .chk-col + .chk-col .chk-col__h { box-shadow: inset 0.0625rem 0 0 var(--color-graphite-200); }
   .chk-col__h { display: flex; align-items: center; min-height: 3.5rem; }
   .chk-col__edit { justify-self: start; background: none; border-bottom: 0; margin-bottom: var(--space-2); }
   .chk-col__kv { padding-bottom: var(--space-2); }
@@ -844,13 +847,15 @@ html[data-review="2"] .chk-rv { display: block; }
   .chk-col__kv .chk-kv__logo { flex-wrap: nowrap; align-items: flex-start; }
   .chk-col__kv .chk-logo { order: -1; flex: none; margin-top: 0.0625rem; }
 }
-/* roomy columns (≥ 36rem card, 1440 px and up): the cards' 1.25rem inset; ≥ 48rem (1920 px): the kit h4 title and 1.5rem inset */
+/* roomy columns (≥ 36rem card, 1440 px and up): the cards' 1.25rem inset; ≥ 48rem (1920 px): the kit h4 title and 1.5rem inset.
+   The body starts 0.5rem under the side inset (0.75 / 1rem), so a title sits closer to its own first label than the band's
+   fill + line + air pushed it before (43 px vs 12 px between the groups — design review, user chose option A, 13 Dec 2026) */
 @container (min-width: 36rem) {
   .chk-col__h, .chk-col__edit { padding-inline: var(--space-5); }
-  .chk-col__kv { padding: var(--space-5) var(--space-5) var(--space-2); }
+  .chk-col__kv { padding: var(--space-3) var(--space-5) var(--space-2); }
 }
 @container (min-width: 48rem) {
   .chk-col__h { font-size: 1.125rem; }
   .chk-col__h, .chk-col__edit { padding-inline: var(--space-6); }
-  .chk-col__kv { padding: var(--space-6) var(--space-6) var(--space-2); }
+  .chk-col__kv { padding: var(--space-4) var(--space-6) var(--space-2); }
 }
