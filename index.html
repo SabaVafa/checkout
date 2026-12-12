@@ -10,7 +10,7 @@
   </script>
   <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
   <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
-  <link rel="stylesheet" href="pruefen.css?v=130">
+  <link rel="stylesheet" href="pruefen.css?v=132">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=5">
   <link rel="stylesheet" href="items.css?v=20">
@@ -67,6 +67,23 @@
             </nav>
           </div>
           <div class="chk-main">
+            <div class="chk-vswitch">
+              <div class="form-switch"><input class="form-switch-input" type="checkbox" role="switch" id="chk-review-v2"><label class="form-switch-label" for="chk-review-v2">Variante 2: Angaben in einer Reihe</label></div>
+              <script>
+                /* prototype switch (13 Dec 2026): Variante 2 shows the review groups in one row; the choice stays for the visit
+                   (sessionStorage, also across the step pages) and ?ansicht=reihe / ?ansicht=karten set it from a link — before the first paint */
+                (function () {
+                  var sw = document.getElementById('chk-review-v2'), on = false;
+                  function set(v) { document.documentElement.setAttribute('data-review', v ? '2' : '1'); try { sessionStorage.setItem('chk-review', v ? '2' : '1'); } catch (e) {} }
+                  try {
+                    var q = new URLSearchParams(location.search).get('ansicht');
+                    on = q ? q === 'reihe' : sessionStorage.getItem('chk-review') === '2';
+                  } catch (e) {}
+                  sw.checked = on; set(on);
+                  sw.addEventListener('change', function () { set(sw.checked); });
+                })();
+              </script>
+            </div>
             <div class="chk-card">
               <section class="chk-grp is-open" aria-labelledby="v1-bill-t">
                 <div class="chk-grp__hd">
@@ -117,6 +134,37 @@
                   </div>
                 </div>
               </section>
+            </div>
+            <div class="chk-rv">
+              <div class="chk-rv__card">
+                <section class="chk-col" aria-labelledby="rv-bill-t">
+                  <h2 class="chk-col__h" id="rv-bill-t">Rechnungs&shy;adresse</h2>
+                  <dl class="chk-col__kv">
+                    <dt>Adresse:</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd>
+                    <dt>Telefon:</dt><dd>0176&nbsp;1234567</dd>
+                    <dt>E-Mail:</dt><dd><a class="chk-mail" href="mailto:max.mustermann@example.de">max.mustermann<wbr>@example.de</a></dd>
+                  </dl>
+                  <a class="chk-col__edit" href="adresse.html" data-goto="adresse" aria-label="Rechnungsadresse bearbeiten">Bearbeiten</a>
+                </section>
+                <section class="chk-col" aria-labelledby="rv-ship-t">
+                  <h2 class="chk-col__h" id="rv-ship-t">Liefer&shy;adresse</h2>
+                  <dl class="chk-col__kv">
+                    <dt>Adresse:</dt><dd>Max&nbsp;Mustermann, Musterstraße&nbsp;12, 72076&nbsp;Tübingen, Deutschland</dd>
+                    <dt>Telefon:</dt><dd>0176&nbsp;1234567</dd>
+                    <dt>E-Mail:</dt><dd><a class="chk-mail" href="mailto:max.mustermann@example.de">max.mustermann<wbr>@example.de</a></dd>
+                  </dl>
+                  <a class="chk-col__edit" href="adresse.html" data-goto="adresse" aria-label="Lieferadresse bearbeiten">Bearbeiten</a>
+                </section>
+                <section class="chk-col" aria-labelledby="rv-pay-t">
+                  <h2 class="chk-col__h" id="rv-pay-t">Versandart&nbsp;&amp; Zahlungsart</h2>
+                  <dl class="chk-col__kv">
+                    <dt>Zahlungsart:</dt><dd class="chk-kv__logo">Vorkasse Überweisung<span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-vorkasse"></span></span></dd>
+                    <dt>Versandart:</dt><dd class="chk-kv__logo">DHL Paket<span class="ft-pay chk-logo" aria-hidden="true"><span class="ship-dhl"></span></span></dd>
+                    <dt>Versanddatum:</dt><dd>Di.,&nbsp;01.12. – Do.,&nbsp;03.12.2026</dd>
+                  </dl>
+                  <a class="chk-col__edit" href="zahlungsart.html" data-goto="zahlungsart" aria-label="Versandart und Zahlungsart bearbeiten">Bearbeiten</a>
+                </section>
+              </div>
             </div>
             <section class="ck-items chk-items" aria-labelledby="ci-h">
               <div class="ck-items__head"><div class="ck-items__titles"><h2 class="ck-items__title" id="ci-h">Artikel</h2><span class="ck-items__count">8&nbsp;Stück<span aria-hidden="true"> · </span>6&nbsp;Positionen</span></div><a class="chk-items__edit" href="?v=1&amp;schritt=warenkorb" data-goto="warenkorb" aria-label="Artikel im Warenkorb bearbeiten">Bearbeiten</a></div>
