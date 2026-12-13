@@ -447,6 +447,10 @@
      into the pane, right before the order button. One element moved, never copied, so the voucher keeps one state ── */
   var foot = document.getElementById('sum-foot-v1');
   var footHome = foot && foot.parentNode, footNext = foot && foot.nextElementSibling;
+  /* the voucher stays behind in the top drop-down: the bar keeps only the totals and the button (user, 13 Dec 2026: „on mobile
+     remove the gutscheine option from the sticky bottom cta part along the checkout“) */
+  var vch = foot && foot.querySelector('[data-voucher]'), vchNext = vch && vch.nextElementSibling;
+  var vchSlot = document.querySelector('.chk-terms--main');   /* Prüfen and Karte abgelehnt have no drop-down on phones: there it sits after the items */
   var barEl = document.querySelector('.chk-bar');
   var phoneMq = window.matchMedia ? window.matchMedia('(max-width: 63.9375rem)') : null;
   var lowMq = window.matchMedia ? window.matchMedia('(max-height: 37.5rem)') : null;   /* landscape phones: the bar would cover most of the screen */
@@ -454,8 +458,8 @@
     if (!foot || !barEl) return;
     var rem = parseFloat(getComputedStyle(root).fontSize) || 16;   /* the live window size: media-query results can lag a rotation by one step (audit) */
     var inBar = window.innerWidth <= 63.9375 * rem && window.innerHeight > 37.5 * rem;
-    if (inBar && foot.parentNode !== barEl) barEl.insertBefore(foot, barEl.firstChild);
-    if (!inBar && foot.parentNode !== footHome) footHome.insertBefore(foot, footNext);   /* pane (desktop) or the top drop-down (low phones) */
+    if (inBar && foot.parentNode !== barEl) { barEl.insertBefore(foot, barEl.firstChild); if (vch) { if (vchSlot) vchSlot.parentNode.insertBefore(vch, vchSlot); else footHome.insertBefore(vch, footNext); vch.classList.toggle('chk-voucher--page', !!vchSlot); } }
+    if (!inBar && foot.parentNode !== footHome) { footHome.insertBefore(foot, footNext); if (vch) { foot.insertBefore(vch, vchNext); vch.classList.remove('chk-voucher--page'); } }   /* pane (desktop) or the top drop-down (low phones) */
     barEl.classList.toggle('has-foot', inBar);
     barHeight();
   }
