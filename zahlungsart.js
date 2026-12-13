@@ -442,29 +442,26 @@
   }
   window.addEventListener('resize', barHeight);
 
-  /* ── phones: the summary's foot (Gutschein einlösen, Versandkosten, Gesamtsumme, USt.) sits in the sticky order bar above the
-     button (user, 3 Dec 2026), the top drop-down then lists the products only (as the live checkout); from 64rem it goes back
-     into the pane, right before the order button. One element moved, never copied, so the voucher keeps one state ── */
+  /* ── phones and tablets (< 64rem): the sticky bar holds only the step button (user, 13 Dec 2026: „along the checkout on mobile
+     … keep just the cta and not the price detail (follow ikea approach)“). The summary's foot (Gutschein einlösen, Gesamtsumme,
+     USt., Versandkosten) stays in the top drop-down, whose band shows the total; Prüfen and Karte abgelehnt have no drop-down on
+     phones, so there it is a card after the items, right above the terms — the final price stays in view before ordering.
+     From 64rem it sits in the pane, right before the order button. One element moved, never copied, so the voucher keeps one state ── */
   var foot = document.getElementById('sum-foot-v1');
   var footHome = foot && foot.parentNode, footNext = foot && foot.nextElementSibling;
-  /* the voucher stays behind in the top drop-down: the bar keeps only the totals and the button (user, 13 Dec 2026: „on mobile
-     remove the gutscheine option from the sticky bottom cta part along the checkout“) */
-  var vch = foot && foot.querySelector('[data-voucher]'), vchNext = vch && vch.nextElementSibling;
-  var vchSlot = document.querySelector('.chk-terms--main');   /* Prüfen and Karte abgelehnt have no drop-down on phones: there it sits after the items */
+  var footSlot = document.querySelector('.chk-terms--main');   /* only on Prüfen and Karte abgelehnt */
   var barEl = document.querySelector('.chk-bar');
   var phoneMq = window.matchMedia ? window.matchMedia('(max-width: 63.9375rem)') : null;
-  var lowMq = window.matchMedia ? window.matchMedia('(max-height: 37.5rem)') : null;   /* landscape phones: the bar would cover most of the screen */
   function placeFoot() {
-    if (!foot || !barEl) return;
+    if (!foot) return;
     var rem = parseFloat(getComputedStyle(root).fontSize) || 16;   /* the live window size: media-query results can lag a rotation by one step (audit) */
-    var inBar = window.innerWidth <= 63.9375 * rem && window.innerHeight > 37.5 * rem;
-    if (inBar && foot.parentNode !== barEl) { barEl.insertBefore(foot, barEl.firstChild); if (vch) { if (vchSlot) vchSlot.parentNode.insertBefore(vch, vchSlot); else footHome.insertBefore(vch, footNext); vch.classList.toggle('chk-voucher--page', !!vchSlot); } }
-    if (!inBar && foot.parentNode !== footHome) { footHome.insertBefore(foot, footNext); if (vch) { foot.insertBefore(vch, vchNext); vch.classList.remove('chk-voucher--page'); } }   /* pane (desktop) or the top drop-down (low phones) */
-    barEl.classList.toggle('has-foot', inBar);
+    var inPage = !!footSlot && window.innerWidth <= 63.9375 * rem;
+    if (inPage && foot.nextElementSibling !== footSlot) footSlot.parentNode.insertBefore(foot, footSlot);
+    if (!inPage && foot.parentNode !== footHome) footHome.insertBefore(foot, footNext);
+    foot.classList.toggle('chk-sum__foot--page', inPage);
     barHeight();
   }
   if (phoneMq && phoneMq.addEventListener) phoneMq.addEventListener('change', placeFoot);
-  if (lowMq && lowMq.addEventListener) lowMq.addEventListener('change', placeFoot);
   window.addEventListener('resize', placeFoot);   /* rotation: the media-query change event is not always fired (audit) */
   window.addEventListener('orientationchange', placeFoot);
   placeFoot();

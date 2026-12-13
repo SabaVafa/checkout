@@ -23,8 +23,8 @@
     background: linear-gradient(to top, rgb(26 23 27 / 0.07), rgb(26 23 27 / 0.025) 45%, rgb(26 23 27 / 0)); }
 }
 /* totals, every size (pane, phone drop-down, order bar) — the side cart's .ck-drawer__sub / .ck-drawer__line */
-.chk-sum .nx-csum__row--total, .chk-bar .nx-csum__row--total { align-items: baseline; font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
-.chk-sum .nx-csum__row--total > :last-child, .chk-bar .nx-csum__row--total > :last-child { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.chk-sum .nx-csum__row--sub, .chk-sum .chk-sum__ship, .chk-bar .nx-csum__row--sub, .chk-bar .chk-sum__ship { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-graphite-600); font-variant-numeric: tabular-nums; }
+.chk-sum .nx-csum__row--total, .chk-bar .nx-csum__row--total, .chk-sum__foot--page .nx-csum__row--total { align-items: baseline; font-size: 1rem; font-weight: 700; color: var(--color-digital-black); }
+.chk-sum .nx-csum__row--total > :last-child, .chk-bar .nx-csum__row--total > :last-child, .chk-sum__foot--page .nx-csum__row--total > :last-child { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.chk-sum .nx-csum__row--sub, .chk-sum .chk-sum__ship, .chk-bar .nx-csum__row--sub, .chk-bar .chk-sum__ship, .chk-sum__foot--page .nx-csum__row--sub, .chk-sum__foot--page .chk-sum__ship { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-graphite-600); font-variant-numeric: tabular-nums; }
 .chk-sum__ship .nx-link { color: var(--color-teal); }
 .chk-sum__carrier { color: var(--color-graphite-600); }

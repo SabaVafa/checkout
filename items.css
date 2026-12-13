@@ -119,11 +119,14 @@
 @media (pointer: coarse) { .ck-cfg-toggle { min-height: 2.75rem; } .ck-item__sum .ck-cfg-toggle { margin-block: -0.6875rem; } }
 @media (prefers-reduced-motion: reduce) { .ck-cfg-toggle svg, .ck-item { transition: none; } }
 
-/* phones and tablets (< 64rem): „Gutschein einlösen“ left the sticky order bar (user, 13 Dec 2026: „on mobile remove the gutscheine
-   option from the sticky bottom cta part“). Prüfen and Karte abgelehnt have no summary drop-down there, so the voucher sits after the
-   items as a card of its own (the script adds .chk-voucher--page); same block steps as items → terms */
-.chk-voucher--page { margin-top: 1.75rem; padding: 0 var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
-.chk-voucher--page .chk-voucher__toggle { min-height: 2.75rem; }
-.chk-voucher--page.is-open .chk-voucher__inner { padding-bottom: var(--space-4); }
-.chk-voucher--page + .chk-terms { margin-top: 1.75rem; }
-@media (min-width: 48rem) { .chk-voucher--page, .chk-voucher--page + .chk-terms { margin-top: var(--space-10); } }
+/* phones and tablets (< 64rem): the sticky bar holds only the step button (user, 13 Dec 2026, IKEA approach). Prüfen and Karte
+   abgelehnt have no summary drop-down there, so the summary's foot is a card after the items, right above the terms (the script adds
+   .chk-sum__foot--page): „Gutschein einlösen“, a hairline edge to edge, then Gesamtsumme, USt. and Versandkosten — the final price is
+   in view before „Zahlungspflichtig bestellen“. Same block steps as items → terms */
+.chk-sum__foot--page { display: block; margin-top: 1.75rem; padding: 0 var(--space-4) var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
+.chk-sum__foot--page .chk-voucher__toggle { min-height: 2.75rem; }
+.chk-sum__foot--page .chk-voucher.is-open .chk-voucher__inner { padding-bottom: var(--space-4); }
+.chk-sum__foot--page .chk-sum__hr { margin: 0 calc(-1 * var(--space-4)) var(--space-3); border: 0; border-top: 0.0625rem solid var(--color-graphite-200); opacity: 1; }
+.chk-sum__foot--page .nx-csum__row--total { font-size: 1.125rem; }   /* the same total as the band at the top: 18px */
+.chk-sum__foot--page + .chk-terms { margin-top: 1.75rem; }
+@media (min-width: 48rem) { .chk-sum__foot--page, .chk-sum__foot--page + .chk-terms { margin-top: var(--space-10); } }
