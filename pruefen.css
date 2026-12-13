@@ -778,6 +778,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-bar .kaufleiste__info { display: none; }   /* only the step button (IKEA approach, 13 Dec 2026): the total is in the band on top or in the summary card on Prüfen */
   [data-variant="1"] .chk-bar { border-radius: 0; }   /* a straight top edge (user: „remove the radius“) — the kit's rounded sheet top looked like a floating card */
   [data-variant="1"] .chk-bar .kaufleiste__cta { grid-row: 1; grid-column: 1 / -1; }
+  [data-variant="1"] .chk-sum__zone > .chk-sum__foot { display: none; }   /* the drop-down lists the products only (user, 13 Dec 2026: „remove this section from the dropdown on mobile“): voucher and price details appear once, as the summary card on Prüfen; the band keeps the total */
 }
 
 /* ── Motion (user, 3 Dec 2026: „make the animation smooth and professional“) — one language for the page: whatever opens or
