@@ -442,26 +442,30 @@
   }
   window.addEventListener('resize', barHeight);
 
-  /* ── phones and tablets (< 64rem): the sticky bar holds only the step button (user, 13 Dec 2026: „along the checkout on mobile
-     … keep just the cta and not the price detail (follow ikea approach)“). The summary's foot (Gutschein einlösen, Gesamtsumme,
-     USt., Versandkosten) stays in the top drop-down, whose band shows the total; Prüfen and Karte abgelehnt have no drop-down on
-     phones, so there it is a card after the items, right above the terms — the final price stays in view before ordering.
-     From 64rem it sits in the pane, right before the order button. One element moved, never copied, so the voucher keeps one state ── */
+  /* ── phones and tablets (< 64rem). Adresse and Zahlungsart: the sticky bar holds only the step button (user, 13 Dec 2026, IKEA
+     approach); the summary's foot stays in the top drop-down, whose band shows the total. The last step (Prüfen, Karte abgelehnt —
+     the pages with .chk-terms--main) has the complete bar (user, 14 Dec 2026: „at the last step, revert it to the previous complete
+     version“): Gutschein einlösen, Gesamtsumme, USt., Versandkosten above „Zahlungspflichtig bestellen“, so the final price sits at
+     the order button. Windows under 37.5rem high (landscape phones) keep the compact bar there (total + button): the full bar would
+     cover most of the screen. From 64rem the foot sits in the pane. One element moved, never copied, so the voucher keeps one state ── */
   var foot = document.getElementById('sum-foot-v1');
   var footHome = foot && foot.parentNode, footNext = foot && foot.nextElementSibling;
-  var footSlot = document.querySelector('.chk-terms--main');   /* only on Prüfen and Karte abgelehnt */
   var barEl = document.querySelector('.chk-bar');
+  var lastStep = !!document.querySelector('.chk-terms--main');
+  if (barEl) barEl.classList.toggle('is-last', lastStep);
   var phoneMq = window.matchMedia ? window.matchMedia('(max-width: 63.9375rem)') : null;
+  var lowMq = window.matchMedia ? window.matchMedia('(max-height: 37.5rem)') : null;
   function placeFoot() {
-    if (!foot) return;
+    if (!foot || !barEl) return;
     var rem = parseFloat(getComputedStyle(root).fontSize) || 16;   /* the live window size: media-query results can lag a rotation by one step (audit) */
-    var inPage = !!footSlot && window.innerWidth <= 63.9375 * rem;
-    if (inPage && foot.nextElementSibling !== footSlot) footSlot.parentNode.insertBefore(foot, footSlot);
-    if (!inPage && foot.parentNode !== footHome) footHome.insertBefore(foot, footNext);
-    foot.classList.toggle('chk-sum__foot--page', inPage);
+    var inBar = lastStep && window.innerWidth <= 63.9375 * rem && window.innerHeight > 37.5 * rem;
+    if (inBar && foot.parentNode !== barEl) barEl.insertBefore(foot, barEl.firstChild);
+    if (!inBar && foot.parentNode !== footHome) footHome.insertBefore(foot, footNext);
+    barEl.classList.toggle('has-foot', inBar);
     barHeight();
   }
   if (phoneMq && phoneMq.addEventListener) phoneMq.addEventListener('change', placeFoot);
+  if (lowMq && lowMq.addEventListener) lowMq.addEventListener('change', placeFoot);
   window.addEventListener('resize', placeFoot);   /* rotation: the media-query change event is not always fired (audit) */
   window.addEventListener('orientationchange', placeFoot);
   placeFoot();

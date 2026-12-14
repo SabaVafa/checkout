@@ -770,14 +770,20 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-side .chk-sum__head > .chk-sum__title { padding-bottom: calc(var(--space-8) - 0.1875rem - 0.15625rem - 0.875rem * 1.25 - 0.125rem); }
 }
 
-/* ── the summary's foot: a plain wrapper in the pane (desktop) and in the top drop-down (phones, Adresse / Zahlungsart); on Prüfen and
-   Karte abgelehnt phones it is a card after the items (items.css). The sticky bar on phones holds only the step button (IKEA approach,
-   user, 13 Dec 2026) ── */
+/* ── the summary's foot: a plain wrapper in the pane (desktop). Phones: on Adresse / Zahlungsart the sticky bar holds only the step
+   button (IKEA approach, user, 13 Dec 2026) and the band on top shows the total; on the last step (.is-last: Prüfen, Karte abgelehnt)
+   the foot is the upper part of the bar again (user, 14 Dec 2026) — Gutschein einlösen · Gesamtsumme · USt. · Versandkosten above
+   „Zahlungspflichtig bestellen“. Windows under 37.5rem high keep the compact bar there (total + button) ── */
 .chk-sum__foot { display: contents; }
 @media (max-width: 63.9375rem) {
-  [data-variant="1"] .chk-bar .kaufleiste__info { display: none; }   /* only the step button (IKEA approach, 13 Dec 2026): the total is in the band on top or in the summary card on Prüfen */
+  [data-variant="1"] .chk-bar > .chk-sum__foot { display: block; max-width: 39rem; margin: 0 auto; padding: var(--space-1) var(--page-inset, 1rem) var(--space-3); }
+  [data-variant="1"] .chk-bar > .chk-sum__foot .chk-voucher__toggle { min-height: 2.75rem; }
+  [data-variant="1"] .chk-bar > .chk-sum__foot .chk-sum__hr { margin: 0 0 var(--space-2); }
+  [data-variant="1"] .chk-bar > .chk-sum__foot .chk-voucher.is-open .chk-voucher__inner { padding-bottom: var(--space-3); }   /* open: the hairline 0.75rem under the field (it ran along the field's bottom edge and vanished in it, user: „fix the divider“) */
+  [data-variant="1"] .chk-bar > .chk-sum__foot .nx-csum__row--total { margin-top: var(--space-2); font-size: 1.125rem; }   /* the same total as the band at the top: one size (18px), not 18 there and 20 here */
+  [data-variant="1"] .chk-bar:not(.is-last) .kaufleiste__info, [data-variant="1"] .chk-bar.has-foot .kaufleiste__info { display: none; }
   [data-variant="1"] .chk-bar { border-radius: 0; }   /* a straight top edge (user: „remove the radius“) — the kit's rounded sheet top looked like a floating card */
-  [data-variant="1"] .chk-bar .kaufleiste__cta { grid-row: 1; grid-column: 1 / -1; }
+  [data-variant="1"] .chk-bar:not(.is-last) .kaufleiste__cta, [data-variant="1"] .chk-bar.has-foot .kaufleiste__cta { grid-row: 1; grid-column: 1 / -1; }
   [data-variant="1"] .chk-sum__zone > .chk-sum__foot { display: none; }   /* the drop-down lists the products only (user, 13 Dec 2026: „remove this section from the dropdown on mobile“): voucher and price details appear once, as the summary card on Prüfen; the band keeps the total */
 }
 
