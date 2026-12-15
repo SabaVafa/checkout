@@ -989,3 +989,17 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .chk-kv dd { text-wrap: wrap; }
 .chk-kv dt, .chk-kv dd { align-self: baseline; }   /* label 14px beside a 16px value: one baseline */
 .chk-mail { color: inherit; text-decoration: none; }
+
+/* „Versandart & Zahlungsart“ → „Versand & Zahlung“ where the full title would wrap beside „Bearbeiten“ (15 Dec 2026); the full
+   title stays for screen readers */
+.chk-rv { container-name: rv; }
+.chk-card { container-name: chkcard; }
+.t-short { display: none; }
+@container rv (max-width: 20.49rem) {
+  .chk-rv .t-full { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .chk-rv .t-short { display: inline; }
+}
+@container chkcard (max-width: 29.99rem) {
+  .chk-card .t-full { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .chk-card .t-short { display: inline; }
+}

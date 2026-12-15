@@ -933,6 +933,38 @@ html[data-review="2"] .chk-rv { display: block; }
   .chk-rv .chk-col:nth-child(3) .chk-col__kv dd + dt { margin-top: 0; }
 }
 
+/* ── Variante 2, title section (15 Dec 2026, user: „a title section and … half width dividers“): titles on the bottom of the shared
+   title row, a half-width hairline under each — the three dividers on one line, whatever wraps ── */
+.chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-bottom: var(--space-4); }
+.chk-rv .chk-col__h::after { content: ""; position: absolute; left: 0; bottom: 0; width: 50%; height: 0.0625rem; background: var(--color-graphite-200); }
+.chk-rv .chk-col__kv { padding-top: var(--space-4); }
+@container (max-width: 29.99rem) { .chk-rv .chk-col__edit { align-self: start; } }   /* phones: „Bearbeiten“ on the title's first line */
+@container (min-width: 30rem) and (max-width: 47.99rem) { .chk-rv .chk-col:nth-child(3) .chk-col__edit { align-self: start; } }   /* the full-width tile: on the title line, above the divider */
+
+/* ── Variante 2, tidy pass (15 Dec 2026, user: „cluttered, inconsistent paddings“): one padding per tile on every side, one-line
+   titles at the top of their row, a 16px rhythm, no logos in the tiles ── */
+.chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-4); }
+.chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { justify-content: flex-start; font-size: 1rem; line-height: 1.5; white-space: nowrap; }
+.chk-rv .chk-col__kv { padding-top: var(--space-4); }
+.chk-rv .chk-col__kv dd + dt { margin-top: var(--space-4); }
+.chk-rv .chk-col__kv .chk-logo { display: none; }
+@container (min-width: 30rem) {
+  .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-5); }
+  .chk-rv .chk-col__kv { padding-bottom: var(--space-6); }
+}
+@container (min-width: 48rem) {
+  .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-5); }
+  .chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { font-size: 1rem; }
+}
+@container (max-width: 22rem) { .chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { white-space: normal; } }   /* 320px phones: a long title may wrap */
+
+/* „Gleich wie Rechnungsadresse“ as a pill (15 Dec 2026, user: „not visible enough“, then „make it a pill“): the kit badge size
+   (12px / 600) on a teal-50 pill with teal-700 text and a small teal tick — visible, calm, one line from 1440 px */
+/* then (user: „consistent with our overall design“): the checkout's own chip — the applied-voucher chip (.chk-chip): 4px corners,
+   teal-100 fill, teal text, 600 — at the kit badge size (12px) so it stays one line in a 1920px tile */
+.chk-rv .chk-col__same .badge { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 1.625rem; padding: 0 var(--space-2); border-radius: var(--radius); background: var(--color-teal-100); font-size: 0.75rem; font-weight: 600; line-height: 1.2; color: var(--color-teal); }
+.chk-rv .chk-col__same svg { flex: none; width: 0.875rem; height: 0.875rem; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--color-teal); stroke-width: 2; }
+
 /* ── review cards, design review fixes on both variants (15 Dec 2026): labels without colons in regular grey (as the thank-you
    page's „Ihre Angaben“), „Adresse“ only for screen readers — the address takes the whole row — the e-mail as text, the address
    filling the line ── */
@@ -942,6 +974,20 @@ html[data-review="2"] .chk-rv { display: block; }
 .chk-kv dd { text-wrap: wrap; }
 .chk-kv dt, .chk-kv dd { align-self: baseline; }   /* label 14px beside a 16px value: one baseline */
 .chk-mail { color: inherit; text-decoration: none; }
+
+/* „Versandart & Zahlungsart“ → „Versand & Zahlung“ where the full title would wrap beside „Bearbeiten“ (15 Dec 2026); the full
+   title stays for screen readers */
+.chk-rv { container-name: rv; }
+.chk-card { container-name: chkcard; }
+.t-short { display: none; }
+@container rv (max-width: 20.49rem) {
+  .chk-rv .t-full { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .chk-rv .t-short { display: inline; }
+}
+@container chkcard (max-width: 29.99rem) {
+  .chk-card .t-full { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .chk-card .t-short { display: inline; }
+}
 
 /* prototype switch: no text, the page's top-left corner, above the header (user, 15 Dec 2026) — the label stays for screen readers */
 .chk-vswitch { position: absolute; top: 0.375rem; left: max(0.5rem, env(safe-area-inset-left, 0px)); z-index: 60; display: flex; margin: 0; }
