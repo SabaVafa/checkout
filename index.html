@@ -10,7 +10,7 @@
   </script>
   <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
   <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
-  <link rel="stylesheet" href="pruefen.css?v=137">
+  <link rel="stylesheet" href="pruefen.css?v=139">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=7">
   <link rel="stylesheet" href="items.css?v=23">
@@ -67,8 +67,8 @@
             </nav>
           </div>
           <div class="chk-main">
-            <div class="chk-vswitch">
-              <div class="form-switch"><input class="form-switch-input" type="checkbox" role="switch" id="chk-review-v2"><label class="form-switch-label" for="chk-review-v2">Variante 2: Angaben in einer Reihe</label></div>
+            <div class="chk-vswitch" title="Variante 2: Angaben in einer Reihe">
+              <div class="form-switch"><input class="form-switch-input" type="checkbox" role="switch" id="chk-review-v2"><label class="form-switch-label sr-only" for="chk-review-v2">Variante 2: Angaben in einer Reihe</label></div>
               <script>
                 /* prototype switch (13 Dec 2026): Variante 2 shows the review groups in one row; the choice stays for the visit
                    (sessionStorage, also across the step pages) and ?ansicht=reihe / ?ansicht=karten set it from a link — before the first paint */
@@ -80,6 +80,7 @@
                     on = q ? q === 'reihe' : sessionStorage.getItem('chk-review') === '2';
                   } catch (e) {}
                   sw.checked = on; set(on);
+                  var w = sw.closest('.chk-vswitch'); if (w && w.parentNode !== document.body) document.body.insertBefore(w, document.body.firstChild);   /* corner of the page */
                   sw.addEventListener('change', function () { set(sw.checked); });
                 })();
               </script>

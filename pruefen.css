@@ -813,8 +813,6 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    value (the kit .label style the narrow cards already use), „Bearbeiten“ on one line at the foot of every column (a 13rem column
    has no room for it beside the title). Rows are a subgrid, so the three heads, bodies and links line up whatever wraps.
    Same data as Variante 1 — nothing merged or dropped. Narrow cards (phones, < 30rem) stack the columns in the same card. ── */
-.chk-vswitch { display: flex; justify-content: flex-end; margin-bottom: var(--space-3); }
-.chk-vswitch .form-switch-label { font-size: 0.875rem; color: var(--color-graphite-700); }
 .chk-rv { display: none; container-type: inline-size; }
 html[data-review="2"] .chk-main > .chk-card { display: none; }
 html[data-review="2"] .chk-rv { display: block; }
@@ -860,3 +858,13 @@ html[data-review="2"] .chk-rv { display: block; }
   .chk-col__h, .chk-col__edit { padding-inline: var(--space-6); }
   .chk-col__kv { padding: var(--space-4) var(--space-6) var(--space-2); }
 }
+
+/* prototype switch: no text, the page's top-left corner, above the header (user, 15 Dec 2026) — the label stays for screen readers */
+.chk-vswitch { position: absolute; top: 0.375rem; left: max(0.5rem, env(safe-area-inset-left, 0px)); z-index: 60; display: flex; margin: 0; }
+.chk-vswitch .form-switch { gap: 0; }
+/* < 64rem: no room above the logo — the switch on the gutter, centred on the header row; the logo moves right of it */
+@media (max-width: 63.9375rem) {
+  .chk-vswitch { top: 0.8125rem; left: max(1rem, env(safe-area-inset-left, 0px)); }
+  .chk-vswitch ~ .chk-hdr .chk-hdr__logo { margin-left: 3.5rem; }
+}
+@media (min-width: 48rem) and (max-width: 63.9375rem) { .chk-vswitch { top: 1.4375rem; } }

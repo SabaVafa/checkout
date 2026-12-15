@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=7">
   <link rel="stylesheet" href="adresse.css?v=19">
+  <link rel="stylesheet" href="adresse2.css?v=6">
   <link rel="stylesheet" href="touch.css?v=4">
   <header class="chk-hdr">
     <div class="container chk-hdr__in"><div class="chk-hdr__row">
@@ -60,6 +61,26 @@
             </nav>
           </div>
           <div class="chk-main">
+<!-- adr-v2 -->
+            <div class="chk-vswitch" title="Variante 2: Ein durchgehendes Formular">
+              <div class="form-switch"><input class="form-switch-input" type="checkbox" role="switch" id="adr-v2"><label class="form-switch-label sr-only" for="adr-v2">Variante 2: Ein durchgehendes Formular</label></div>
+              <script>
+                /* prototype switch (15 Dec 2026): Variante 2 = the same form as one continuous card (html[data-adr="2"], adresse2.css);
+                   the choice stays for the visit (sessionStorage) and ?adresse=2 / ?adresse=1 set it from a link — before the first paint */
+                (function () {
+                  var sw = document.getElementById('adr-v2'), on = false;
+                  function set(v) { document.documentElement.setAttribute('data-adr', v ? '2' : '1'); try { sessionStorage.setItem('chk-adr', v ? '2' : '1'); } catch (e) {} }
+                  try {
+                    var q = new URLSearchParams(location.search).get('adresse');
+                    on = q ? q === '2' : sessionStorage.getItem('chk-adr') === '2';
+                  } catch (e) {}
+                  sw.checked = on; set(on);
+                  var w = sw.closest('.chk-vswitch'); if (w && w.parentNode !== document.body) document.body.insertBefore(w, document.body.firstChild);   /* corner of the page */
+                  sw.addEventListener('change', function () { set(sw.checked); });
+                })();
+              </script>
+            </div>
+<!-- /adr-v2 -->
             <form class="adr" id="adr-form" novalidate data-addr>
               <section class="pay-sec adr-sec" aria-labelledby="adr-contact-h">
                 <div class="adr-sec__hd">
@@ -121,6 +142,7 @@
                     <div class="field-wrapper adr-f adr-f--ort"><input class="form-control" id="s-ort" name="shipping-city" type="text" placeholder=" " autocomplete="shipping address-level2" required autocapitalize="words" aria-describedby="s-ort-e"><label for="s-ort">Ort</label></div>
                     <div class="field-wrapper adr-f adr-f--land adr-select"><select class="form-control" id="s-land" name="shipping-country" autocomplete="shipping country" aria-describedby="s-land-e"><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz</option><option disabled>──────────</option><option value="Belgien">Belgien</option><option value="Bulgarien">Bulgarien</option><option value="Dänemark">Dänemark</option><option value="Estland">Estland</option><option value="Finnland">Finnland</option><option value="Frankreich">Frankreich</option><option value="Griechenland">Griechenland</option><option value="Irland">Irland</option><option value="Italien">Italien</option><option value="Kroatien">Kroatien</option><option value="Lettland">Lettland</option><option value="Litauen">Litauen</option><option value="Luxemburg">Luxemburg</option><option value="Malta">Malta</option><option value="Niederlande">Niederlande</option><option value="Polen">Polen</option><option value="Portugal">Portugal</option><option value="Rumänien">Rumänien</option><option value="Schweden">Schweden</option><option value="Slowakei">Slowakei</option><option value="Slowenien">Slowenien</option><option value="Spanien">Spanien</option><option value="St. Martin">St. Martin</option><option value="Tschechien">Tschechien</option><option value="Ungarn">Ungarn</option><option value="Vereinigtes Königreich">Vereinigtes Königreich</option><option value="Zypern">Zypern</option></select><label for="s-land">Land</label><svg class="adr-select__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></div>
                     <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="s-firma" name="shipping-company" type="text" placeholder=" " autocomplete="shipping organization" aria-describedby="s-firma-e"><label for="s-firma">Firma (optional)</label></div>
+                    <div class="field-wrapper adr-f adr-f--full"><input class="form-control" id="s-tel" name="shipping-tel" type="tel" placeholder=" " autocomplete="shipping tel" inputmode="tel" aria-describedby="s-tel-h s-tel-e"><label for="s-tel">Telefon (optional)</label><span class="field__hint" id="s-tel-h">Nur für Rückfragen zur Lieferung</span></div>
                   </div>
                   <p class="adr-note">Lieferung an eine Packstation: „Packstation&nbsp;123“ als Straße und Ihre Postnummer als Adresszusatz eingeben.</p>
                   <div class="adr-same"><label class="checkbox-wrapper pay-card__same adr-check"><input class="pay-card__same-in" type="checkbox" id="s-save"><span class="checkbox" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="adr-check__t">Lieferadresse zu meinen bestehenden Lieferadressen hinzufügen</span></label></div>
