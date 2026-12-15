@@ -903,6 +903,25 @@ html[data-review="2"] .chk-rv { display: block; }
 .chk-rv .chk-col__kv dt.sr-only + dd { margin-top: 0; }
 .chk-rv .chk-mail { color: inherit; text-decoration: none; }
 
+/* ── Variante 2, premium pass (15 Dec 2026, user: „plain … junior … premium“): a paper tray, three white tiles lifted by the kit
+   card shadow — depth, not lines; the name leads the address; the status in teal; logos after their names ── */
+.chk-rv .chk-rv__card { gap: var(--space-2); padding: var(--space-2); border: 0; border-radius: calc(var(--radius-lg) + var(--space-2)); background: var(--color-paper); }
+.chk-rv .chk-col, .chk-rv .chk-col + .chk-col { margin-top: 0; padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-card); }
+.chk-rv .chk-name { font-weight: 600; }
+.chk-rv .chk-col__same .badge { color: var(--color-teal-700); }
+.chk-rv .chk-col__same svg { color: var(--color-teal); }
+.chk-rv .chk-col__kv .chk-kv__logo { flex-wrap: wrap; align-items: center; }   /* no room beside the name: the logo moves under it, on the same left edge */
+.chk-rv .chk-col__kv .chk-logo { order: 0; margin: 0; }
+@container (min-width: 30rem) {
+  .chk-rv .chk-rv__card { row-gap: 0; column-gap: var(--space-2); padding: var(--space-2); }
+  .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-6) var(--space-5) var(--space-5); }   /* 1440 px: ~190px of text per tile */
+  .chk-rv .chk-col__kv { padding: var(--space-4) 0 var(--space-6); }
+}
+@container (min-width: 48rem) {
+  .chk-rv .chk-rv__card { padding: var(--space-2); column-gap: var(--space-2); }
+  .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-6); }
+}
+
 /* ── review cards, design review fixes on both variants (15 Dec 2026): labels without colons in regular grey (as the thank-you
    page's „Ihre Angaben“), „Adresse“ only for screen readers — the address takes the whole row — the e-mail as text, the address
    filling the line ── */
