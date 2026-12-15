@@ -922,6 +922,17 @@ html[data-review="2"] .chk-rv { display: block; }
   .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-6); }
 }
 
+/* ── Variante 2, responsive (15 Dec 2026, user: „make it fully responsive“): 30–48rem = two address tiles side by side + the
+   shipping/payment tile full width with its three facts in a row; ≥ 48rem three tiles; < 30rem stacked ── */
+@container (min-width: 30rem) and (max-width: 47.99rem) {
+  .chk-rv .chk-rv__card { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto auto; row-gap: var(--space-2); }
+  .chk-rv .chk-col { row-gap: 0; }
+  .chk-rv .chk-col:nth-child(3) { grid-column: 1 / -1; grid-row: 4; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; grid-template-areas: "h e" "b b"; align-items: center; }
+  .chk-rv .chk-col:nth-child(3) .chk-col__edit { justify-self: end; align-self: center; }
+  .chk-rv .chk-col:nth-child(3) .chk-col__kv { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; column-gap: var(--space-5); align-items: start; padding-bottom: var(--space-1); }
+  .chk-rv .chk-col:nth-child(3) .chk-col__kv dd + dt { margin-top: 0; }
+}
+
 /* ── review cards, design review fixes on both variants (15 Dec 2026): labels without colons in regular grey (as the thank-you
    page's „Ihre Angaben“), „Adresse“ only for screen readers — the address takes the whole row — the e-mail as text, the address
    filling the line ── */
