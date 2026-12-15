@@ -875,6 +875,44 @@ html[data-review="2"] .chk-rv { display: block; }
 @container (min-width: 36rem) { .chk-col__kv { padding-bottom: var(--space-5); } }
 @container (min-width: 48rem) { .chk-col__kv { padding-bottom: var(--space-6); } }
 
+/* ── Variante 2, fewer lines (15 Dec 2026, user: „a lot of borders! it is junior created level“): one frame, no band, no
+   dividers — space and alignment separate the columns ── */
+.chk-rv .chk-rv__card { padding: var(--space-5) var(--space-4); }
+.chk-rv .chk-col + .chk-col { border-top: 0; box-shadow: none; margin-top: var(--space-6); }
+.chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 1rem; line-height: 1.5; }
+.chk-rv .chk-col__edit { min-height: 1.5rem; padding: 0; border: 0; background: none; box-shadow: none; }
+.chk-rv .chk-col__edit::after { content: ""; position: absolute; inset: -0.625rem -0.5rem; }   /* 2.75rem tap area without growing the row */
+.chk-rv .chk-col__edit { position: relative; }
+.chk-rv .chk-col__kv { padding: var(--space-3) 0 0; }
+.chk-rv .chk-col__same .badge { padding: 0; background: none; font-size: 0.875rem; font-weight: 500; color: var(--color-graphite-700); }
+@container (min-width: 30rem) {
+  .chk-rv .chk-rv__card { padding: var(--space-5) var(--space-6); column-gap: var(--space-6); }   /* 1440: ~214px per column, so fewer wraps */
+  .chk-rv .chk-col + .chk-col { margin-top: 0; }
+  .chk-rv .chk-col__kv { padding: var(--space-4) 0 var(--space-5); }
+  .chk-rv .chk-col__edit { justify-self: start; align-self: end; margin: 0; }
+}
+@container (min-width: 48rem) {
+  .chk-rv .chk-rv__card { padding: var(--space-8); column-gap: var(--space-10); }
+  .chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { font-size: 1.125rem; }
+}
+
+/* ── Variante 2, design review fixes (15 Dec 2026): calm labels (no colons, regular grey 14px, as on the thank-you page), the
+   e-mail as text, the address filling the column ── */
+.chk-rv .chk-col__kv dt { font-size: 0.875rem; font-weight: 400; line-height: 1.43; color: var(--color-graphite-700); }
+.chk-rv .chk-col__kv dd { text-wrap: wrap; }
+.chk-rv .chk-col__kv dt.sr-only + dd { margin-top: 0; }
+.chk-rv .chk-mail { color: inherit; text-decoration: none; }
+
+/* ── review cards, design review fixes on both variants (15 Dec 2026): labels without colons in regular grey (as the thank-you
+   page's „Ihre Angaben“), „Adresse“ only for screen readers — the address takes the whole row — the e-mail as text, the address
+   filling the line ── */
+.chk-kv dt { font-weight: 400; color: var(--color-graphite-700); }
+.chk-card .chk-kv dt { font-size: 0.875rem; font-weight: 400; line-height: 1.43; color: var(--color-graphite-700); }
+.chk-kv dt.sr-only + dd { grid-column: 1 / -1; margin-top: 0; }
+.chk-kv dd { text-wrap: wrap; }
+.chk-kv dt, .chk-kv dd { align-self: baseline; }   /* label 14px beside a 16px value: one baseline */
+.chk-mail { color: inherit; text-decoration: none; }
+
 /* prototype switch: no text, the page's top-left corner, above the header (user, 15 Dec 2026) — the label stays for screen readers */
 .chk-vswitch { position: absolute; top: 0.375rem; left: max(0.5rem, env(safe-area-inset-left, 0px)); z-index: 60; display: flex; margin: 0; }
 .chk-vswitch .form-switch { gap: 0; }

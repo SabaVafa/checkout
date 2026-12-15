@@ -979,3 +979,13 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    pay is chosen */
 .pay-list__error { margin: 0 0 var(--space-3); }
 .pay-list__error[hidden] { display: none; }
+
+/* ── review cards, design review fixes on both variants (15 Dec 2026): labels without colons in regular grey (as the thank-you
+   page's „Ihre Angaben“), „Adresse“ only for screen readers — the address takes the whole row — the e-mail as text, the address
+   filling the line ── */
+.chk-kv dt { font-weight: 400; color: var(--color-graphite-700); }
+.chk-card .chk-kv dt { font-size: 0.875rem; font-weight: 400; line-height: 1.43; color: var(--color-graphite-700); }
+.chk-kv dt.sr-only + dd { grid-column: 1 / -1; margin-top: 0; }
+.chk-kv dd { text-wrap: wrap; }
+.chk-kv dt, .chk-kv dd { align-self: baseline; }   /* label 14px beside a 16px value: one baseline */
+.chk-mail { color: inherit; text-decoration: none; }
