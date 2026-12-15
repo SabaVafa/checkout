@@ -951,6 +951,9 @@ html[data-review="2"] .chk-rv { display: block; }
 @container (min-width: 30rem) {
   .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-5); }
   .chk-rv .chk-col__kv { padding-bottom: var(--space-6); }
+  /* title section: the same space above the title (tile padding) and below it to the divider, and divider → content (user: „top/bottom paddings must be consistent“) */
+  .chk-rv .chk-col__h, .chk-rv .chk-col + .chk-col .chk-col__h { padding-bottom: var(--space-5); }
+  .chk-rv .chk-col__kv { padding-top: var(--space-5); }
 }
 @container (min-width: 48rem) {
   .chk-rv .chk-col, .chk-rv .chk-col + .chk-col { padding: var(--space-5); }
