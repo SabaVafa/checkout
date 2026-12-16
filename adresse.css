@@ -99,3 +99,26 @@
   .adr-grid { column-gap: var(--space-3); }
 }
 @media (prefers-reduced-motion: reduce) { .adr-filled, .adr .field__error { animation: none; } }
+
+/* ── Express-Kasse (prototype switch, 16 Dec 2026; html[data-express="1"]): the cart's PayPal pair above the form, so a buyer who
+   decides on PayPal after „Zur Kasse“ skips the form and Zahlungsart (≥ 93 % of PayPal buyers fill in the form today, PostHog
+   30 Nov – 13 Dec 2026). Same buttons as the cart (.ck-paypal: 2.75rem, 1rem / 600, PayPal yellow), side by side, stacked when
+   narrow; then „oder Angaben eingeben“ as the cart's „oder“ divider, 1.5rem each side, and the form follows ── */
+.adr-xp { display: none; }
+html[data-express="1"] .adr-xp { display: block; }
+.adr-xp__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.25rem, 1fr)); gap: var(--space-2); }
+.adr-pp { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 2.75rem; padding: 0 var(--space-2);
+  border: 0; border-radius: var(--radius); background: #FFC439; font: inherit; cursor: pointer; transition: background-color 0.15s; }
+.adr-pp:hover { background: #F0B72A; }
+.adr-pp:active { background: #E8AC1F; }
+.adr-pp:focus-visible { outline: none; background: #F0B72A; }   /* kit: no focus ring on buttons, keyboard focus = the hover look */
+.adr-pp__logo { font-family: Verdana, Arial, sans-serif; font-weight: 800; font-style: italic; font-size: 1rem; letter-spacing: -0.02em; pointer-events: none; }
+.adr-pp__logo .pp1 { color: #003087; }
+.adr-pp__logo .pp2 { color: #009cde; }
+.adr-pp__txt { font-size: 1rem; font-weight: 600; color: var(--color-digital-black); white-space: nowrap; pointer-events: none; }
+.adr-pp__mark { position: relative; font-family: Verdana, Arial, sans-serif; font-weight: 800; font-style: italic; font-size: 1.125rem; line-height: 1; color: #003087; pointer-events: none; }
+.adr-pp__mark::after { content: "P"; position: absolute; left: 0.14em; top: 0.12em; color: #009cde; mix-blend-mode: multiply; }
+.adr-pp.is-busy { cursor: progress; }
+.adr-pp.is-busy .chk-spin { margin-right: 0; color: var(--color-digital-black); }
+.adr-xp__or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+.adr-xp__or::before, .adr-xp__or::after { content: ""; flex: 1; height: 0.0625rem; background: var(--color-graphite-300); }

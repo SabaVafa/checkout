@@ -213,4 +213,15 @@
   document.querySelector('[data-login]').addEventListener('click', function () {
     if (window.chkToast) window.chkToast('Hier öffnet sich die Anmeldung mit E-Mail und Passwort; danach sind Ihre Adressen eingetragen.');
   });
+
+  /* Express-Kasse (prototype switch): in the live shop the PayPal window opens and PayPal returns name, address and e-mail —
+     the buyer skips the form and Zahlungsart and lands on „Prüfen“ with PayPal as the payment. Here a short busy state, then Prüfen */
+  [].forEach.call(document.querySelectorAll('[data-xp]'), function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('is-busy')) return;
+      btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML = '<span class="chk-spin" aria-hidden="true"></span><span class="sr-only">Weiter zu PayPal …</span>';
+      setTimeout(function () { window.chkGo('pruefen', '?zahlung=' + btn.getAttribute('data-xp')); }, 700);
+    });
+  });
 })();

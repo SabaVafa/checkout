@@ -177,7 +177,7 @@
      demo code WILLKOMMEN10 = 10 % — shows the „Gutschein“ row and recalculates Gesamtsumme + USt.; a wrong code removes it ── */
   var ICON_INFO = '<svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none"/></svg>';
   var ICON_X = '<svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
-  var BASE = 3828.89;   /* Gesamtsumme incl. 19 % USt., shipping free */
+  var BASE = 3471.93;   /* Gesamtsumme incl. 19 % USt., shipping free */
   var eur = function (n) { return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
   [].forEach.call(document.querySelectorAll('[data-voucher]'), function (wrap) {
     var toggle = wrap.querySelector('.chk-voucher__toggle');
@@ -341,6 +341,15 @@
   /* the checkout pages link up (step labels, back links, „Bearbeiten“): local files; the publish copies name Prüfen pruefen.html (window.CHK_PAGES) */
   var PAGES = window.CHK_PAGES || { adresse: 'adresse.html', zahlungsart: 'zahlungsart.html', pruefen: 'index.html', bestaetigung: 'bestaetigung.html' };
   window.chkGo = function (step, query) { location.href = PAGES[step] + (query || ''); };   /* same frame: the pages sit side by side in every artifact */
+  /* back from the Express-Kasse on Adresse (?zahlung=paypal | paylater): the payment rows name PayPal instead of the demo's Vorkasse */
+  (function () {
+    var z = null; try { z = new URLSearchParams(location.search).get('zahlung'); } catch (e) {}
+    var name = { paypal: 'PayPal', paylater: 'PayPal Später bezahlen' }[z]; if (!name) return;
+    [].forEach.call(document.querySelectorAll('.chk-kv dt, .chk-col__kv dt'), function (dt) {
+      var dd = dt.nextElementSibling;
+      if (dt.textContent.trim() === 'Zahlungsart' && dd) dd.innerHTML = name + '<span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-paypal"></span></span>';
+    });
+  })();
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-goto]');
     if (g) { e.preventDefault(); var k = g.getAttribute('data-goto'); if (PAGES[k]) window.chkGo(k); else toast(TEXT[k] || ''); return; }

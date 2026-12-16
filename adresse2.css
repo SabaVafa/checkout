@@ -31,3 +31,8 @@ html[data-adr="2"] .adr .adr-card { padding: 0; border: 0; border-radius: 0; bac
   .chk-vswitch ~ .chk-hdr .chk-hdr__logo { margin-left: 3.5rem; }
 }
 @media (min-width: 48rem) and (max-width: 63.9375rem) { .chk-vswitch { top: 1.4375rem; } }
+
+/* two prototype switches (Variante 2 · Express-Kasse, 16 Dec 2026): side by side above the header; < 64rem stacked on the gutter,
+   so the logo keeps its place */
+.chk-vswitch { gap: 0.5rem; }
+@media (max-width: 63.9375rem) { .chk-vswitch:has(> .form-switch + script + .form-switch) { flex-direction: column; gap: 0.25rem; top: 0.25rem; } }

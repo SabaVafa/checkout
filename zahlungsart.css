@@ -1003,3 +1003,9 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   .chk-card .t-full { position: absolute; width: 0.0625rem; height: 0.0625rem; margin: -0.0625rem; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
   .chk-card .t-short { display: inline; }
 }
+
+/* ── Voucher like the cart (Cross-sell 74ffc59 / b2e3567, 2026-12-16): „Einlösen“ sits INSIDE the code field — one 2.775rem control,
+   the button 0.25rem inside the field's right edge with the kit button radius; the field's text stops before it ── */
+.chk-voucher__row { position: relative; display: block; }
+.chk-voucher__field input { padding-right: 7rem; }
+.chk-voucher__apply { position: absolute; top: 0.25rem; right: 0.25rem; bottom: 0.25rem; height: auto; padding: 0 var(--space-4); border: 0; border-radius: var(--radius); }
