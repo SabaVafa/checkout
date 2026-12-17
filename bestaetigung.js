@@ -14,9 +14,9 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
   var h1 = $('.ok-hero__h');
   if (h1) h1.focus({ preventScroll: true });
 
-  /* the order date in the hero line */
-  var today = $('[data-today]');
-  if (today) today.textContent = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  /* the order date in the ticket and in „So geht es weiter“ */
+  var today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  [].forEach.call(document.querySelectorAll('[data-today]'), function (d) { d.textContent = today; });
 
   /* the left pane sticks right under the shop header at its CURRENT height: scrolling down, the kit header folds to its logo
      row (trust bar and category menu slide away) — --ok-hdr follows the visible bottom of its fixed rows (user: „scrolling down,
@@ -78,6 +78,17 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
     $('[data-pay-paid]').hidden = false;
     $('[data-paid-with]').textContent = paid;
     [].forEach.call(document.querySelectorAll('[data-pay-label]'), function (d) { d.textContent = paid; });   /* the left pane and the phone copy */
+    /* „So geht es weiter“ as the payment mail (02): Bestellung done, Zahlung current, Produktion next */
+    var SR = { done: ', erledigt', now: ', erledigt – aktueller Stand', next: ', als Nächstes', later: '' };
+    ['done', 'now', 'next', 'later', 'later'].forEach(function (st, i) {
+      var li = document.querySelectorAll('.ok-track__step')[i];
+      if (!li) return;
+      li.setAttribute('data-state', st);
+      if (st === 'now') li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('[data-track-sr]').textContent = SR[st];
+    });
+    var nowOpen = $('[data-now-open]'), nowPaid = $('[data-now-paid]');
+    if (nowOpen && nowPaid) { nowOpen.hidden = true; nowPaid.hidden = false; }
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.

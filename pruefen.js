@@ -269,21 +269,52 @@
     setTimeout(function () { if (a.parentNode) a.remove(); }, 5000);
   }
   /* ── order button (Shopify): the first click shows a spinner and „Wird verarbeitet …“ and blocks a second order; in the
-     prototype it returns after 1.6 s with the demo note ── */
+     prototype it returns after 1.6 s with the demo note. With PayPal (?zahlung=paypal | paylater) it waits for PayPal
+     („PayPal wird geladen …“) and the confirmation names it ── */
+  var q = new URLSearchParams(location.search);
+  var payPal = { paypal: 'PayPal', paylater: 'PayPal Später bezahlen' }[q.get('zahlung')] || '';
+  /* audit R2: PayPal's script does not answer (blocked, ad blocker, outage). Live, the buyer waits behind a spinner for ever;
+     here after 4 s a kit warning says nothing was paid and offers „Erneut versuchen“ (works the second time) or another
+     method. Demo switch in the corner (?paypal=fehler): it also makes PayPal the payment */
+  var ppFail = !!payPal && q.get('paypal') === 'fehler';
+  var ppSw = document.getElementById('chk-ppfail-sw'), ppBox = document.getElementById('chk-ppfail');
+  if (ppSw) {
+    ppSw.checked = ppFail;
+    ppSw.addEventListener('change', function () {
+      if (ppSw.checked) { if (!payPal) q.set('zahlung', 'paypal'); q.set('paypal', 'fehler'); } else q.delete('paypal');
+      location.replace(location.pathname + '?' + q.toString());
+    });
+  }
   function busy(btn) {
     if (btn.classList.contains('is-busy')) return;
-    var label = btn.innerHTML;
+    var label = btn.innerHTML, fail = ppFail;
+    if (ppBox) ppBox.hidden = true;
     btn.classList.add('is-busy');
     btn.setAttribute('aria-disabled', 'true');
     btn.setAttribute('aria-busy', 'true');
-    btn.innerHTML = '<span class="chk-spin" aria-hidden="true"></span><span>Wird verarbeitet …</span>';
+    btn.innerHTML = '<span class="chk-spin" aria-hidden="true"></span><span>' + (payPal ? 'PayPal wird geladen …' : 'Wird verarbeitet …') + '</span>';
     setTimeout(function () {
       btn.innerHTML = label;
       btn.classList.remove('is-busy');
       btn.removeAttribute('aria-disabled');
       btn.removeAttribute('aria-busy');
-      window.chkGo('bestaetigung');   /* the order went through: the confirmation */
-    }, 1600);
+      if (fail && ppBox) {
+        ppFail = false;   /* the retry goes through */
+        ppBox.hidden = false;
+        ppBox.focus({ preventScroll: true });
+        ppBox.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        return;
+      }
+      window.chkGo('bestaetigung', payPal ? '?zahlung=' + encodeURIComponent(payPal) : '');   /* the order went through: the confirmation */
+    }, fail ? 4000 : 1600);
+  }
+  if (ppBox) {
+    ppBox.querySelector('[data-pp-retry]').addEventListener('click', function () {
+      var o = document.querySelector('.chk-order');
+      if (!o || !o.offsetParent) o = document.querySelector('.chk-bar .kaufleiste__cta');   /* phones: the bar's button */
+      busy(o);
+    });
+    ppBox.querySelector('[data-pp-other]').addEventListener('click', function () { window.chkGo('zahlungsart'); });
   }
 
   /* ── legal texts in an overlay (Shopify policy modal, kit modal): the checkout stays open. On the shop (same domain) the

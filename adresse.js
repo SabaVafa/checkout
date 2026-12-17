@@ -142,6 +142,43 @@
     });
   });
 
+  /* delivery countries with their own Metzler shop (audit S13, user 2026-12-17): this shop does not deliver there, so a note
+     under Land names the country's shop (wording from the live country dialog) and offers it or another country. Only the
+     country the parcel goes to counts (audit R11): the billing Land while „Lieferadresse entspricht …“ is ticked, else the
+     delivery Land — a Swiss billing address with delivery to Germany passes */
+  var SHOPS = {
+    CH: { nach: 'in die Schweiz', fuer: 'Für die Schweiz', text: 'Dort kaufen Sie in CHF, zahlen mit TWINT und erhalten Ihre Ware verzollt – ohne Überraschung an der Grenze.', url: 'https://metzlergmbh.ch', go: 'Zum Schweizer Shop' },
+    Frankreich: { nach: 'nach Frankreich', fuer: 'Für Frankreich', text: 'Dort kaufen Sie in Euro, mit passenden Zahlarten und Lieferung nach Frankreich.', url: 'https://metzler.fr', go: 'Zum französischen Shop' },
+    Italien: { nach: 'nach Italien', fuer: 'Für Italien', text: 'Dort kaufen Sie in Euro, mit passenden Zahlarten und Lieferung nach Italien.', url: 'https://metzler.it', go: 'Zum italienischen Shop' },
+    Luxemburg: { nach: 'nach Luxemburg', fuer: 'Für Luxemburg', text: 'Dort kaufen Sie auf Deutsch oder Französisch, mit passenden Zahlarten und Lieferung nach Luxemburg.', url: 'https://metzlergmbh.lu', go: 'Zum luxemburgischen Shop' }
+  };
+  var same = $('adr-same');
+  function shipLand() { return same.checked ? $('b-land') : $('s-land'); }
+  function landNotes() {
+    ['b', 's'].forEach(function (p) {
+      var land = $(p + '-land'), note = $(p + '-land-note'), shop = SHOPS[land.value];
+      var show = !!shop && (p === 'b') === same.checked;
+      if (show) {
+        note.querySelector('[data-land-t]').textContent = 'In diesem Shop liefern wir nicht ' + shop.nach;
+        note.querySelector('[data-land-x]').textContent = shop.fuer + ' haben wir einen eigenen Shop. ' + shop.text;
+        var go = note.querySelector('[data-land-go]');
+        go.href = shop.url; go.textContent = shop.go;
+        land.setAttribute('aria-describedby', p + '-land-e ' + note.id);
+      } else land.setAttribute('aria-describedby', p + '-land-e');
+      if (show === note.hidden) slide(note, show);
+    });
+  }
+  ['b', 's'].forEach(function (p) {
+    $(p + '-land').addEventListener('change', landNotes);
+    $(p + '-land-note').querySelector('[data-land-other]').addEventListener('click', function () {
+      var land = $(p + '-land');
+      land.focus();
+      try { land.showPicker(); } catch (e) {}   /* opens the list where the browser allows it; else the focus is enough */
+    });
+  });
+  same.addEventListener('change', landNotes);
+  landNotes();
+
   /* e-mail typo help: a domain one or two letters off a common one */
   var DOMAINS = ['gmail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'yahoo.de', 'yahoo.com', 'outlook.de', 'outlook.com', 'hotmail.de', 'hotmail.com', 'icloud.com', 'freenet.de', 'posteo.de', 'aol.com', 'online.de'];
   function dist(a, b) {
@@ -206,6 +243,8 @@
     /* every open field shows its own mark; the first one with a problem gets the focus (zahlungsart.js · chkFirstError) */
     var bad = fields.filter(function (el) { return shown(el) && !mark(el); });
     if (bad.length) { window.chkFirstError(bad[0]); return; }
+    var sl = shipLand();
+    if (SHOPS[sl.value]) { window.chkFirstError(sl, $(sl.id + '-note')); return; }   /* no delivery there: back to the note */
     window.chkGo('zahlungsart');
   });
 

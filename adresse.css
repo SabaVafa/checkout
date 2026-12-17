@@ -122,3 +122,11 @@ html[data-express="1"] .adr-xp { display: block; }
 .adr-pp.is-busy .chk-spin { margin-right: 0; color: var(--color-digital-black); }
 .adr-xp__or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .adr-xp__or::before, .adr-xp__or::after { content: ""; flex: 1; height: 0.0625rem; background: var(--color-graphite-300); }
+
+/* ── Delivery country with its own shop (audit S13): the note under Land — the country's shop or another country ── */
+.adr-land .alert__body { min-width: 0; }
+.adr-land__act { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
+.adr-land__act .btn { height: auto; min-height: 2.625rem; white-space: normal; text-wrap: balance; }   /* long shop names wrap inside the button, never past the card */
+@media (max-width: 29.9375rem) {
+  .adr-land__act { flex-direction: column; align-items: stretch; }   /* phones: both choices full width, the shop first */
+}

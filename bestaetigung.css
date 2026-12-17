@@ -171,6 +171,31 @@
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --ok-pane: 20rem; --ok-gap: 2rem; } }
 @media (min-width: 64rem) and (max-height: 50rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + card taller than the window: the card scrolls with the page (never cut off) */
 @media (max-width: 63.9375rem) { .chk-grid > .ok-side { display: none; } }
+/* „So geht es weiter“ (audit S16, S15 — user 2026-12-17): the order mails' progress bar („grab the consistent progress bar from
+   the email project“): five 38px circles joined by 2px lines, labels 12px bold under them. done = teal + tick; now = teal + tick
+   + halo (3px card ground, 5px teal 30 %); next = white, light-teal ring and icon; later = white, grey ring and icon. Line after
+   a done step teal, after the current one pale teal, else grey. One line on the step in progress under it (the status-link +
+   hotline row was removed, user: „remove this“) */
+.ok > .ok-next { margin-top: var(--space-6); }
+.ok-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0.3125rem 0 0; list-style: none; }   /* top: room for the halo */
+.ok-track__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; }
+.ok-track__step::after { content: ""; position: absolute; top: calc(1.1875rem - 0.0625rem); left: calc(50% + 1.1875rem + 0.25rem); right: calc(-50% + 1.1875rem + 0.25rem); height: 0.125rem; background: var(--color-graphite-200); }   /* the line to the next circle */
+.ok-track__step:last-child::after { display: none; }
+.ok-track__step[data-state="done"]::after { background: var(--color-teal); }
+.ok-track__step[data-state="now"]::after { background: color-mix(in srgb, var(--color-teal) 13%, var(--color-white)); }
+.ok-track__dot { display: grid; place-items: center; width: 2.375rem; height: 2.375rem; box-sizing: border-box; border: 0.125rem solid var(--color-graphite-200); border-radius: 50%; background: var(--color-white); color: var(--color-graphite-300); }
+.ok-track__dot > span { display: none; line-height: 0; }
+.ok-track__dot svg { width: 1.125rem; height: 1.125rem; }
+.ok-track__step[data-state="next"] .ok-track__icon, .ok-track__step[data-state="later"] .ok-track__icon,
+.ok-track__step[data-state="done"] .ok-track__tick, .ok-track__step[data-state="now"] .ok-track__tick { display: block; }
+.ok-track__step[data-state="done"] .ok-track__dot, .ok-track__step[data-state="now"] .ok-track__dot { border-color: var(--color-teal); background: var(--color-teal); color: var(--color-white); }
+.ok-track__step[data-state="now"] .ok-track__dot { box-shadow: 0 0 0 0.1875rem var(--color-paper), 0 0 0 0.3125rem color-mix(in srgb, var(--color-teal) 30%, transparent); }
+.ok-track__step[data-state="next"] .ok-track__dot { border-color: color-mix(in srgb, var(--color-teal) 33%, var(--color-white)); color: color-mix(in srgb, var(--color-teal) 57%, var(--color-white)); }
+.ok-track__t { font-size: 0.75rem; font-weight: 700; line-height: 1.3; color: var(--color-graphite-600); white-space: nowrap; }
+.ok-track__step[data-state="done"] .ok-track__t, .ok-track__step[data-state="now"] .ok-track__t { color: var(--color-teal); }
+.ok-track__step[data-state="next"] .ok-track__t { color: color-mix(in srgb, var(--color-teal) 80%, var(--color-white)); }   /* the mails' light teal, darkened to 4.5:1 for 12px text */
+.ok-next__now { margin: var(--space-5) 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+.ok-next__now b { color: var(--color-digital-black); }
 /* the order: Prüfen's list (items.css) one card step under the transfer, the totals closing the card on paper like its head.
    One card system on this page (user: „just the top section … borderless … audit“): every card a 1px frame and the 8px kit
    radius; neutral cards graphite-200 (thank-you = the kit Kurzantwort on-paper variant: white, paper tiles; the details card;
