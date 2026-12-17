@@ -913,22 +913,25 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 .pay-opt--fixed .pay-opt__sub { font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .pay-opt--fixed .pay-opt__end { grid-column: 2; }
 
-/* ── Actions: back left, the step's button right (desktop); phones carry „Weiter …“ in the sticky bar ── */
+/* ── Actions: back left, the step's button right. Adresse and Zahlungsart keep this row on every width — no sticky bar below
+   64rem (user, 17 Dec 2026: „on mobile, i don't want the cta on the payment and address page to be sticky at the bottom“);
+   the last step (Prüfen, Karte abgelehnt: no .pay-next) keeps its Kaufleiste ── */
 .pay-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-10); }
 .pay-actions .pay-back { position: static; display: inline-flex; align-items: center; gap: var(--space-1); min-height: 2.75rem; margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: none; }   /* the step-3 back link, on every width */
 .pay-actions .pay-back svg { width: 1.25rem; height: 1.25rem; margin-left: -0.4375rem; }
 .pay-actions .pay-back:hover, .pay-actions .pay-back:focus-visible { outline: none; color: var(--color-teal-600); text-decoration: underline; text-underline-offset: 0.2em; }
 .pay-next { flex: none; }
 @media (max-width: 63.9375rem) {
-  .pay-next { display: none; }   /* the Kaufleiste button is the one button below 64rem */
-  .pay-actions { justify-content: flex-start; }
+  html:has(.pay-next) [data-variant] .chk-bar.kaufleiste { display: none !important; }   /* the button sits in the page instead */
 }
 
 /* ── Phones / narrow columns ── */
 @media (max-width: 47.9375rem) {
   .pay-sec { margin-top: 1.75rem; }
   .pay-sec__h { font-size: 1rem; }
-  .pay-actions { margin-top: 1.75rem; }
+  .pay-actions { flex-direction: column-reverse; align-items: stretch; gap: var(--space-2); margin-top: 1.75rem; }   /* the button full width, the back link centred under it */
+  .pay-actions .pay-back { align-self: center; }
+  .pay-next { width: 100%; height: auto; min-height: 3.125rem; white-space: normal; text-wrap: balance; }
 }
 @container (max-width: 29.99rem) {
   .pay-opt { min-height: 3.5rem; padding: var(--space-3) var(--space-4); }
