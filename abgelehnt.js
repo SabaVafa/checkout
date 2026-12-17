@@ -9,6 +9,9 @@
       paidLabel = document.querySelector('[data-paid-label]'), paidLogo = document.querySelector('[data-paid-logo]');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var declined = false;
+  /* „Hilfe zur Zahlung“ in the alert: not connected yet (user, 17 Dec 2026) — the link stays put */
+  var help = dec.querySelector('[data-help-pay]');
+  if (help) help.addEventListener('click', function (e) { e.preventDefault(); });
 
   /* the review row „Zahlungsart“ follows the choice (a new card shows its detected brand) */
   function mirror() {

@@ -6,7 +6,10 @@
 .dec.is-new { animation: chk-in 0.32s cubic-bezier(0.2, 0, 0, 1); }
 .dec__alert { margin-bottom: var(--space-8); scroll-margin-top: var(--space-4); }
 .dec__alert:focus { outline: none; }
-.dec__alert .alert__title { font-size: 1.125rem; }
+/* user's reference (17 Dec 2026): title and „Hilfe zur Zahlung“ in black, title 16px — the red stays in the frame, tint and icon */
+.dec__alert .alert__title { font-size: 1rem; color: var(--color-digital-black); }
+.dec__alert .alert__link { color: var(--color-digital-black); }
+.dec__alert .alert__link:hover, .dec__alert .alert__link:focus-visible { color: var(--color-graphite-700); }
 .dec__h { margin-bottom: var(--space-3); }
 /* the tip under „Erneut mit Visa •••• 1111“: under the name, the full rest of the row */
 .pay-opt .dec-tip { grid-column: 2 / -1; margin-top: var(--space-1); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
