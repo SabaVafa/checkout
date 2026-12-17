@@ -28,3 +28,22 @@
 .chk-sum .nx-csum__row--sub, .chk-sum .chk-sum__ship, .chk-bar .nx-csum__row--sub, .chk-bar .chk-sum__ship { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-graphite-600); font-variant-numeric: tabular-nums; }
 .chk-sum__ship .nx-link { color: var(--color-teal); }
 .chk-sum__carrier { color: var(--color-graphite-600); }
+
+/* list scrollbar = the side cart's (Cross-sell, 17 Dec 2026, user: „professional and unique“): no system arrows or grey slab — a 4px
+   graphite pill on a 1px rail, 10px clear of the head and the price section; darker while the pointer is over the list, a 6px teal
+   grip when hovered or dragged. Mouse only (touch keeps its overlay bar); Firefox: the thin bar in the same colours */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .chk-side .ck-drawer__list::-webkit-scrollbar { width: 12px; }
+  .chk-side .ck-drawer__list::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  .chk-side .ck-drawer__list::-webkit-scrollbar-corner { background: transparent; }
+  .chk-side .ck-drawer__list::-webkit-scrollbar-track { margin-block: 10px;
+    background: linear-gradient(90deg, transparent 5.5px, var(--color-graphite-300) 5.5px 6.5px, transparent 6.5px); }
+  .chk-side .ck-drawer__list::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 999px;
+    background-clip: padding-box; background-color: var(--color-graphite-500); }
+  .chk-side .ck-drawer__list:hover::-webkit-scrollbar-thumb { background-color: var(--color-graphite-600); }
+  .chk-side .ck-drawer__list::-webkit-scrollbar-thumb:hover,
+  .chk-side .ck-drawer__list::-webkit-scrollbar-thumb:active { border-width: 3px; background-color: var(--color-teal); }
+  @supports not selector(::-webkit-scrollbar) {
+    .chk-side .ck-drawer__list { scrollbar-width: thin; scrollbar-color: var(--color-graphite-500) transparent; }
+  }
+}
