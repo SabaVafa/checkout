@@ -1022,18 +1022,21 @@ html[data-review="2"] .chk-rv { display: block; }
    looking — a compact kit warning line above it (no box at the top of the page, no brand colour on the warning tint), the
    button reads „Erneut mit PayPal versuchen“, a text link „Andere Zahlungsart wählen“ under it. Side panel and phone bar
    alike (added by pruefen.js). The demo switch sits under the Variante-2 switch (stacked below 64rem, as on Adresse) ── */
-/* spacing (user 2026-12-18: „adjust the paddings“): the warning takes the button's place under the AGB note (16px), the
-   button follows 12px under it, the link 4px under the button; the next box closes up to the link's text (its 44px tap
-   area already adds air) */
+/* spacing (user 2026-12-18: „adjust the paddings“, 2nd pass): one group, tight inside, air around it — the two compact
+   notes stack 8px apart (same padding and 30px tile, so they read as one list of what to know before buying), the button
+   12px under the last note, the link's 44px tap area straight under the button (its text ≈13px below), the trust box 4px
+   under the tap area (≈19px from the text, near the normal button → trust box 20px). Bar: the same note → button → link */
 .chk-sum .chk-ppnote { margin: var(--space-4) 0 0; }
+.chk-sum .chk-terms + .chk-ppnote { margin-top: var(--space-2); }
 .chk-ppnote + .chk-order { margin-top: var(--space-3); }
-.chk-pplink + .chk-perks { margin-top: var(--space-2); }
-.chk-pplink { display: block; width: 100%; min-height: 2.75rem; margin-top: var(--space-1); padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-align: center; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.chk-pplink + .chk-perks { margin-top: var(--space-1); }
+.chk-pplink { display: block; width: 100%; min-height: 2.75rem; margin-top: 0; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-align: center; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .chk-pplink:hover, .chk-pplink:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
 /* phone and tablet bar: the line above the button row and the link under it, on the bar's inset */
 .chk-bar > .chk-ppnote { margin: var(--space-3) var(--kaufleiste-inset, 1.25rem) 0; }
 .chk-bar > .chk-ppnote + .kaufleiste__inner { padding-top: var(--space-3); }   /* 12px warning → button, as in the side panel */
-.chk-bar > .chk-pplink { width: max-content; max-width: calc(100% - 2 * var(--kaufleiste-inset, 1.25rem)); margin: calc(-1 * var(--space-2)) auto 0; padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0rem)); }   /* a button never stretches to a block's width: centred by its margins */
+.chk-bar:has(> .chk-pplink) .kaufleiste__inner { padding-bottom: 0; }   /* the link under the button carries the bar's bottom air and the safe area */
+.chk-bar > .chk-pplink { width: max-content; max-width: calc(100% - 2 * var(--kaufleiste-inset, 1.25rem)); margin: 0 auto calc(var(--space-1) + env(safe-area-inset-bottom, 0rem)); }   /* a button never stretches to a block's width: centred by its margins; text centred in its 44px, as in the side panel */
 @media (min-width: 48rem) {
   .chk-bar > .chk-ppnote { max-width: 39rem; }
   .chk-bar > .chk-pplink { margin-left: var(--kaufleiste-inset, 1.25rem); margin-right: 0; }   /* tablets: the bar's content sits on a left 39rem column */
