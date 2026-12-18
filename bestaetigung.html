@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="zahlungsart.css?v=70">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=8">
-  <link rel="stylesheet" href="bestaetigung.css?v=65">
+  <link rel="stylesheet" href="bestaetigung.css?v=66">
   <link rel="stylesheet" href="items.css?v=13">
   <link rel="stylesheet" href="touch.css?v=5">
 </head>
@@ -39,6 +39,22 @@
             </section>
           </div>
           <div class="chk-main ok">
+            <div class="chk-vswitch ok-vswitch" title="Demo: angemeldet">
+              <div class="form-switch"><input class="form-switch-input" type="checkbox" role="switch" id="ok-konto-sw"><label class="form-switch-label sr-only" for="ok-konto-sw">Demo: angemeldet</label></div>
+              <script>
+                (function () {
+                  var sw = document.getElementById('ok-konto-sw'), m = document.querySelector('[data-member]'), on = false;
+                  function set(v) { if (m) m.hidden = !v; try { sessionStorage.setItem('chk-konto', v ? '1' : '0'); } catch (e) {} }
+                  try {
+                    var q = new URLSearchParams(location.search).get('konto');
+                    on = q ? q === '1' : sessionStorage.getItem('chk-konto') === '1';
+                  } catch (e) {}
+                  sw.checked = on; set(on);
+                  var w = sw.closest('.chk-vswitch'); if (w && w.parentNode !== document.body) document.body.insertBefore(w, document.body.firstChild);   /* corner of the page */
+                  sw.addEventListener('change', function () { set(sw.checked); });
+                })();
+              </script>
+            </div>
             <section class="ok-card ok-card--accent ok-pay" aria-labelledby="ok-pay-h" data-pay-vorkasse>
               <div class="ok-pay__hd"><h2 class="ok-pay__h" id="ok-pay-h">Jetzt <span class="ok-nowrap">3.471,93&nbsp;€</span> überweisen</h2><p class="ok-pay__sub">innerhalb von 10&nbsp;Tagen · Versand nach Zahlungseingang · Bankdaten auch per E&#8209;Mail</p></div>
               <div class="ok-pay__grid">
@@ -161,6 +177,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=50"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=32"></script>
+  <script src="bestaetigung.js?v=33"></script>
 </body>
 </html>

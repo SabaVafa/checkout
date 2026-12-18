@@ -44,7 +44,7 @@ paths. Use the source pages listed in the table.
 
 ## Prototype-only parts (not to build)
 
-- **Corner switches** (top left on Adresse and Prüfen) compare design variants and demo states. The choice stays for the
+- **Corner switches** (top left on Adresse, Prüfen and Bestätigung) compare design variants and demo states. The choice stays for the
   visit (sessionStorage) and can be set from the URL:
 
   | Page | Switch | URL |
@@ -53,6 +53,7 @@ paths. Use the source pages listed in the table.
   | Adresse | Express-Kasse: PayPal above the form | `?express=1` / `?express=0` |
   | Prüfen | Variante 2: details in one row | `?ansicht=reihe` / `?ansicht=karten` |
   | Prüfen | Demo: PayPal does not load | `?zahlung=paypal&paypal=fehler` |
+  | Bestätigung | Demo: logged in („Bestellstatus ansehen“ shown) | `?konto=1` / `?konto=0` |
 
 - **Other demo states**
 
@@ -61,7 +62,6 @@ paths. Use the source pages listed in the table.
   | `index.html?zahlung=paypal` or `?zahlung=paylater` | Prüfen with PayPal as the payment method |
   | `abgelehnt.html#abgelehnt` | the declined-card state at once (otherwise the first order click declines) |
   | `bestaetigung.html?zahlung=PayPal` (any method name) | paid order instead of the Vorkasse transfer |
-  | `bestaetigung.html?konto=1` | logged-in customer |
 
 - **Toasts** („Prototyp“ notes) stand in for things the shop does: login, opening PayPal, sending forms.
 - **Demo data:** order number 2026-104817, the cart of six items, the PLZ → Ort list in `adresse.js`, and the bank

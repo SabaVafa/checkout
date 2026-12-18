@@ -166,10 +166,9 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
     });
   });
 
-  /* „Bestellstatus ansehen“ only for logged-in customers: the link to the account's orders (?konto=1 in the prototype). Guests
-     get no account offer on this page (user 2026-12-18: login / sign-up here is not feasible) */
-  var member = $('[data-member]');
-  if (member && new URLSearchParams(location.search).get('konto')) member.hidden = false;
+  /* „Bestellstatus ansehen“ only for logged-in customers: the link to the account's orders. Guests get no account offer on
+     this page (user 2026-12-18: login / sign-up here is not feasible). In the prototype the corner switch „Demo: angemeldet“
+     (inline script in the page, before the first paint) shows or hides it */
 
   /* print (blocked in some previews: then a note) */
   [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {   /* the thank-you card */

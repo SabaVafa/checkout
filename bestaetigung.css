@@ -117,6 +117,11 @@
 .ok-info__row + .ok-info__row { border-top: 0.0625rem solid var(--color-graphite-100); }
 .ok-info__row dt { font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .ok-info__row dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); overflow-wrap: anywhere; }
+/* prototype switch „Demo: angemeldet“ — the corner switch of Adresse / Prüfen (no text, label for screen readers). This page has
+   the kit shop header (fixed, z-index 1000) with its teal trust bar at the top: the switch sits above it on a white pill so the
+   teal „on“ state stays visible */
+.chk-vswitch { position: absolute; top: 0.25rem; left: max(0.5rem, env(safe-area-inset-left, 0px)); z-index: 1001; display: flex; margin: 0; padding: 0.125rem 0.25rem; border-radius: 62.4375rem; background: var(--color-white); }
+.chk-vswitch .form-switch { gap: 0; }
 /* the thank-you card: hidden parts (the account link for guests) stay out */
 .ok-thanks [hidden] { display: none !important; }
 .ok-print, .ok-qr-more { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
