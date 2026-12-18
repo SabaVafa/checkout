@@ -123,10 +123,19 @@ html[data-express="1"] .adr-xp { display: block; }
 .adr-xp__or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .adr-xp__or::before, .adr-xp__or::after { content: ""; flex: 1; height: 0.0625rem; background: var(--color-graphite-300); }
 
-/* ── Delivery country with its own shop (audit S13): the note under Land — the country's shop or another country ── */
-.adr-land .alert__body { min-width: 0; }
-.adr-land__act { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
-.adr-land__act .btn { height: auto; min-height: 2.625rem; white-space: normal; text-wrap: balance; }   /* long shop names wrap inside the button, never past the card */
+/* ── Delivery country with its own shop (audit S13): the note under Land — the country's shop or another country.
+   Design review 2026-12-18: a note in a form card, not a second checkout bar. One filled button (the shop, the only way to
+   buy there) at body-sm size, the other way as the alert's own text action; icon tile sits on the title line, not in the
+   middle of the block. Colour (user 2026-12-18: „the green brand color on blue doesn't look nice“ → option A): no info
+   variant — the kit's base .alert is teal (tint, border, icon tile, title), so the teal shop button and the teal text action
+   sit on matching ground (bends the kit's „always a variant class“ rule; icon, body, --flat and role stay) ── */
+.adr-land { align-items: flex-start; }
+.adr-land .alert__body { min-width: 0; padding-top: calc((2.5rem - 1.35rem) / 2); }   /* title line centred on the 2.5rem tile */
+.adr-land__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-3); }
+.adr-land__act .btn { height: auto; min-height: 2.75rem; padding: var(--space-2) var(--space-4); font-size: 0.875rem; white-space: normal; text-wrap: balance; }   /* 44px target; long shop names wrap inside the button */
+.adr-land__other { min-height: 2.75rem; padding: 0; border: 0; background: none; font-family: inherit; font-size: 0.875rem; line-height: 1.2; text-align: center; cursor: pointer; transition: text-decoration-thickness 0.15s; }   /* colour, weight, underline: kit .alert__link */
+.adr-land__other:hover, .adr-land__other:focus-visible { outline: none; text-decoration-thickness: 0.125rem; }   /* kit link hover look, keyboard focus the same, no ring */
 @media (max-width: 29.9375rem) {
-  .adr-land__act { flex-direction: column; align-items: stretch; }   /* phones: both choices full width, the shop first */
+  .adr-land__act { flex-direction: column; align-items: stretch; gap: var(--space-1); }   /* phones: the shop full width, the other country centred under it */
+  .adr-land__other { align-self: center; }
 }
