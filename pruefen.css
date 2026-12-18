@@ -1022,12 +1022,18 @@ html[data-review="2"] .chk-rv { display: block; }
    looking — a compact kit warning line above it (no box at the top of the page, no brand colour on the warning tint), the
    button reads „Erneut mit PayPal versuchen“, a text link „Andere Zahlungsart wählen“ under it. Side panel and phone bar
    alike (added by pruefen.js). The demo switch sits under the Variante-2 switch (stacked below 64rem, as on Adresse) ── */
-.chk-ppnote { margin-bottom: var(--space-3); }
+/* spacing (user 2026-12-18: „adjust the paddings“): the warning takes the button's place under the AGB note (16px), the
+   button follows 12px under it, the link 4px under the button; the next box closes up to the link's text (its 44px tap
+   area already adds air) */
+.chk-sum .chk-ppnote { margin: var(--space-4) 0 0; }
+.chk-ppnote + .chk-order { margin-top: var(--space-3); }
+.chk-pplink + .chk-perks { margin-top: var(--space-2); }
 .chk-pplink { display: block; width: 100%; min-height: 2.75rem; margin-top: var(--space-1); padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-align: center; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .chk-pplink:hover, .chk-pplink:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
 /* phone and tablet bar: the line above the button row and the link under it, on the bar's inset */
 .chk-bar > .chk-ppnote { margin: var(--space-3) var(--kaufleiste-inset, 1.25rem) 0; }
-.chk-bar > .chk-pplink { width: max-content; max-width: calc(100% - 2 * var(--kaufleiste-inset, 1.25rem)); margin: calc(-1 * var(--space-3)) auto 0; padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0rem)); }   /* a button never stretches to a block's width: centred by its margins */
+.chk-bar > .chk-ppnote + .kaufleiste__inner { padding-top: var(--space-3); }   /* 12px warning → button, as in the side panel */
+.chk-bar > .chk-pplink { width: max-content; max-width: calc(100% - 2 * var(--kaufleiste-inset, 1.25rem)); margin: calc(-1 * var(--space-2)) auto 0; padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0rem)); }   /* a button never stretches to a block's width: centred by its margins */
 @media (min-width: 48rem) {
   .chk-bar > .chk-ppnote { max-width: 39rem; }
   .chk-bar > .chk-pplink { margin-left: var(--kaufleiste-inset, 1.25rem); margin-right: 0; }   /* tablets: the bar's content sits on a left 39rem column */
