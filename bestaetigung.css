@@ -127,11 +127,29 @@
 .ok-auth::backdrop { background: rgba(0, 0, 0, 0.45); }   /* the kit modal overlay */
 .ok-auth .modal-title { margin: 0; font-size: 1.25rem; }
 .ok-auth .modal-body { padding-top: var(--space-4); }
+/* both tabs share one grid cell, so the pop-up is as tall as the taller tab on either tab: switching „Konto anlegen“ ↔ „Anmelden“
+   never changes its height — it is centred, so a height change made it jump (user 2026-12-18). The inactive tab keeps its box
+   but is invisible (no focus, not read out) */
+.ok-auth .modal-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ok-auth .ok-auth__panel { grid-row: 3; grid-column: 1; }
+.ok-auth .ok-auth__panel[hidden] { display: flex !important; visibility: hidden; }
+.ok-auth__intro { margin: 0 0 var(--space-4); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }   /* why the account: the button says „Bestellstatus ansehen“ */
 .ok-auth__tabs { margin: 0 0 var(--space-5); }
 .ok-auth__tabs .tabs__tab { flex: 1 1 0; padding-inline: var(--space-2); }
 .ok-auth__tabs .tabs__tab:focus-visible { outline: none; color: var(--color-teal); border-bottom-color: var(--color-teal); }
+/* the switch (bestaetigung.js): one ink (on the tab bar's 2px line, as tall as the kit's 3px underline) glides to the chosen
+   tab, the text colour turns with it — 0.28s, the standard curve; the old panel fades out over the new one's place, still
+   visible but out of reach (inert, no clicks) */
+.ok-auth__tabs { position: relative; }
+.ok-auth__ink { position: absolute; left: 0; bottom: -0.125rem; width: 0; height: 0.1875rem; background: var(--color-teal); pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+.ok-auth__tabs.has-ink .tabs__tab { transition: color 0.28s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s; }
+.ok-auth__tabs.has-ink .tabs__tab--active, .ok-auth__tabs.has-ink .tabs__tab--active:focus-visible { border-bottom-color: transparent; }   /* the ink is the line */
+.ok-auth__tabs.is-still .ok-auth__ink, .ok-auth__tabs.is-still .tabs__tab { transition: none; }   /* on open and on a resize: in place at once */
+.ok-auth .ok-auth__panel.is-leaving[hidden] { visibility: visible; pointer-events: none; }
+.ok-auth .ok-auth__panel[hidden]:not(.is-leaving) * { transition: none; }   /* the kit label's „transition: all“ kept the old labels visible 0.15s after their panel hid */
 .ok-auth .modal-form > p { font-size: 0.875rem; }
-.ok-auth__login { margin-top: calc(-1 * var(--space-2)) !important; color: var(--color-graphite-700); }
+.ok-auth__login { margin-top: 0 !important; color: var(--color-graphite-700); }   /* the first line of the tab now (the benefit line above it was cut) */
 .ok-auth__login b { color: var(--color-digital-black); }
 .ok-auth .field-wrapper { margin: 0; }
 .ok-auth .link-right { font-size: 0.875rem; }
@@ -144,7 +162,7 @@
 .ok-pw__eye:hover, .ok-pw__eye:focus-visible { outline: none; color: var(--color-teal); }
 .ok-pw__hide, .ok-pw__eye[aria-pressed="true"] .ok-pw__show { display: none; }
 .ok-pw__eye[aria-pressed="true"] .ok-pw__hide { display: block; }
-@media (prefers-reduced-motion: reduce) { .ok-auth[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ok-auth[open] { animation: none; } .ok-auth__ink, .ok-auth__tabs.has-ink .tabs__tab { transition: none; } }
 .ok-print, .ok-qr-more { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .ok-print:hover, .ok-print:focus-visible, .ok-qr-more:hover, .ok-qr-more:focus-visible { outline: none; color: var(--color-teal-700); }
 @media (min-width: 48rem) { .ok-pay .ok-qr-more { display: none; } }   /* the QR shows beside the details: the link is for phones only */

@@ -1021,6 +1021,7 @@ html[data-review="2"] .chk-rv { display: block; }
 /* ── PayPal does not load (audit R2, user 2026-12-17): the kit warning at the top of the page with the two ways on; the demo
    switch sits under the Variante-2 switch (two corner switches stack below 64rem, as on Adresse) ── */
 .chk-ppfail { margin-bottom: var(--space-6); }
+.chk-ppfail[hidden] { display: none; }   /* the kit .alert sets display: flex, which beat [hidden]: the warning showed on load (user 2026-12-18: „too early“) */
 .chk-ppfail:focus { outline: none; }
 .chk-ppfail .alert__body { min-width: 0; }
 .chk-ppfail__act { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }

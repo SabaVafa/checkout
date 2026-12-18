@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="zahlungsart.css?v=70">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=8">
-  <link rel="stylesheet" href="bestaetigung.css?v=59">
+  <link rel="stylesheet" href="bestaetigung.css?v=63">
   <link rel="stylesheet" href="items.css?v=13">
   <link rel="stylesheet" href="touch.css?v=4">
 </head>
@@ -29,12 +29,12 @@
               <div class="ok-thanks__main">
                 <h1 class="ok-thanks__h ok-hero__h" id="ok-thanks-h" tabindex="-1">Vielen Dank für Ihre Bestellung!</h1>
                 <p class="ok-thanks__sub">Wir haben Ihre Bestellung erhalten – die Bestätigung mit allen Details ist per E&#8209;Mail unterwegs.</p>
-                <div class="ok-thanks__act"><a class="btn btn-primary ok-shop" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a><button type="button" class="btn btn-secondary ok-auth-open" aria-haspopup="dialog" aria-controls="ok-auth" data-auth-open>Anmelden oder registrieren</button><a class="btn btn-secondary ok-auth-open" href="https://edelstahl-tuerklingel.de/Mein-Konto" target="_blank" rel="noopener" data-member hidden>Meine Bestellungen</a><button type="button" class="ok-print" data-print>Drucken oder als PDF</button></div>
+                <div class="ok-thanks__act"><a class="btn btn-primary ok-shop" href="https://edelstahl-tuerklingel.de/" target="_blank" rel="noopener">Weiter einkaufen</a><button type="button" class="btn btn-secondary ok-auth-open" aria-haspopup="dialog" aria-controls="ok-auth" data-auth-open>Bestellstatus ansehen</button><a class="btn btn-secondary ok-auth-open" href="https://edelstahl-tuerklingel.de/Mein-Konto?bestellungen=1" target="_blank" rel="noopener" data-member hidden>Bestellstatus ansehen</a><button type="button" class="ok-print" data-print>Drucken oder als PDF</button></div>
               </div>
               <div class="ok-ticket">
                 <dl class="ok-ticket__key"><dt>Bestellnummer</dt><dd><span>2026-104817</span><button type="button" class="ok-copy" data-copy="2026-104817" aria-label="Bestellnummer kopieren" title="Kopieren"><span class="ok-copy__t"><svg aria-hidden="true" data-icon="kopieren-vorschlag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2"/><path d="M15.25 8.75V5.75a2 2 0 0 0-2-2h-7.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h3"/></svg></span><span class="ok-copy__done" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></dd></dl>
                 <div class="ok-ticket__perf" aria-hidden="true"></div>
-                <dl class="ok-ticket__facts"><div><dt>Bestelldatum</dt><dd data-today>08.12.2026</dd></div><div><dt>Bestätigung an</dt><dd>max.mustermann<wbr>@example.de</dd></div></dl>
+                <dl class="ok-ticket__facts"><div><dt>Bestelldatum</dt><dd data-today>08.12.2026</dd></div><div><dt>Bestätigung an</dt><dd>max.mustermann<wbr>@example.de</dd></div><div data-pay-paid hidden><dt>Zahlung</dt><dd>Bezahlt mit <span data-paid-with></span> · 3.471,93&nbsp;€</dd></div></dl>
               </div>
             </section>
           </div>
@@ -52,7 +52,6 @@
               </div>
               <button type="button" class="ok-qr-more" aria-expanded="false" aria-controls="ok-qr" data-qr-more hidden>QR-Code anzeigen</button>
             </section>
-            <section class="ok-card ok-card--accent ok-paid" aria-labelledby="ok-paid-h" data-pay-paid hidden><span class="ok-paid__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><p><b id="ok-paid-h">Zahlung erfolgreich</b><span>Bezahlt mit <span data-paid-with></span> · 3.471,93&nbsp;€</span></p></section>
             <section class="ok-card ok-next" aria-labelledby="ok-next-h">
               <div class="ok-pay__hd"><h2 class="ok-pay__h" id="ok-next-h">So geht es weiter</h2><p class="ok-pay__sub">Über jeden Schritt informieren wir Sie per E&#8209;Mail.</p></div>
               <ol class="ok-track" aria-label="Bestellfortschritt">
@@ -147,12 +146,12 @@
               </div>
             </section>
             <dialog class="modal-dialog modal-sm ok-auth" id="ok-auth" aria-labelledby="ok-auth-h">
-              <div class="modal-header"><h2 class="modal-title" id="ok-auth-h">Kundenkonto</h2><button type="button" class="modal-close" aria-label="Schließen" data-auth-close><svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+              <div class="modal-header"><h2 class="modal-title" id="ok-auth-h">Bestellstatus ansehen</h2><button type="button" class="modal-close" aria-label="Schließen" data-auth-close><svg aria-hidden="true" data-icon="NAV-03-schliessen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
               <div class="modal-body">
+                <p class="ok-auth__intro">Ihren Bestellstatus finden Sie in Ihrem Kundenkonto.</p>
                 <div class="tabs__bar ok-auth__tabs" role="tablist" aria-label="Kundenkonto"><button type="button" class="tabs__tab tabs__tab--active" role="tab" id="ok-tab-reg" aria-controls="ok-acc" aria-selected="true">Konto anlegen</button><button type="button" class="tabs__tab" role="tab" id="ok-tab-in" aria-controls="ok-login" aria-selected="false" tabindex="-1">Anmelden</button></div>
                 <form class="modal-form ok-auth__panel" id="ok-acc" role="tabpanel" aria-labelledby="ok-tab-reg" novalidate>
-                  <p>Sendungsstatus und Rechnungen jederzeit im Blick – Ihre Angaben aus dieser Bestellung werden übernommen.</p>
-                  <p class="ok-auth__login">Login: <b>max.mustermann<wbr>@example.de</b></p>
+                  <p class="ok-auth__login">Login: <b>max.mustermann<wbr>@example.de</b> – Ihre Bestelldaten werden übernommen.</p>
                   <div class="field-wrapper ok-pwf"><input class="form-control" id="ok-pw" type="password" placeholder=" " autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="ok-pw-h ok-pw-e"><label for="ok-pw">Neues Passwort</label><button type="button" class="ok-pw__eye" aria-label="Passwort anzeigen" aria-pressed="false" data-eye><svg aria-hidden="true" data-icon="NAV-14-passwort-zeigen" class="ok-pw__show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></svg><svg aria-hidden="true" data-icon="NAV-15-passwort-verbergen" class="ok-pw__hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="ok-pw-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M4.4 4.4l15.2 15.2" stroke="#000" stroke-width="4.5"/></mask></defs><g mask="url(#ok-pw-gap)"><path d="M21.41 12C21.41 12 17.84 5.65 12 5.65S2.59 12 2.59 12s3.57 6.35 9.41 6.35S21.41 12 21.41 12z"/><circle cx="12" cy="12" r="3.8"/></g><path d="M4.4 4.4l15.2 15.2"/></svg></button><span class="field__hint" id="ok-pw-h">Mindestens 8&nbsp;Zeichen</span></div>
                   <button type="submit" class="btn btn-primary btn-block">Konto anlegen</button>
                   <p class="modal-form__note ok-auth__legal">Es gilt unser <a href="https://edelstahl-tuerklingel.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a>.</p>
@@ -193,6 +192,6 @@
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=50"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-  <script src="bestaetigung.js?v=27"></script>
+  <script src="bestaetigung.js?v=30"></script>
 </body>
 </html>
