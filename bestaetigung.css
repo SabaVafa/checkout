@@ -103,20 +103,40 @@
 .ok-paid p > span { font-size: 0.875rem; color: var(--color-graphite-700); }
 .ok-paid__icon { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--color-teal); color: var(--color-white); }
 .ok-paid__icon svg { width: 1.25rem; height: 1.25rem; }
-/* the customer's inputs, built like the transfer card (same card, title + grey line, white panels of label | value rows with
-   hairlines): „Lieferung“ above „Rechnung & Kontakt“, the panel title as its first row, each value on one line. Hierarchy:
+/* the customer's inputs: „Lieferung“ above „Rechnung & Kontakt“ (the white panels with row hairlines were replaced in the
+   design pass below). Hierarchy:
    card title 18px → panel title 16px bold → grey label 14px | regular black value 16px — no bold wall (the step facts were
    removed, user 2026-12-08). Readable (user: „the text must meet the accessibility principles“): values at the 16px body size,
    labels 14px graphite-700 on white = 7.5:1, values 17.8:1 (WCAG AA 4.5:1), line height 1.5 */
+/* Design pass (lead UI designer, user 2026-12-18: „premium and unique“ · „the mass of borders is not professional at all!“ ·
+   „the current one is junior level“): no boxes inside the card — the card's frame and its title line, then ONE hairline
+   between „Lieferung“ and „Rechnung & Kontakt“; everything else is spacing and one structure: a left rail of kit line icons
+   (1.25rem, teal) that every fact hangs on, so titles sit on the card edge and all text on one inner edge (hanging indent).
+   „Lieferung“ is the parcel's route: the shipping window (the one fact that matters after ordering — 600, with „mit DHL
+   Paket“ in grey under it) joined to the delivery address by a dotted line in the rail. Contact: icon + value (labels for
+   screen readers), a tighter step. Page column from 40rem: the two groups side by side, the gap divides them */
 .ok-info { margin-top: var(--space-6); }
-.ok-info__grid { display: grid; gap: var(--space-4); }
-.ok-info__box { min-width: 0; padding: 0 var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
-.ok-info__g { display: flex; align-items: center; min-height: 2.5rem; margin: 0; border-bottom: 0.0625rem solid var(--color-graphite-100); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
-.ok-info__list { margin: 0; }
-.ok-info__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: 2.5rem; padding: 0.5rem 0; }   /* the bank rows' grid: label 8rem | value */
-.ok-info__row + .ok-info__row { border-top: 0.0625rem solid var(--color-graphite-100); }
+.ok-info__grid { display: grid; }
+.ok-info__box { min-width: 0; }
+.ok-info__box + .ok-info__box { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 0.0625rem solid var(--color-graphite-200); }
+@media (min-width: 40rem) {
+  .ok-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+  .ok-info__grid > .ok-info__box + .ok-info__box { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+.ok-info__g { margin: 0 0 var(--space-4); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
+.ok-info__list { --rail: 1.25rem; --rail-gap: var(--space-3); display: grid; gap: var(--space-4); margin: 0; }
+.ok-info__list + .ok-info__list { margin-top: var(--space-4); }
+.ok-info__list--contact { gap: var(--space-2); }
+.ok-info__row { position: relative; display: grid; align-content: start; gap: 0.125rem; min-width: 0; padding-left: calc(var(--rail) + var(--rail-gap)); }
 .ok-info__row dt { font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .ok-info__row dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); overflow-wrap: anywhere; }
+.ok-info__ic { position: absolute; left: 0; top: 0.0625rem; width: var(--rail); height: var(--rail); color: var(--color-teal); }   /* on the label's line */
+.ok-info__list--contact .ok-info__ic { top: 0.125rem; }   /* no visible label: on the value's line */
+.ok-info__row .ok-info__key { font-weight: 600; text-wrap: balance; }   /* the date range breaks after its dash, never mid-date */
+.ok-info__row .ok-info__sub { font-size: 0.875rem; color: var(--color-graphite-700); }
+/* the route: a dotted line in the rail from under the clock to just above the house */
+.ok-info__list--route > .ok-info__row:first-child::after { content: ""; position: absolute; left: calc(var(--rail) / 2 - 0.0625rem); top: calc(var(--rail) + 0.375rem); bottom: calc(-1 * var(--space-4) + 0.25rem);
+  border-left: 0.125rem dotted var(--color-graphite-300); }
 /* prototype switch „Demo: angemeldet“ — the corner switch of Adresse / Prüfen (no text, label for screen readers). This page has
    the kit shop header (fixed, z-index 1000) with its teal trust bar at the top: the switch sits above it on a white pill so the
    teal „on“ state stays visible */
@@ -144,8 +164,6 @@
   [data-variant="1"] .ok-side .chk-sum__head > .chk-sum__title { margin: 0 0 var(--space-4); padding: 0 0 var(--space-4); font-size: 1.125rem; }   /* card title, hairline under it across the card */
   [data-variant="1"] .ok-side .chk-sum__title::after { left: calc(-1 * var(--space-5)); right: calc(-1 * var(--space-5)); }
   .ok > .ok-info { display: none; }   /* the pane shows the details */
-  .ok-side .ok-info__box + .ok-info__box { margin-top: var(--space-4); }
-  .ok-side .ok-info__row { grid-template-columns: minmax(0, 1fr); padding: var(--space-2) 0; }   /* narrow pane: label over value */
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --ok-pane: 20rem; --ok-gap: 2rem; } }
 @media (min-width: 64rem) and (max-height: 50rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + card taller than the window: the card scrolls with the page (never cut off) */
@@ -164,7 +182,6 @@
    it below them, larger for a scan from a second device; the rows stack */
 @media (max-width: 47.9375rem) {
   .ok-info { margin-top: var(--space-6); }
-  .ok-info__row { grid-template-columns: minmax(0, 1fr); padding: var(--space-2) 0; }   /* label over value (like the bank rows) */
   .ok-qr:not(.is-open) { display: none !important; }
   .ok-qr.is-open { order: 1; width: auto; padding: var(--space-4); }
   .ok-qr.is-open .ok-qr__code { width: 10rem; height: 10rem; }
