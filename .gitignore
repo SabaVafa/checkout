@@ -5,11 +5,38 @@ _kit-check-v0/
 # local Claude Code permissions (personal)
 .claude/settings.local.json
 
-# analytics source data (chatbot export, product catalog, Zammad tool with its access token in config.json): never pushed
+# local working data: never pushed
 /DATA Analytics/
 
-# meeting decks (PowerPoint) built from the analysis: kept local
+# meeting decks: kept local
 /praesentation/
+
+# documents, data files and screenshots stay local and private — this repository holds the design prototype only
+*.pdf
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.potx
+*.zip
+*.sql
+*.db
+*.sqlite
+*.log
+*.eml
+*.msg
+*.txt
+*.json
+!/.claude/launch.json
+*.md
+!/README.md
+Screenshot*.png
+Screenshot*.jpg
 
 # Metzler UI Kit download: guidelines, component docs, kit tools and the asset library stay local.
 # Only what index.html loads at runtime is tracked.
