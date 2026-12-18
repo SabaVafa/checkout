@@ -76,8 +76,10 @@ paths. Use the source pages listed in the table.
   same. Shop URLs and wording come from the live country dialog (see `SHOPS` in `adresse.js`).
 - **Payment list** (Zahlungsart): PayPal, Später Bezahlen, card, Apple Pay, Google Pay, Klarna, Vorkasse, each with a
   one-line explanation. On the live shop Apple Pay only appears on Apple devices.
-- **PayPal does not load** (Prüfen): after a few seconds without PayPal's script, a warning says nothing was paid and
-  offers „Erneut versuchen“ and „Andere Zahlungsart wählen“, instead of an endless spinner.
+- **PayPal does not load** (Prüfen): after a few seconds without PayPal's script, instead of an endless spinner, the
+  order button area shows it — a short warning line above the button („PayPal lädt gerade nicht – es wurde nichts
+  bezahlt.“), the button becomes „Erneut mit PayPal versuchen“, and a text link „Andere Zahlungsart wählen“ sits under it
+  (side panel on desktop, the bottom bar on phones).
 - **Declined card** (Karte abgelehnt): the buyer stays on the review step with the order still open; retry, another card
   or another method for the same order.
 - **Thank-you page** (Bestätigung): Vorkasse shows the transfer card (GiroCode QR, copy buttons) under the thank-you

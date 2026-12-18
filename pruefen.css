@@ -1018,14 +1018,19 @@ html[data-review="2"] .chk-rv { display: block; }
   [data-variant="1"] .chk-bar > .chk-sum__foot .nx-csum__row--total { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 0.0625rem solid var(--color-graphite-200); }
 }
 
-/* ── PayPal does not load (user 2026-12-17): the kit warning at the top of the page with the two ways on; the demo
-   switch sits under the Variante-2 switch (two corner switches stack below 64rem, as on Adresse) ── */
-.chk-ppfail { margin-bottom: var(--space-6); }
-.chk-ppfail[hidden] { display: none; }   /* the kit .alert sets display: flex, which beat [hidden]: the warning showed on load (user 2026-12-18: „too early“) */
-.chk-ppfail:focus { outline: none; }
-.chk-ppfail .alert__body { min-width: 0; }
-.chk-ppfail__act { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
-.chk-ppfail__act .btn { height: auto; min-height: 2.625rem; white-space: normal; text-wrap: balance; }
-@media (max-width: 29.9375rem) { .chk-ppfail__act { flex-direction: column; align-items: stretch; } }
+/* ── PayPal does not load (user 2026-12-18: „we need a smarter solution“): shown at the order button, where the buyer is
+   looking — a compact kit warning line above it (no box at the top of the page, no brand colour on the warning tint), the
+   button reads „Erneut mit PayPal versuchen“, a text link „Andere Zahlungsart wählen“ under it. Side panel and phone bar
+   alike (added by pruefen.js). The demo switch sits under the Variante-2 switch (stacked below 64rem, as on Adresse) ── */
+.chk-ppnote { margin-bottom: var(--space-3); }
+.chk-pplink { display: block; width: 100%; min-height: 2.75rem; margin-top: var(--space-1); padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--color-teal); text-align: center; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.chk-pplink:hover, .chk-pplink:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
+/* phone and tablet bar: the line above the button row and the link under it, on the bar's inset */
+.chk-bar > .chk-ppnote { margin: var(--space-3) var(--kaufleiste-inset, 1.25rem) 0; }
+.chk-bar > .chk-pplink { width: max-content; max-width: calc(100% - 2 * var(--kaufleiste-inset, 1.25rem)); margin: calc(-1 * var(--space-3)) auto 0; padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0rem)); }   /* a button never stretches to a block's width: centred by its margins */
+@media (min-width: 48rem) {
+  .chk-bar > .chk-ppnote { max-width: 39rem; }
+  .chk-bar > .chk-pplink { margin-left: var(--kaufleiste-inset, 1.25rem); margin-right: 0; }   /* tablets: the bar's content sits on a left 39rem column */
+}
 .chk-vswitch { gap: 0.5rem; }
 @media (max-width: 63.9375rem) { .chk-vswitch:has(> .form-switch + script + .form-switch) { flex-direction: column; gap: 0.25rem; top: 0.25rem; } }

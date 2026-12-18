@@ -273,56 +273,97 @@
      („PayPal wird geladen …“) and the confirmation names it ── */
   var q = new URLSearchParams(location.search);
   var payPal = { paypal: 'PayPal', paylater: 'PayPal Später bezahlen' }[q.get('zahlung')] || '';
-  /* PayPal's script does not answer (blocked, ad blocker, outage): after 4 s a kit warning says nothing was paid and offers
-     „Erneut versuchen“ (works the second time) or another method. Demo switch in the corner: it switches in place (the
-     claude.ai links cannot carry URL parameters, so no reload), makes PayPal the payment while on, and stays for the visit
-     (sessionStorage chk-ppfail); ?paypal=fehler still sets it from a link */
-  var ppSw = document.getElementById('chk-ppfail-sw'), ppBox = document.getElementById('chk-ppfail');
+  /* PayPal's script does not answer (blocked, ad blocker, outage). Shown where it happens — at the order button (user
+     2026-12-18: „we need a smarter solution“): a compact kit warning line right above it, the button itself becomes „Erneut
+     mit PayPal versuchen“ (works the second time) and a text link „Andere Zahlungsart wählen“ sits under it — side panel and
+     phone bar alike; the button takes the focus. No box at the top of the page, no brand colour on the warning tint.
+     Demo switch in the corner: switches in place (the claude.ai links cannot carry URL parameters), makes PayPal the payment
+     while on and plays the failure at once (the button „PayPal wird geladen …“ for 4 s); it stays for the visit
+     (sessionStorage chk-ppfail), ?paypal=fehler still sets it from a link. Switched off mid-way, the wait just ends */
+  var ppSw = document.getElementById('chk-ppfail-sw');
   var ppFail = q.get('paypal') === 'fehler';
   try { if (!ppFail && !q.get('paypal')) ppFail = sessionStorage.getItem('chk-ppfail') === '1'; } catch (e) {}
   var payPalOwn = payPal;   /* the payment the page came with; the switch only borrows PayPal */
+  var ppRun = 0;   /* a running PayPal wait; switching off cancels it */
+  var PP_WARN = '<svg aria-hidden="true" data-icon="STA-03-warnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.75 3.3 17.1a2 2 0 0 0 1.7 3h14a2 2 0 0 0 1.7-3L13.7 4.75a1.95 1.95 0 0 0-3.4 0z"/><path d="M12 9.5v4.25"/><circle cx="12" cy="16.75" r="0.95" fill="currentColor" stroke="none"/></svg>';
+  function orderBtn() {
+    var o = document.querySelector('.chk-order');
+    if (!o || !o.offsetParent) o = document.querySelector('.chk-bar .kaufleiste__cta');   /* phones: the bar's button */
+    return o;
+  }
+  /* the failure at every order button: the warning line above, the retry label, the text link under (phones: above and
+     under the bar's button row); off = the button as it was */
+  function ppMark(on) {
+    var changed = false;
+    [].forEach.call(document.querySelectorAll('[data-order]'), function (b) {
+      var host = b.closest('.kaufleiste__inner') || b;
+      var note = host.previousElementSibling, link = host.nextElementSibling;
+      if (note && note.classList.contains('chk-ppnote')) { note.remove(); changed = true; }
+      if (link && link.classList.contains('chk-pplink')) { link.remove(); changed = true; }
+      if (b._label0) { b.innerHTML = b._label0; b._label0 = null; }
+      if (!on) return;
+      b._label0 = b.innerHTML;
+      b.innerHTML = b.innerHTML.replace('Zahlungspflichtig bestellen', 'Erneut mit PayPal versuchen');
+      note = document.createElement('div');
+      note.className = 'alert alert-warning alert--flat alert--compact chk-ppnote';
+      note.setAttribute('role', 'status');
+      note.innerHTML = '<span class="alert__icon" aria-hidden="true">' + PP_WARN + '</span><div class="alert__body"><p class="alert__title">PayPal lädt gerade nicht – es wurde nichts bezahlt.</p></div>';
+      host.parentNode.insertBefore(note, host);
+      link = document.createElement('button');
+      link.type = 'button';
+      link.className = 'chk-pplink';
+      link.textContent = 'Andere Zahlungsart wählen';
+      link.addEventListener('click', function () { window.chkGo('zahlungsart'); });
+      host.parentNode.insertBefore(link, host.nextSibling);
+      changed = true;
+    });
+    if (changed && typeof barHeight === 'function') barHeight();   /* the phone bar grew or shrank: the page end follows */
+  }
   function setPpFail(on) {
     ppFail = on;
+    ppRun++;
     try { sessionStorage.setItem('chk-ppfail', on ? '1' : '0'); } catch (e) {}
     payPal = on ? (payPalOwn || 'PayPal') : payPalOwn;
     setPayRows(payPal);
-    if (!on && ppBox) ppBox.hidden = true;
+    ppMark(false);
+    var o = orderBtn();
+    if (!o) return;
+    if (on) busy(o, true);
+    else if (o._restore) o._restore();   /* off while PayPal „loads“: the button is back at once */
   }
   if (ppSw) {
     ppSw.checked = ppFail;
     ppSw.addEventListener('change', function () { setPpFail(ppSw.checked); });
   }
   if (ppFail) setPpFail(true);
-  function busy(btn) {
-    if (btn.classList.contains('is-busy')) return;
-    var label = btn.innerHTML, fail = ppFail;
-    if (ppBox) ppBox.hidden = true;
+  function busy(btn, restart) {   /* restart: only the demo switch may replace a running wait — a 2nd order click never does */
+    if (btn.classList.contains('is-busy')) { if (restart && btn._restore) btn._restore(); else return; }
+    ppMark(false);   /* a retry: the warning goes, the button reads as before while it waits */
+    var label = btn.innerHTML, fail = ppFail, run = ppRun;
+    var restore = btn._restore = function () {
+      btn.innerHTML = label;
+      btn.classList.remove('is-busy');
+      btn.removeAttribute('aria-disabled');
+      btn.removeAttribute('aria-busy');
+      btn._restore = null;
+    };
     btn.classList.add('is-busy');
     btn.setAttribute('aria-disabled', 'true');
     btn.setAttribute('aria-busy', 'true');
     btn.innerHTML = '<span class="chk-spin" aria-hidden="true"></span><span>' + (payPal ? 'PayPal wird geladen …' : 'Wird verarbeitet …') + '</span>';
     setTimeout(function () {
-      btn.innerHTML = label;
-      btn.classList.remove('is-busy');
-      btn.removeAttribute('aria-disabled');
-      btn.removeAttribute('aria-busy');
-      if (fail && ppBox) {
+      if (btn._restore !== restore) return;   /* replaced by a newer wait */
+      restore();
+      if (fail && run !== ppRun) return;   /* the demo switch went off meanwhile: no warning, no order */
+      if (fail) {
         ppFail = false;   /* the retry goes through */
-        ppBox.hidden = false;
-        ppBox.focus({ preventScroll: true });
-        ppBox.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        ppMark(true);
+        var o = orderBtn();
+        if (o) o.focus({ preventScroll: true });
         return;
       }
       window.chkGo('bestaetigung', payPal ? '?zahlung=' + encodeURIComponent(payPal) : '');   /* the order went through: the confirmation */
     }, fail ? 4000 : 1600);
-  }
-  if (ppBox) {
-    ppBox.querySelector('[data-pp-retry]').addEventListener('click', function () {
-      var o = document.querySelector('.chk-order');
-      if (!o || !o.offsetParent) o = document.querySelector('.chk-bar .kaufleiste__cta');   /* phones: the bar's button */
-      busy(o);
-    });
-    ppBox.querySelector('[data-pp-other]').addEventListener('click', function () { window.chkGo('zahlungsart'); });
   }
 
   /* ── legal texts in an overlay (Shopify policy modal, kit modal): the checkout stays open. On the shop (same domain) the
