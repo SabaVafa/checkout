@@ -189,7 +189,7 @@
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --ok-pane: 20rem; --ok-gap: 2rem; } }
 @media (min-width: 64rem) and (max-height: 50rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + card taller than the window: the card scrolls with the page (never cut off) */
 @media (max-width: 63.9375rem) { .chk-grid > .ok-side { display: none; } }
-/* „So geht es weiter“ (audit S16, S15 — user 2026-12-17): the order mails' progress bar („grab the consistent progress bar from
+/* „So geht es weiter“ (user 2026-12-17): the order mails' progress bar („grab the consistent progress bar from
    the email project“): five 38px circles joined by 2px lines, labels 12px bold under them. done = teal + tick; now = teal + tick
    + halo (3px card ground, 5px teal 30 %); next = white, light-teal ring and icon; later = white, grey ring and icon. Line after
    a done step teal, after the current one pale teal, else grey. One line on the step in progress under it (the status-link +

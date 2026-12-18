@@ -90,7 +90,7 @@ paths. Use the source pages listed in the table.
 ## Open decisions
 
 - **Vorkasse deadlines:** the pages say „innerhalb von 10 Tagen“ and „nach 3 Tagen erinnern wir Sie per E-Mail“. These
-  come from the audit's proposal; Metzler has not decided them. The reminder mail must be set up in the shop or JTL-Wawi,
+  are a proposal; Metzler has not decided them. The reminder mail must be set up in the shop or JTL-Wawi,
   and the AGB wording must match.
 - **Orders link:** `https://edelstahl-tuerklingel.de/Mein-Konto?bestellungen=1` is the usual JTL-Shop 5 address of the
   order list; check it on the live shop.

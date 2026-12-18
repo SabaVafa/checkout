@@ -273,9 +273,8 @@
      („PayPal wird geladen …“) and the confirmation names it ── */
   var q = new URLSearchParams(location.search);
   var payPal = { paypal: 'PayPal', paylater: 'PayPal Später bezahlen' }[q.get('zahlung')] || '';
-  /* audit R2: PayPal's script does not answer (blocked, ad blocker, outage). Live, the buyer waits behind a spinner for ever;
-     here after 4 s a kit warning says nothing was paid and offers „Erneut versuchen“ (works the second time) or another
-     method. Demo switch in the corner (?paypal=fehler): it also makes PayPal the payment */
+  /* PayPal's script does not answer (blocked, ad blocker, outage): after 4 s a kit warning says nothing was paid and offers
+     „Erneut versuchen“ (works the second time) or another method. Demo switch in the corner (?paypal=fehler): it also makes PayPal the payment */
   var ppFail = !!payPal && q.get('paypal') === 'fehler';
   var ppSw = document.getElementById('chk-ppfail-sw'), ppBox = document.getElementById('chk-ppfail');
   if (ppSw) {

@@ -101,8 +101,7 @@
 @media (prefers-reduced-motion: reduce) { .adr-filled, .adr .field__error { animation: none; } }
 
 /* ── Express-Kasse (prototype switch, 16 Dec 2026; html[data-express="1"]): the cart's PayPal pair above the form, so a buyer who
-   decides on PayPal after „Zur Kasse“ skips the form and Zahlungsart (≥ 93 % of PayPal buyers fill in the form today, PostHog
-   30 Nov – 13 Dec 2026). Same buttons as the cart (.ck-paypal: 2.75rem, 1rem / 600, PayPal yellow), side by side, stacked when
+   decides on PayPal after „Zur Kasse“ skips the form and Zahlungsart. Same buttons as the cart (.ck-paypal: 2.75rem, 1rem / 600, PayPal yellow), side by side, stacked when
    narrow; then „oder Angaben eingeben“ as the cart's „oder“ divider, 1.5rem each side, and the form follows ── */
 .adr-xp { display: none; }
 html[data-express="1"] .adr-xp { display: block; }
@@ -123,7 +122,7 @@ html[data-express="1"] .adr-xp { display: block; }
 .adr-xp__or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-6) 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .adr-xp__or::before, .adr-xp__or::after { content: ""; flex: 1; height: 0.0625rem; background: var(--color-graphite-300); }
 
-/* ── Delivery country with its own shop (audit S13): the note under Land — the country's shop or another country.
+/* ── Delivery country with its own shop: the note under Land — the country's shop or another country.
    Design review 2026-12-18: a note in a form card, not a second checkout bar. One filled button (the shop, the only way to
    buy there) at body-sm size, the other way as the alert's own text action; icon tile sits on the title line, not in the
    middle of the block. Colour (user 2026-12-18: „the green brand color on blue doesn't look nice“ → option A): no info
