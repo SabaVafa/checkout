@@ -274,16 +274,25 @@
   var q = new URLSearchParams(location.search);
   var payPal = { paypal: 'PayPal', paylater: 'PayPal Später bezahlen' }[q.get('zahlung')] || '';
   /* PayPal's script does not answer (blocked, ad blocker, outage): after 4 s a kit warning says nothing was paid and offers
-     „Erneut versuchen“ (works the second time) or another method. Demo switch in the corner (?paypal=fehler): it also makes PayPal the payment */
-  var ppFail = !!payPal && q.get('paypal') === 'fehler';
+     „Erneut versuchen“ (works the second time) or another method. Demo switch in the corner: it switches in place (the
+     claude.ai links cannot carry URL parameters, so no reload), makes PayPal the payment while on, and stays for the visit
+     (sessionStorage chk-ppfail); ?paypal=fehler still sets it from a link */
   var ppSw = document.getElementById('chk-ppfail-sw'), ppBox = document.getElementById('chk-ppfail');
+  var ppFail = q.get('paypal') === 'fehler';
+  try { if (!ppFail && !q.get('paypal')) ppFail = sessionStorage.getItem('chk-ppfail') === '1'; } catch (e) {}
+  var payPalOwn = payPal;   /* the payment the page came with; the switch only borrows PayPal */
+  function setPpFail(on) {
+    ppFail = on;
+    try { sessionStorage.setItem('chk-ppfail', on ? '1' : '0'); } catch (e) {}
+    payPal = on ? (payPalOwn || 'PayPal') : payPalOwn;
+    setPayRows(payPal);
+    if (!on && ppBox) ppBox.hidden = true;
+  }
   if (ppSw) {
     ppSw.checked = ppFail;
-    ppSw.addEventListener('change', function () {
-      if (ppSw.checked) { if (!payPal) q.set('zahlung', 'paypal'); q.set('paypal', 'fehler'); } else q.delete('paypal');
-      location.replace(location.pathname + '?' + q.toString());
-    });
+    ppSw.addEventListener('change', function () { setPpFail(ppSw.checked); });
   }
+  if (ppFail) setPpFail(true);
   function busy(btn) {
     if (btn.classList.contains('is-busy')) return;
     var label = btn.innerHTML, fail = ppFail;
@@ -371,15 +380,19 @@
   /* the checkout pages link up (step labels, back links, „Bearbeiten“): local files; the publish copies name Prüfen pruefen.html (window.CHK_PAGES) */
   var PAGES = window.CHK_PAGES || { adresse: 'adresse.html', zahlungsart: 'zahlungsart.html', pruefen: 'index.html', bestaetigung: 'bestaetigung.html' };
   window.chkGo = function (step, query) { location.href = PAGES[step] + (query || ''); };   /* same frame: the pages sit side by side in every artifact */
-  /* back from the Express-Kasse on Adresse (?zahlung=paypal | paylater): the payment rows name PayPal instead of the demo's Vorkasse */
-  (function () {
-    var z = null; try { z = new URLSearchParams(location.search).get('zahlung'); } catch (e) {}
-    var name = { paypal: 'PayPal', paylater: 'PayPal Später bezahlen' }[z]; if (!name) return;
-    [].forEach.call(document.querySelectorAll('.chk-kv dt, .chk-col__kv dt'), function (dt) {
+  /* the payment rows name PayPal instead of the demo's Vorkasse — back from the Express-Kasse on Adresse (?zahlung=paypal |
+     paylater) or with the PayPal demo switch on; '' puts the demo's own rows back */
+  var payRowsHome;   /* no reset here: the PayPal demo switch above may already have stored the rows */
+  function setPayRows(name) {
+    [].forEach.call(document.querySelectorAll('.chk-kv dt, .chk-col__kv dt'), function (dt, i) {
       var dd = dt.nextElementSibling;
-      if (dt.textContent.trim() === 'Zahlungsart' && dd) dd.innerHTML = name + '<span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-paypal"></span></span>';
+      if (dt.textContent.trim() !== 'Zahlungsart' || !dd) return;
+      payRowsHome = payRowsHome || {};
+      if (!(i in payRowsHome)) payRowsHome[i] = dd.innerHTML;
+      dd.innerHTML = name ? name + '<span class="ft-pay chk-logo" aria-hidden="true"><span class="pay-paypal"></span></span>' : payRowsHome[i];
     });
-  })();
+  }
+  if (payPal) setPayRows(payPal);
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-goto]');
     if (g) { e.preventDefault(); var k = g.getAttribute('data-goto'); if (PAGES[k]) window.chkGo(k); else toast(TEXT[k] || ''); return; }
