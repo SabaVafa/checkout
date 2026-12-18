@@ -117,28 +117,26 @@
    screen readers), a tighter step. Page column from 40rem: the two groups side by side.
    Premium pass (user: „looks plain“ · „enhance this section to look premium“): each group is a raised white surface on the
    card's paper — fill + the kit card shadow, no line (a wallet-card feel; the paper card around it keeps its frame); the
-   shipping window is the hero (1.125rem / 700); carrier and payment carry their kit logo tiles as on Prüfen */
+   shipping window is the hero (1.125rem / 700); carrier and payment carry their kit logo tiles as on Prüfen.
+   The icon rail and its route line were removed (user 2026-12-18: „remove the icons“): label over value, all visible.
+   Structure audit (user: „Apply all“): no card around the two cards — „Ihre Angaben“ is a plain heading with its grey sub
+   line (both copies); the two cards use the page's one card style (1px graphite-200, 8px radius, white, no shadow); one
+   1rem step (card padding, rows, between the cards); type ladder 18 → 16 bold (group, date) → 14 grey label / 16 value;
+   Versandart is its own row with the logo tile, built like Zahlungsart (as on Prüfen) */
 .ok-info { margin-top: var(--space-6); }
-.ok-info__grid { display: grid; gap: var(--space-3); }
-.ok-info__box { min-width: 0; padding: var(--space-4) var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-card); }
-.ok-side .ok-info__box + .ok-info__box { margin-top: var(--space-3); }
+.ok-info .ok-pay__hd { margin-bottom: var(--space-4); }
+.ok-info__grid { display: grid; gap: var(--space-4); }
+.ok-info__box { min-width: 0; padding: var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
+.ok-side .ok-info__box + .ok-info__box { margin-top: var(--space-4); }
 @media (min-width: 40rem) { .ok-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); } }
 .ok-info__g { margin: 0 0 var(--space-4); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
-.ok-info__list { --rail: 1.25rem; --rail-gap: var(--space-3); display: grid; gap: var(--space-4); margin: 0; }
-.ok-info__list + .ok-info__list { margin-top: var(--space-4); }
-.ok-info__list--contact { gap: var(--space-2); }
-.ok-info__row { position: relative; display: grid; align-content: start; gap: 0.125rem; min-width: 0; padding-left: calc(var(--rail) + var(--rail-gap)); }
+.ok-info__list { display: grid; gap: var(--space-4); margin: 0; }
+.ok-info__row { display: grid; align-content: start; gap: 0.125rem; min-width: 0; }
 .ok-info__row dt { font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .ok-info__row dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); overflow-wrap: anywhere; }
-.ok-info__ic { position: absolute; left: 0; top: 0.0625rem; width: var(--rail); height: var(--rail); color: var(--color-teal); }   /* on the label's line */
-.ok-info__list--contact .ok-info__ic { top: 0.125rem; }   /* no visible label: on the value's line */
-.ok-info__row .ok-info__key { font-size: 1.125rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }   /* the date range breaks after its dash, never mid-date */
-.ok-info__row .ok-info__sub { margin-top: 0.125rem; font-size: 0.875rem; color: var(--color-graphite-700); }
+.ok-info__row .ok-info__key { font-weight: 700; text-wrap: balance; }   /* the date range breaks after its dash, never mid-date */
 .ok-info__row .chk-kv__logo { gap: 0.25rem var(--space-2); }
 .ok-info [hidden] { display: none !important; }
-/* the route: a dotted line in the rail from under the clock to just above the house */
-.ok-info__list--route > .ok-info__row:first-child::after { content: ""; position: absolute; left: calc(var(--rail) / 2 - 0.0625rem); top: calc(var(--rail) + 0.375rem); bottom: calc(-1 * var(--space-4) + 0.25rem);
-  border-left: 0.125rem dotted var(--color-graphite-300); }
 /* prototype switch „Demo: angemeldet“ — the corner switch of Adresse / Prüfen (no text, label for screen readers). This page has
    the kit shop header (fixed, z-index 1000) with its teal trust bar at the top: the switch sits above it on a white pill so the
    teal „on“ state stays visible */
@@ -163,8 +161,10 @@
   [data-variant="1"] .chk-grid > .chk-side.ok-side.ok-side { grid-row: 1 / 3; margin-top: 0; border: 0; background: none; }   /* only the sticky card shows; the column just gives it room to stick (doubled class: items.css paints a pane without the product list paper — the grey column made the card's frame read as a box round the title only, user: „issue“) */
   [data-variant="1"] .ok-side .chk-sum { top: calc(var(--ok-hdr, 4.375rem) + 0.125rem) !important; max-width: none; margin: var(--space-8) 0 var(--space-16); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }   /* top on the thank-you card's top; sticks 2px under the shop header at its CURRENT height (user, 15 Dec 2026; !important beats the shell's bottom-pinning inline top) (it folds to its 70px logo row on scroll — bestaetigung.js keeps --ok-hdr from its visible rows; user: „scrolling down, huge space“ · „blank space“). Before the script measures: the folded 4.375rem — the card only sticks once the page is scrolled, when the header is folded */
   [data-variant="1"] .chk-top.ok-top { padding-top: var(--space-8); }
-  [data-variant="1"] .ok-side .chk-sum__head > .chk-sum__title { margin: 0 0 var(--space-4); padding: 0 0 var(--space-4); font-size: 1.125rem; }   /* card title, hairline under it across the card */
-  [data-variant="1"] .ok-side .chk-sum__title::after { left: calc(-1 * var(--space-5)); right: calc(-1 * var(--space-5)); }
+  [data-variant="1"] .ok-side .chk-sum.chk-sum { padding: 0; border: 0; border-radius: 0; background: none; }   /* structure audit: no card around the two cards (doubled class beats the rule above) */
+  [data-variant="1"] .ok-side .chk-sum__head { margin: 0 0 var(--space-4); }
+  [data-variant="1"] .ok-side .chk-sum__head > .chk-sum__title { margin: 0; padding: 0; font-size: 1.125rem; }   /* plain heading, its grey sub line under it */
+  [data-variant="1"] .ok-side .chk-sum__title::after { content: none; }
   .ok > .ok-info { display: none; }   /* the pane shows the details */
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --ok-pane: 20rem; --ok-gap: 2rem; } }
