@@ -79,6 +79,10 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
     $('[data-pay-paid]').hidden = false;
     $('[data-paid-with]').textContent = paid;
     [].forEach.call(document.querySelectorAll('[data-pay-label]'), function (d) { d.textContent = paid; });   /* the left pane and the phone copy */
+    /* the method's kit logo tile beside it (no tile for a method the kit has no logo for) */
+    var logo = [['PayPal', 'pay-paypal'], ['Apple Pay', 'pay-apple'], ['Google Pay', 'pay-google'], ['Klarna', 'pay-klarna'], ['Visa', 'pay-visa'],
+      ['Mastercard', 'pay-mastercard'], ['American Express', 'pay-ae'], ['Amex', 'pay-ae']].filter(function (m) { return paid.indexOf(m[0]) === 0; })[0];
+    [].forEach.call(document.querySelectorAll('[data-pay-logo]'), function (l) { l.hidden = !logo; if (logo) l.firstChild.className = logo[1]; });
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.
