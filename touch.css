@@ -29,7 +29,7 @@ html:root { --page-inset: max(1.25rem, env(safe-area-inset-left, 0px), env(safe-
 /* ═══ Accessibility (WCAG 2.2 AA) — audit 8 Dec 2026 ═══ */
 /* 1.4.3: the kit's resting field label (graphite-500, 2.4–2.6:1) → graphite-600 (≥ 5:1 on white and paper) */
 .field-wrapper label, .chk-voucher__label { color: var(--color-graphite-600); }
-/* 1.4.3: AGB / Widerrufsrecht links in the info notice were #0070E3 on paper = 4.39:1 → the darker info shade (≈ 6:1) */
-.chk-terms .alert__title a { color: color-mix(in srgb, #0070E3 78%, black); }
-/* 2.4.7: the step links („Adresse bearbeiten (Schritt 1 …)“) had no visible keyboard focus */
-.nx-flow__step:focus-visible { outline: 0.125rem solid var(--color-teal); outline-offset: 0.125rem; border-radius: var(--radius); }
+/* 1.4.3: AGB / Widerrufsrecht links in the info notice were the kit info blue on paper = 4.39:1 → the darker info shade (≈ 6:1) */
+.chk-terms .alert__title a { color: color-mix(in srgb, var(--color-info) 78%, black); }
+/* 2.4.7: the step links („Adresse bearbeiten (Schritt 1 …)“) show keyboard focus as their hover look (kit v2.33: no ring) —
+   darker dot and a thicker teal underline, in pruefen.css / zahlungsart.css (.chk-steps a.nx-flow__step:focus-visible) */

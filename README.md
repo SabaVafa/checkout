@@ -103,11 +103,8 @@ keyboard walk-through. Open points:
 
 | Point | Where |
 |---|---|
-| Copy buttons are 36 × 36 px on phones (minimum 44) | Bestätigung |
-| The progress bar's truck icon (USP-03) comes from another icon family than the others | Bestätigung |
+| The progress bar's truck icon (USP-03) comes from another icon family than the others — a line-family truck is with the icon designer (`icons-for-designer/`) | Bestätigung |
 | Struck price „statt 209,00 €“ has no reference („UVP“ or lowest price of the last 30 days, § 11 PAngV) | product list, all pages |
-| Step bar shows a focus ring on keyboard focus; the kit wants the hover look | `touch.css` |
-| One hard-coded blue (`#0070E3`) instead of the kit's info token | `touch.css` |
 | Search field without a label; header icons, pop-up close and footer rating arrows under 44 px | kit header, modal, footer |
 
 The card icon on „Zahlung“ (progress bar) and the copy icon are drawn on the kit's grid and proposed as kit additions
