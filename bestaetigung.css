@@ -122,11 +122,14 @@
    Structure audit (user: „Apply all“): no card around the two cards — „Ihre Angaben“ is a plain heading with its grey sub
    line (both copies); the two cards use the page's one card style (1px graphite-200, 8px radius, white, no shadow); one
    1rem step (card padding, rows, between the cards); type ladder 18 → 16 bold (group, date) → 14 grey label / 16 value;
-   Versandart is its own row with the logo tile, built like Zahlungsart (as on Prüfen) */
+   Versandart is its own row with the logo tile, built like Zahlungsart (as on Prüfen).
+   Grey parent (user 2026-12-18: „what if we make the parent gray and then each section white“): the heading and the two
+   white sections sit in a paper card again — the transfer card's build (paper card, white framed panels inside), with no
+   line under the heading */
 .ok-info { margin-top: var(--space-6); }
 .ok-info .ok-pay__hd { margin-bottom: var(--space-4); }
 .ok-info__grid { display: grid; gap: var(--space-4); }
-.ok-info__box { min-width: 0; padding: var(--space-4); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); }
+.ok-info__box { min-width: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-white); }   /* white on the paper card, no frame (user 2026-12-18: „remove the inner borders“) */
 .ok-side .ok-info__box + .ok-info__box { margin-top: var(--space-4); }
 @media (min-width: 40rem) { .ok-info__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); } }
 .ok-info__g { margin: 0 0 var(--space-4); font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
@@ -161,14 +164,13 @@
   [data-variant="1"] .chk-grid > .chk-side.ok-side.ok-side { grid-row: 1 / 3; margin-top: 0; border: 0; background: none; }   /* only the sticky card shows; the column just gives it room to stick (doubled class: items.css paints a pane without the product list paper — the grey column made the card's frame read as a box round the title only, user: „issue“) */
   [data-variant="1"] .ok-side .chk-sum { top: calc(var(--ok-hdr, 4.375rem) + 0.125rem) !important; max-width: none; margin: var(--space-8) 0 var(--space-16); padding: var(--space-5); border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-paper); }   /* top on the thank-you card's top; sticks 2px under the shop header at its CURRENT height (user, 15 Dec 2026; !important beats the shell's bottom-pinning inline top) (it folds to its 70px logo row on scroll — bestaetigung.js keeps --ok-hdr from its visible rows; user: „scrolling down, huge space“ · „blank space“). Before the script measures: the folded 4.375rem — the card only sticks once the page is scrolled, when the header is folded */
   [data-variant="1"] .chk-top.ok-top { padding-top: var(--space-8); }
-  [data-variant="1"] .ok-side .chk-sum.chk-sum { padding: 0; border: 0; border-radius: 0; background: none; }   /* structure audit: no card around the two cards (doubled class beats the rule above) */
   [data-variant="1"] .ok-side .chk-sum__head { margin: 0 0 var(--space-4); }
   [data-variant="1"] .ok-side .chk-sum__head > .chk-sum__title { margin: 0; padding: 0; font-size: 1.125rem; }   /* plain heading, its grey sub line under it */
   [data-variant="1"] .ok-side .chk-sum__title::after { content: none; }
   .ok > .ok-info { display: none; }   /* the pane shows the details */
 }
 @media (min-width: 64rem) and (max-width: 75rem) { :root { --ok-pane: 20rem; --ok-gap: 2rem; } }
-@media (min-width: 64rem) and (max-height: 50rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + card taller than the window: the card scrolls with the page (never cut off) */
+@media (min-width: 64rem) and (max-height: 56rem) { [data-variant="1"] .ok-side .chk-sum { position: static; } }   /* header + card taller than the window: the card scrolls with the page (never cut off) — the card is up to ≈50rem (20rem pane) + the folded 4.375rem header */
 @media (max-width: 63.9375rem) { .chk-grid > .ok-side { display: none; } }
 /* the order: Prüfen's list (items.css) one card step under the transfer, the totals closing the card on paper like its head.
    One card system on this page (user: „just the top section … borderless … audit“): every card a 1px frame and the 8px kit
