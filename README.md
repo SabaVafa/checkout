@@ -80,18 +80,17 @@ paths. Use the source pages listed in the table.
   offers „Erneut versuchen“ and „Andere Zahlungsart wählen“, instead of an endless spinner.
 - **Declined card** (Karte abgelehnt): the buyer stays on the review step with the order still open; retry, another card
   or another method for the same order.
-- **Thank-you page** (Bestätigung): Vorkasse shows the transfer card (GiroCode QR, copy buttons) first, then
-  „So geht es weiter“ with the order e-mails' five-step progress bar. Paid orders show „Bezahlt mit … · amount“ in the
-  order ticket instead. „Bestellstatus ansehen“ links logged-in customers to their orders and opens the login / sign-up
-  pop-up for guests.
+- **Thank-you page** (Bestätigung): Vorkasse shows the transfer card (GiroCode QR, copy buttons) under the thank-you
+  card, then the order. Paid orders show „Bezahlt mit … · amount“ in the order ticket instead of the transfer card. „Bestellstatus ansehen“ is shown only to logged-in customers and links to their orders; guests
+  get no login or sign-up offer on this page.
 - **Phones:** on Adresse and Zahlungsart the step button sits in the page under the form; on Prüfen and Karte abgelehnt
   the order button is in a fixed bar at the bottom.
 
 ## Open decisions
 
-- **Vorkasse deadlines:** the pages say „innerhalb von 10 Tagen“ and „nach 3 Tagen erinnern wir Sie per E-Mail“. These
-  are a proposal; Metzler has not decided them. The reminder mail must be set up in the shop or JTL-Wawi,
-  and the AGB wording must match.
+- **Vorkasse deadline:** the pages say „innerhalb von 10 Tagen“ and that the order is cancelled after that. This is a
+  proposal; Metzler has not decided it. The cancellation must be set up in the shop or JTL-Wawi, and the AGB wording
+  must match.
 - **Orders link:** `https://edelstahl-tuerklingel.de/Mein-Konto?bestellungen=1` is the usual JTL-Shop 5 address of the
   order list; check it on the live shop.
 
@@ -103,9 +102,8 @@ keyboard walk-through. Open points:
 
 | Point | Where |
 |---|---|
-| The progress bar's truck icon (USP-03) comes from another icon family than the others — a line-family truck is with the icon designer (`icons-for-designer/`) | Bestätigung |
 | Struck price „statt 209,00 €“ has no reference („UVP“ or lowest price of the last 30 days, § 11 PAngV) | product list, all pages |
 | Search field without a label; header icons, pop-up close and footer rating arrows under 44 px | kit header, modal, footer |
 
-The card icon on „Zahlung“ (progress bar) and the copy icon are drawn on the kit's grid and proposed as kit additions
-(`data-icon="zahlung-karte-vorschlag"`, `"kopieren-vorschlag"`).
+The copy icon is drawn on the kit's grid and proposed as a kit addition (`data-icon="kopieren-vorschlag"`); it and the
+icons of the removed progress bar are in `icons-for-designer/`.

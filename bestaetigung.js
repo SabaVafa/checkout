@@ -72,24 +72,13 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
   setTimeout(spacerGuard, 0);
 
   /* paid orders (?zahlung=Visa%20••••%201111): no transfer card; the ticket says „Zahlung: Bezahlt mit … · Betrag“ (UX review
-     2026-12-18 — no own card, the progress bar's ticked „Zahlung“ says it too); the details name the method */
+     2026-12-18 — no own card); the details name the method */
   var paid = new URLSearchParams(location.search).get('zahlung');
   if (paid) {
     $('[data-pay-vorkasse]').hidden = true;
     $('[data-pay-paid]').hidden = false;
     $('[data-paid-with]').textContent = paid;
     [].forEach.call(document.querySelectorAll('[data-pay-label]'), function (d) { d.textContent = paid; });   /* the left pane and the phone copy */
-    /* „So geht es weiter“ as the payment mail (02): Bestellung done, Zahlung current, Produktion next */
-    var SR = { done: ', erledigt', now: ', erledigt – aktueller Stand', next: ', als Nächstes', later: '' };
-    ['done', 'now', 'next', 'later', 'later'].forEach(function (st, i) {
-      var li = document.querySelectorAll('.ok-track__step')[i];
-      if (!li) return;
-      li.setAttribute('data-state', st);
-      if (st === 'now') li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-      li.querySelector('[data-track-sr]').textContent = SR[st];
-    });
-    var nowOpen = $('[data-now-open]'), nowPaid = $('[data-now-paid]');
-    if (nowOpen && nowPaid) { nowOpen.hidden = true; nowPaid.hidden = false; }
   }
 
   /* GiroCode (EPC QR, EPC069-12 v002): BCD / 002 / 1 (UTF-8) / SCT / BIC / name / IBAN / EUR amount / purpose / ref / text.
@@ -177,132 +166,10 @@ try { sessionStorage.removeItem('chk-reached'); } catch (e) {}
     });
   });
 
-  /* the account (user: login / signup from one button in the thank-you card, in a pop-up): the kit login modal as a native
-     <dialog> (focus stays inside, Esc closes, focus returns to the button) with the kit Tabs „Konto anlegen“ | „Anmelden“.
-     Both buttons say „Bestellstatus ansehen“: a guest gets this dialog; done (or ?konto=1 in the prototype = logged in) the
-     button is the link to the account's orders */
-  var dlg = $('#ok-auth'), openBtn = $('[data-auth-open]'), member = $('[data-member]');
-  function asMember(msg) { openBtn.hidden = true; member.hidden = false; if (msg) toast(msg); }
-  if (new URLSearchParams(location.search).get('konto')) asMember();
-  var tabs = [].slice.call(dlg.querySelectorAll('[role="tab"]'));
-  function panelOf(t) { return document.getElementById(t.getAttribute('aria-controls')); }
-  function firstField(p) { return p.querySelector('input:not([readonly])'); }
-  function current() { return tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]; }
-  /* the switch (user 2026-12-18: „smooth and professional“): ONE teal ink under the tabs glides to the chosen tab (CSS
-     transition; the tab text colour turns with it), and the panels cross-fade in the grid cell they share — the old one fades
-     out with a 6px slide against the direction of travel, the new one follows from 6px on the other side. A switch mid-way
-     starts from what is on screen (never both panels at full, never one left half-faded); reduced motion: a plain swap */
-  var bar = dlg.querySelector('[role="tablist"]'), calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  var EASE_OUT = 'cubic-bezier(0.2, 0, 0, 1)', EASE_IN_OUT = 'cubic-bezier(0.4, 0, 0.2, 1)', runs = [];
-  var ink = document.createElement('span');
-  ink.className = 'ok-auth__ink'; ink.setAttribute('aria-hidden', 'true');
-  bar.appendChild(ink); bar.classList.add('has-ink');   /* the tabs' own underline gives way to the ink */
-  function placeInk(jump) {   /* jump: no glide (on open, on a resize) */
-    if (!bar.offsetWidth) return;   /* the closed pop-up: placed when it opens */
-    var t = current(), b = bar.getBoundingClientRect(), r = t.getBoundingClientRect();
-    var k = b.width / parseFloat(getComputedStyle(bar).width) || 1;   /* the pop-up's lift scales it while it opens (offsetWidth would round) */
-    if (jump) bar.classList.add('is-still');
-    ink.style.width = r.width / k / 16 + 'rem';
-    ink.style.transform = 'translateX(' + ((r.left - b.left) / k - bar.clientLeft) / 16 + 'rem)';
-    if (jump) { void ink.offsetWidth; bar.classList.remove('is-still'); }
-  }
-  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { placeInk(true); }); ro.observe(bar); tabs.forEach(function (t) { ro.observe(t); }); }
-  else window.addEventListener('resize', function () { placeInk(true); });
-  function settle() {   /* ends a running switch at once: the old panel hidden for good, the new one at rest */
-    runs.forEach(function (a) { a.onfinish = null; a.cancel(); });
-    runs = [];
-    tabs.forEach(function (x) { var p = panelOf(x); p.classList.remove('is-leaving'); p.inert = false; });
-  }
-  function seen(p) {   /* how the panel looks right now: [opacity, transform] (hidden and not fading out = gone) */
-    if (p.hidden && !p.classList.contains('is-leaving')) return ['0', 'none'];
-    var cs = getComputedStyle(p);
-    return [cs.opacity, cs.transform];
-  }
-  function select(t, focusTab) {
-    var from = current();
-    if (t === from) { if (focusTab) t.focus(); return; }
-    var out = panelOf(from), inn = panelOf(t), motion = !!out.animate && !(calm && calm.matches);
-    var so = motion ? seen(out) : null, si = motion ? seen(inn) : null;   /* read before a running switch is cut */
-    settle();
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute('aria-selected', on ? 'true' : 'false');
-      x.tabIndex = on ? 0 : -1;
-      x.classList.toggle('tabs__tab--active', on);
-      panelOf(x).hidden = !on;
-    });
-    placeInk(!motion);
-    if (focusTab) t.focus();
-    if (!motion) return;
-    /* the old panel stays on screen while it fades, but is out of reach at once (no focus, not read out, no clicks) */
-    var dir = tabs.indexOf(t) > tabs.indexOf(from) ? 1 : -1, px = function (n) { return 'translateX(' + n * dir / 16 + 'rem)'; };
-    out.classList.add('is-leaving'); out.inert = true;
-    var a = out.animate([{ opacity: so[0], transform: so[1] }, { opacity: 0, transform: px(-6) }], { duration: 140, easing: EASE_IN_OUT, fill: 'forwards' });
-    var b = inn.animate([{ opacity: si[0], transform: si[0] === '0' ? px(6) : si[1] }, { opacity: 1, transform: 'none' }],
-      { duration: 240, delay: si[0] === '0' ? 100 : 0, easing: EASE_OUT, fill: 'backwards' });   /* enters as the old one is almost gone */
-    a.onfinish = function () { out.classList.remove('is-leaving'); out.inert = false; a.cancel(); };   /* hidden first, then the held 0 let go: no flash */
-    b.onfinish = function () { runs = []; };
-    runs = [a, b];
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t); });
-    t.addEventListener('keydown', function (e) {   /* arrow keys move between the two tabs (ARIA tabs pattern) */
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      if (e.repeat && runs.length) return;   /* a held arrow key: one switch at a time, no flicker */
-      select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
-    });
-  });
-  dlg.addEventListener('close', settle);   /* closed mid-switch: it opens again at rest */
-  openBtn.addEventListener('click', function () {
-    settle();
-    dlg.showModal();
-    placeInk(true);
-    var p = panelOf(tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]);
-    var f = p.id === 'ok-login' ? $('#ok-li-pw') : firstField(p);   /* login: the e-mail is filled in, so the password */
-    if (f) f.focus();
-  });
-  dlg.querySelector('[data-auth-close]').addEventListener('click', function () { dlg.close(); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   /* a click on the backdrop */
-
-  /* kit field errors (the field's red line + message on its border) */
-  function fieldErr(input, msg) {
-    var w = input.closest('.field-wrapper'), e = w.querySelector('.field__error');
-    w.classList.toggle('field--error', !!msg);
-    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (!msg) { if (e) e.remove(); return true; }
-    if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = input.id + '-e'; w.appendChild(e); }
-    e.textContent = msg;
-    return false;
-  }
-  /* show / hide the password, as on the address step */
-  [].forEach.call(dlg.querySelectorAll('[data-eye]'), function (eye) {
-    var pw = eye.parentNode.querySelector('input');
-    eye.addEventListener('click', function () {
-      var show = pw.type === 'password';
-      pw.type = show ? 'text' : 'password';
-      eye.setAttribute('aria-pressed', show ? 'true' : 'false');
-      eye.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort anzeigen');
-    });
-  });
-  var regPw = $('#ok-pw'), liMail = $('#ok-li-mail'), liPw = $('#ok-li-pw');
-  function regCheck() { var v = regPw.value.trim(); return fieldErr(regPw, !v ? 'Bitte wählen Sie ein Passwort' : v.length < 8 ? 'Mindestens 8 Zeichen' : ''); }
-  regPw.addEventListener('input', function () { if (regPw.getAttribute('aria-invalid') === 'true') regCheck(); });
-  $('#ok-acc').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!regCheck()) { regPw.focus(); return; }
-    dlg.close();
-    asMember('Ihr Kundenkonto ist angelegt – die Bestellung ist darin gespeichert.');
-  });
-  $('#ok-login').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var okMail = fieldErr(liMail, !liMail.value.trim() ? 'Bitte E-Mail-Adresse eingeben' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(liMail.value.trim()) ? '' : 'Bitte gültige E-Mail-Adresse eingeben');
-    var okPw = fieldErr(liPw, liPw.value ? '' : 'Bitte Passwort eingeben');
-    if (!okMail) { liMail.focus(); return; }
-    if (!okPw) { liPw.focus(); return; }
-    dlg.close();
-    asMember('Sie sind angemeldet – die Bestellung ist in Ihrem Konto gespeichert.');
-  });
+  /* „Bestellstatus ansehen“ only for logged-in customers: the link to the account's orders (?konto=1 in the prototype). Guests
+     get no account offer on this page (user 2026-12-18: login / sign-up here is not feasible) */
+  var member = $('[data-member]');
+  if (member && new URLSearchParams(location.search).get('konto')) member.hidden = false;
 
   /* print (blocked in some previews: then a note) */
   [].forEach.call(document.querySelectorAll('[data-print]'), function (b) {   /* the thank-you card */
