@@ -227,10 +227,9 @@
     if (quiet && msg) return false;
     w.classList.toggle('field--error', !!msg);
     el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (!msg) { if (e) e.remove(); return true; }
     if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = el.id + '-e'; w.appendChild(e); }
-    e.textContent = msg;
-    return false;
+    e.textContent = msg; e.hidden = !msg;   /* kept empty and hidden when fixed: the field's aria-describedby always finds it */
+    return !msg;
   }
   fields.forEach(function (el) {
     el.addEventListener('blur', function () { if (el.value.trim() || el.parentNode.classList.contains('field--error')) mark(el); });

@@ -2,6 +2,15 @@
 /* Kasse · „Prüfen“ — prototype behaviour (accordion, summary band, voucher, demo toasts). No network requests. */
 (function () {
   var root = document.documentElement;
+  /* a11y audit 2026-12-18: every field already points to its error message (aria-describedby „…-e“) — the empty, hidden box is
+     made at load, so the reference never points nowhere (the field scripts fill it on an error and empty it when fixed) */
+  [].forEach.call(document.querySelectorAll('[aria-describedby]'), function (el) {
+    el.getAttribute('aria-describedby').split(/\s+/).forEach(function (id) {
+      if (!/-e$/.test(id) || id !== el.id + '-e' || document.getElementById(id)) return;
+      var e = document.createElement('span'); e.className = 'field__error'; e.id = id; e.hidden = true;
+      el.parentNode.appendChild(e);
+    });
+  });
   /* ── a refresh starts the prototype over (user, 8 Dec 2026: „after refresh go back to the default version“): the browser would
      restore typed values, ticks and the chosen options — every control goes back to its markup default and the page opens at
      the top. Moving between pages (links, back / forward) keeps everything as it is ── */
@@ -729,10 +738,9 @@
       var msg = problem(el), w = el.parentNode, e = w.querySelector('.field__error');
       w.classList.toggle('field--error', !!msg);
       el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      if (!msg) { if (e) e.remove(); return true; }
       if (!e) { e = document.createElement('span'); e.className = 'field__error'; e.id = el.id + '-e'; w.appendChild(e); }
-      e.textContent = msg;
-      return false;
+      e.textContent = msg; e.hidden = !msg;   /* kept empty and hidden when fixed: the field's aria-describedby always finds it */
+      return !msg;
     };
     /* „Adresse des Karteninhabers gleicht Rechnungsadresse“: ticked = the billing address from step 1 goes to the provider;
        unticked = the cardholder's own address (needed for 3-D Secure) */
@@ -741,7 +749,7 @@
     same.addEventListener('change', function () {
       same.nextElementSibling.classList.toggle('checked-filter', same.checked);
       slide(addr, !same.checked);
-      if (same.checked) addrFields.forEach(function (el) { var w = el.parentNode, e = w.querySelector('.field__error'); w.classList.remove('field--error'); if (e) e.remove(); });
+      if (same.checked) addrFields.forEach(function (el) { var w = el.parentNode, e = w.querySelector('.field__error'); w.classList.remove('field--error'); el.setAttribute('aria-invalid', 'false'); if (e) { e.textContent = ''; e.hidden = true; } });
       else addrFields[0].focus({ preventScroll: true });
     });
     var fields = [num, nameIn, exp, cvc].concat(addrFields);

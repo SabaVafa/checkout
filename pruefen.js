@@ -293,19 +293,26 @@
   }
   /* the failure at every order button: the warning line above, the retry label, the text link under (phones: above and
      under the bar's button row); off = the button as it was */
+  /* a11y audit 2026-12-18: focus lands on the retry button, so the button is described by the warning — screen readers read
+     „es wurde nichts bezahlt“ with it (a status region added with its text is not reliably announced). The button's own
+     description (the hidden total on phones) is kept and restored */
   function ppMark(on) {
     var changed = false;
-    [].forEach.call(document.querySelectorAll('[data-order]'), function (b) {
+    [].forEach.call(document.querySelectorAll('[data-order]'), function (b, i) {
       var host = b.closest('.kaufleiste__inner') || b;
       var note = host.previousElementSibling, link = host.nextElementSibling;
       if (note && note.classList.contains('chk-ppnote')) { note.remove(); changed = true; }
       if (link && link.classList.contains('chk-pplink')) { link.remove(); changed = true; }
       if (b._label0) { b.innerHTML = b._label0; b._label0 = null; }
+      if (b._desc0 !== undefined) { if (b._desc0) b.setAttribute('aria-describedby', b._desc0); else b.removeAttribute('aria-describedby'); b._desc0 = undefined; }
       if (!on) return;
       b._label0 = b.innerHTML;
       b.innerHTML = b.innerHTML.replace('Zahlungspflichtig bestellen', 'Erneut mit PayPal versuchen');
       note = document.createElement('div');
       note.className = 'alert alert-warning alert--flat alert--compact chk-ppnote';
+      note.id = 'chk-ppnote-' + i;
+      b._desc0 = b.getAttribute('aria-describedby') || '';
+      b.setAttribute('aria-describedby', (note.id + ' ' + b._desc0).trim());
       note.setAttribute('role', 'status');
       note.innerHTML = '<span class="alert__icon" aria-hidden="true">' + PP_WARN + '</span><div class="alert__body"><p class="alert__title">PayPal lädt gerade nicht – es wurde nichts bezahlt.</p></div>';
       host.parentNode.insertBefore(note, host);
