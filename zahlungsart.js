@@ -46,10 +46,19 @@
 
   /* ── closed Rechnungsadresse: „Lieferadresse entspricht der Rechnungsadresse“ when both address blocks match; otherwise its own
      address line (head note on wide cards, the line under the head on narrow ones) ── */
+  /* the same match closes the Lieferadresse group on load (user 2026-12-18: „if the Lieferadresse is the same as the Rechnung,
+     collapse its dropdown by default“) — the closed head shows the note instead of a repeated address; a different delivery
+     address stays open */
   [].forEach.call(document.querySelectorAll('[data-same-as]'), function (note) {
     var text = function (id) { var dd = document.querySelector('#' + id + ' dd'); return dd ? dd.textContent.replace(/\s+/g, ' ').trim() : ''; };
     var own = text(note.getAttribute('data-own'));
-    if (own && own !== text(note.getAttribute('data-same-as'))) note.textContent = own;
+    if (own && own !== text(note.getAttribute('data-same-as'))) { note.textContent = own; return; }
+    var grp = note.closest('.chk-grp'), tg = grp && grp.querySelector('[data-acc]'), body = tg && document.getElementById(tg.getAttribute('aria-controls'));
+    if (!body || tg.getAttribute('aria-expanded') !== 'true') return;
+    tg.setAttribute('aria-expanded', 'false');
+    grp.classList.remove('is-open');
+    body.classList.remove('is-open');
+    body.setAttribute('inert', '');
   });
 
   /* ── step numbers in the exact middle of their box (user, 8 Dec 2026: „the number must be center aligned“): the bar's labels
