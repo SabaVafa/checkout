@@ -44,12 +44,12 @@ paths. Use the source pages listed in the table.
 
 ## Prototype-only parts (not to build)
 
-- **Corner switches** (top left on Adresse, Prüfen and Bestätigung) compare design variants and demo states. The choice stays for the
+- **Corner switches** (top left on Prüfen and Bestätigung) compare design variants and demo states. Adresse has none: its
+  form is one continuous card (`adresse2.css` on top of `adresse.css`) with the PayPal Express-Kasse above it. The choice stays for the
   visit (sessionStorage) and can be set from the URL:
 
   | Page | Switch | URL |
   |---|---|---|
-  | Adresse | Variante 2: one continuous form | `?adresse=2` |
   | Prüfen | Variante 2: details in one row | `?ansicht=reihe` / `?ansicht=karten` |
   | Prüfen | Demo: PayPal does not load | `?zahlung=paypal&paypal=fehler` |
   | Bestätigung | Demo: logged in („Bestellstatus ansehen“ shown) | `?konto=1` / `?konto=0` |

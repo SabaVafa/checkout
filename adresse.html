@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=8">
   <link rel="stylesheet" href="adresse.css?v=25">
-  <link rel="stylesheet" href="adresse2.css?v=9">
+  <link rel="stylesheet" href="adresse2.css?v=10">
   <link rel="stylesheet" href="touch.css?v=5">
 </head>
 <body>
@@ -67,26 +67,6 @@
             </nav>
           </div>
           <div class="chk-main">
-<!-- adr-v2 -->
-            <div class="chk-vswitch" title="Variante 2: Ein durchgehendes Formular">
-              <div class="form-switch"><input class="form-switch-input" type="checkbox" role="switch" id="adr-v2"><label class="form-switch-label sr-only" for="adr-v2">Variante 2: Ein durchgehendes Formular</label></div>
-              <script>
-                /* prototype switch (15 Dec 2026): Variante 2 = the same form as one continuous card (html[data-adr="2"], adresse2.css);
-                   the choice stays for the visit (sessionStorage) and ?adresse=2 / ?adresse=1 set it from a link — before the first paint */
-                (function () {
-                  var sw = document.getElementById('adr-v2'), on = false;
-                  function set(v) { document.documentElement.setAttribute('data-adr', v ? '2' : '1'); try { sessionStorage.setItem('chk-adr', v ? '2' : '1'); } catch (e) {} }
-                  try {
-                    var q = new URLSearchParams(location.search).get('adresse');
-                    on = q ? q === '2' : sessionStorage.getItem('chk-adr') === '2';
-                  } catch (e) {}
-                  sw.checked = on; set(on);
-                  var w = sw.closest('.chk-vswitch'); if (w && w.parentNode !== document.body) document.body.insertBefore(w, document.body.firstChild);   /* corner of the page */
-                  sw.addEventListener('change', function () { set(sw.checked); });
-                })();
-              </script>
-            </div>
-<!-- /adr-v2 -->
 <!-- adr-express-row -->
             <section class="adr-xp" aria-labelledby="adr-xp-h">
               <h2 class="pay-sec__h" id="adr-xp-h">Express-Kasse</h2>
