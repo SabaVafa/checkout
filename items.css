@@ -117,7 +117,7 @@
   .ck-item__sum > .ck-item__sum-price { grid-column: 1 / -1; order: 1; justify-content: space-between; margin: var(--sp-2) 0 0; }   /* „Konfiguration ansehen“ → price line 1rem */
 }
 /* ── Set = ONE entry, as in the cart (Cross-sell 18–21 Dec 2026, cart.css .ck-set), read-only like the other entries here (no
-   Ändern / Entfernen / „Set entfernen“): a collage of the set's products in the image tile, the kit sale badge over the set
+   Ändern / Entfernen / „Set entfernen“): the set's own product photo in the normal image tile (cart 08e6f76, was a collage), the kit sale badge over the set
    name, „Set-Farbe“, then „Im Set enthalten“ — paper panel without a frame, each product laid out as a normal entry (44px
    thumbnail, 16px name, Stückpreis | Anzahl, Artikelnummer | Hersteller, „Konfiguration ansehen“ ↔ „Preis im Set“ with the
    struck regular price; the breakdown opens as lines) — and its last row „Set-Vorteil“ + „Gesamtpreis Set“ ── */
@@ -125,9 +125,6 @@
 .ck-set__title { min-width: 0; }
 .ck-set__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
 .ck-set__badge { display: inline-flex; align-items: center; padding: 0.125rem 0.5rem; border-radius: var(--r-m); background: var(--red); color: var(--white); font-size: 0.8125rem; font-weight: 700; line-height: 1.35; }   /* kit sale badge: Metzler red, white bold (5.0:1) */
-.ck-set .ck-set__media { grid-template: 1fr 1fr / 1fr 1fr; gap: 0.25rem; padding: 0.375rem; place-items: stretch; }   /* collage: the first product large on the left, the other two stacked */
-.ck-set .ck-set__media img { position: static; inset: auto; width: 100%; height: 100% !important; min-height: 0; object-fit: contain; border-radius: var(--r-m); background: var(--white); }
-.ck-set .ck-set__media img:first-child { grid-row: 1 / span 2; }
 .ck-item__main > .ck-set__inc { grid-column: 1 / -1; }
 .ck-set__cap { margin: 0 0 var(--sp-2); font-size: var(--text-body-sm); font-weight: 700; color: var(--schwarz); }
 .ck-set__box { padding: 0 var(--sp-4); border-radius: var(--r-l); background: var(--paper-white); }   /* no frame (cart, user 2026-12-21) */
