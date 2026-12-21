@@ -70,7 +70,7 @@ paths. Use the source pages listed in the table.
 
 ## Behaviour to build
 
-- **Delivery country with its own shop** (Adresse): Schweiz, Frankreich, Italien and Luxemburg show a note under „Land“
+- **Delivery country with its own shop** (Adresse): Schweiz (metzlergmbh.ch) and Luxemburg (metzlergmbh.lu) show a note under „Land“
   with a button to that country's shop and „Anderes Lieferland wählen“; the step does not continue while one of them is
   the delivery country. Only the delivery country counts — the billing country only when the delivery address is the
   same. Shop URLs and wording come from the live country dialog (see `SHOPS` in `adresse.js`).

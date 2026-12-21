@@ -145,11 +145,11 @@
   /* delivery countries with their own Metzler shop (user 2026-12-17): this shop does not deliver there, so a note
      under Land names the country's shop (wording from the live country dialog) and offers it or another country. Only the
      country the parcel goes to counts: the billing Land while „Lieferadresse entspricht …“ is ticked, else the
-     delivery Land — a Swiss billing address with delivery to Germany passes */
+     delivery Land — a Swiss billing address with delivery to Germany passes.
+     Only Schweiz and Luxemburg (user 2026-12-21, the live shop list: metzlergmbh.ch, metzlergmbh.lu) — Frankreich and
+     Italien have no own shop and get no note */
   var SHOPS = {
     CH: { nach: 'in die Schweiz', fuer: 'Für die Schweiz', text: 'Dort kaufen Sie in CHF, zahlen mit TWINT und erhalten Ihre Ware verzollt – ohne Überraschung an der Grenze.', url: 'https://metzlergmbh.ch', go: 'Zum Schweizer Shop' },
-    Frankreich: { nach: 'nach Frankreich', fuer: 'Für Frankreich', text: 'Dort kaufen Sie in Euro, mit passenden Zahlarten und Lieferung nach Frankreich.', url: 'https://metzler.fr', go: 'Zum französischen Shop' },
-    Italien: { nach: 'nach Italien', fuer: 'Für Italien', text: 'Dort kaufen Sie in Euro, mit passenden Zahlarten und Lieferung nach Italien.', url: 'https://metzler.it', go: 'Zum italienischen Shop' },
     Luxemburg: { nach: 'nach Luxemburg', fuer: 'Für Luxemburg', text: 'Dort kaufen Sie auf Deutsch oder Französisch, mit passenden Zahlarten und Lieferung nach Luxemburg.', url: 'https://metzlergmbh.lu', go: 'Zum luxemburgischen Shop' }
   };
   var same = $('adr-same');
