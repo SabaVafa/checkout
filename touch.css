@@ -29,7 +29,12 @@ html:root { --page-inset: max(1.25rem, env(safe-area-inset-left, 0px), env(safe-
 /* ═══ Accessibility (WCAG 2.2 AA) — audit 8 Dec 2026 ═══ */
 /* 1.4.3: the kit's resting field label (graphite-500, 2.4–2.6:1) → graphite-600 (≥ 5:1 on white and paper) */
 .field-wrapper label, .chk-voucher__label { color: var(--color-graphite-600); }
-/* 1.4.3: AGB / Widerrufsrecht links in the info notice were the kit info blue on paper = 4.39:1 → the darker info shade (≈ 6:1) */
-.chk-terms .alert__title a { color: color-mix(in srgb, var(--color-info) 78%, black); }
+/* info notes in the kit Alerts v3.06 „Hauch“ (as the cart, 2026-12-21): the info blue only as a hint — background 2.5 %
+   (#F9FBFE), frame 18 % (#D1E5FA), icon box 8 % (#EBF4FD), the icon itself info blue; title, text and links Digital Black
+   (links bold + underlined = kit .alert__link). Replaces the darker-blue AGB / Widerrufsrecht links (1.4.3, audit 8 Dec) */
+.alert-info { --a-title: var(--color-digital-black); --a-bg: color-mix(in srgb, var(--a) 2.5%, var(--color-white));
+  --a-line: color-mix(in srgb, var(--a) 18%, var(--color-white)); --a-chip: color-mix(in srgb, var(--a) 8%, var(--color-white)); }
+.alert-info .alert__text { color: var(--color-digital-black); }
+.alert-info .alert__title a, .alert-info .alert__text a { color: var(--color-digital-black); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
 /* 2.4.7: the step links („Adresse bearbeiten (Schritt 1 …)“) show keyboard focus as their hover look (kit v2.33: no ring) —
    darker dot and a thicker teal underline, in pruefen.css / zahlungsart.css (.chk-steps a.nx-flow__step:focus-visible) */

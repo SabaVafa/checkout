@@ -27,6 +27,12 @@
 .chk-sum .nx-csum__row--total > :last-child, .chk-bar .nx-csum__row--total > :last-child { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .chk-sum .nx-csum__row--sub, .chk-sum .chk-sum__ship, .chk-bar .nx-csum__row--sub, .chk-bar .chk-sum__ship { margin-top: 0.25rem; font-size: 0.875rem; color: var(--color-graphite-600); font-variant-numeric: tabular-nums; }
 .chk-sum__ship .nx-link { color: var(--color-teal); }
+/* the shipping date on every step (user 2026-12-21: „along the checkout, what if we show the shipping date?“) — lead UI review:
+   not its own row (a date in the amounts column read like a charge), but a second line of the shipping line, left under
+   „Versandkosten · DHL Paket“ in the same grey, worded like Zahlungsart's Versandart box („Versand: …“); the right column
+   keeps only amounts. Phones (Prüfen): it moves into the order bar with the cost line */
+.chk-sum__ship > :first-child { min-width: 0; }
+.chk-sum__when { display: block; margin-top: 0.125rem; font-variant-numeric: tabular-nums; }
 .chk-sum__carrier { color: var(--color-graphite-600); }
 
 /* list scrollbar = the side cart's (Cross-sell, 17 Dec 2026, user: „professional and unique“): no system arrows or grey slab — a 4px

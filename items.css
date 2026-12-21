@@ -116,5 +116,44 @@
   .ck-item__sum > .ck-cfg-toggle { grid-column: 1 / -1; justify-self: start; }
   .ck-item__sum > .ck-item__sum-price { grid-column: 1 / -1; order: 1; justify-content: space-between; margin: var(--sp-2) 0 0; }   /* „Konfiguration ansehen“ → price line 1rem */
 }
+/* ── Set = ONE entry, as in the cart (Cross-sell 18–21 Dec 2026, cart.css .ck-set), read-only like the other entries here (no
+   Ändern / Entfernen / „Set entfernen“): a collage of the set's products in the image tile, the kit sale badge over the set
+   name, „Set-Farbe“, then „Im Set enthalten“ — paper panel without a frame, each product laid out as a normal entry (44px
+   thumbnail, 16px name, Stückpreis | Anzahl, Artikelnummer | Hersteller, „Konfiguration ansehen“ ↔ „Preis im Set“ with the
+   struck regular price; the breakdown opens as lines) — and its last row „Set-Vorteil“ + „Gesamtpreis Set“ ── */
+.chk-items { --red: var(--color-red); --r-m: var(--radius); }
+.ck-set__title { min-width: 0; }
+.ck-set__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
+.ck-set__badge { display: inline-flex; align-items: center; padding: 0.125rem 0.5rem; border-radius: var(--r-m); background: var(--red); color: var(--white); font-size: 0.8125rem; font-weight: 700; line-height: 1.35; }   /* kit sale badge: Metzler red, white bold (5.0:1) */
+.ck-set .ck-set__media { grid-template: 1fr 1fr / 1fr 1fr; gap: 0.25rem; padding: 0.375rem; place-items: stretch; }   /* collage: the first product large on the left, the other two stacked */
+.ck-set .ck-set__media img { position: static; inset: auto; width: 100%; height: 100% !important; min-height: 0; object-fit: contain; border-radius: var(--r-m); background: var(--white); }
+.ck-set .ck-set__media img:first-child { grid-row: 1 / span 2; }
+.ck-item__main > .ck-set__inc { grid-column: 1 / -1; }
+.ck-set__cap { margin: 0 0 var(--sp-2); font-size: var(--text-body-sm); font-weight: 700; color: var(--schwarz); }
+.ck-set__box { padding: 0 var(--sp-4); border-radius: var(--r-l); background: var(--paper-white); }   /* no frame (cart, user 2026-12-21) */
+.ck-set:nth-of-type(2n) .ck-set__box, .ck-set:hover .ck-set__box { background: var(--white); }
+.ck-set__list { margin: 0; padding: 0; list-style: none; }
+.ck-set .ck-set__item { grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4) 0; background: none; }
+.ck-set .ck-set__item:hover { background: none; }
+.ck-set .ck-set__item + .ck-set__item { border-top: 0.0625rem solid var(--graphite-300); }
+.ck-set .ck-set__thumb { width: 2.75rem; height: 2.75rem; border-radius: var(--r-m); }
+.ck-set .ck-set__iname { margin: 0; font-size: var(--text-body); line-height: 1.35; }
+.ck-set .ck-set__item .ck-item__total { font-size: var(--text-body); }
+.ck-set .ck-set__item .ck-item__main { row-gap: var(--sp-3); container: none; }   /* the products follow the set entry's width (name ↔ Stückpreis | Anzahl side by side, as in the cart), not their own narrower column */
+.ck-set .ck-set__item .ck-item__sum { padding-top: var(--sp-3); }
+.ck-set .ck-set__item .ck-cfg { padding: 0; border: 0; border-top: 0.0625rem solid var(--graphite-300); border-radius: 0; background: none; }
+.ck-set__foot { padding: var(--sp-4) 0; border-top: 0.0625rem solid var(--graphite-300); }
+.ck-set__sums { display: grid; grid-template-columns: auto auto; justify-content: end; align-items: baseline; column-gap: var(--sp-4); row-gap: var(--sp-1); margin: 0; }   /* label + amount pairs on the right, like the entries' price row */
+.ck-set__row { display: contents; }
+.ck-set__row dt { justify-self: end; font-size: var(--text-body-sm); font-weight: 700; color: var(--schwarz); }
+.ck-set__row dd { justify-self: end; margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ck-set__save dt { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.ck-set__save dd { font-size: var(--text-body-sm); font-weight: 700; color: var(--green-text); }   /* the saving in the success green */
+.ck-set__count { font-size: var(--text-caption); font-weight: 400; color: var(--graphite-700); }
+@media (max-width: 35rem) {
+  .ck-set__box { padding: 0 var(--sp-3); }
+  .ck-set .ck-set__item { grid-template-columns: 2.5rem minmax(0, 1fr); padding: var(--sp-3) 0; }
+  .ck-set .ck-set__thumb { width: 2.5rem; height: 2.5rem; }
+}
 @media (pointer: coarse) { .ck-cfg-toggle { min-height: 2.75rem; } .ck-item__sum .ck-cfg-toggle { margin-block: -0.6875rem; } }
 @media (prefers-reduced-motion: reduce) { .ck-cfg-toggle svg, .ck-item { transition: none; } }

@@ -761,7 +761,7 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-side .chk-sum__edit { display: inline-flex; align-items: center; position: absolute; right: 0; top: calc((1.25rem * 1.25 - 2.75rem) / 2 - 0.0625rem); min-height: 2.75rem;
     font-size: 0.875rem; font-weight: 500; line-height: 1.25; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
   [data-variant="1"] .chk-side .chk-sum__edit:hover, [data-variant="1"] .chk-side .chk-sum__edit:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
-  [data-variant="1"] .chk-side .chk-sum__head > .chk-sum__title { padding-right: 6rem; }
+  [data-variant="1"] .chk-side .chk-sum__head:has(> .chk-sum__edit) > .chk-sum__title { padding-right: 6rem; }   /* only while the link is there (removed on Adresse and Zahlungsart, user 2026-12-21) */
 }
 /* a narrow pane (22rem, 64–75rem windows) has no room for title + count + link in one line: the count takes a second line
    under the title inside the same height (the padding gives it up), so the hairline still meets the header divider */
