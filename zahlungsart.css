@@ -65,7 +65,10 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
    on the main column: logo on its left edge (balances the way back on its right edge, = the cards' edges). No hairline; the paper
    summary pane runs from the window top over the header's right part (see Frame) */
 @media (min-width: 64rem) {
-  html[data-v="1"] .chk-hdr { padding: var(--space-8) 0 calc(1.125rem * 1.25); border-bottom: 0.0625rem solid var(--color-graphite-200); }   /* divider (user: „we need divider for the heading section“): 2rem + logo row + 1.40625rem (= the pane title's line) puts it on the „Bestellübersicht“ hairline — one line through both panes; the paper pane covers its right part */   /* 2rem: the pane's one head step (user: „make the top and bottom paddings consistent“) */
+  /* title band (lead design review 2026-12-21, user: „minimum top/bottom paddings … must look perfect“): 1rem above and below the
+   1.75rem logo row (61px band, was 83px); logo, back link and „Bestellübersicht“ on one centre line (title box from 1.0625rem,
+   1.5625rem line, 1.0625rem + the 1px hairline under it = the header divider); divider → step bar 1rem */
+html[data-v="1"] .chk-hdr { padding: var(--space-4) 0; border-bottom: 0.0625rem solid var(--color-graphite-200); }   /* divider (user: „we need divider for the heading section“): 2rem + logo row + 1.40625rem (= the pane title's line) puts it on the „Bestellübersicht“ hairline — one line through both panes; the paper pane covers its right part */   /* 2rem: the pane's one head step (user: „make the top and bottom paddings consistent“) */
   html[data-v="1"] .chk-hdr { container-type: inline-size; }   /* 100cqw = window width without the scrollbar */
   html[data-v="1"] .chk-hdr__row { margin-inline: calc(-1 * (var(--page-inset) + max(0rem, (100cqw - var(--page-max)) / 2))); grid-template-columns: var(--v1-cols); column-gap: 0; height: 1.75rem; align-content: center; }   /* = .chk-grid: out of the kit container to the window edges; row = logo height (the 2.75rem tap areas overhang it evenly) */
   /* logo in proportion to the page (user: „the logo size must be adjusted proportionally“): 1.75rem high (≈ 208 px wide) — one
@@ -146,15 +149,15 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
 @media (min-width: 64rem) {
   [data-variant="1"] .chk-grid { margin-inline: calc(-1 * var(--chk-out)); grid-template-columns: var(--v1-cols); column-gap: 0; }   /* out of the kit container (page inset + the margin beyond 100rem) to the window edges */
   [data-variant="1"] .chk-top, [data-variant="1"] .chk-main { grid-column: main; }
-  [data-variant="1"] .chk-top { padding-top: calc(1.125rem * 1.25); }   /* divider → step bar = logo row → divider: the line sits midway */
-  [data-variant="1"] .chk-grid > .chk-side { grid-column: pane; margin-top: calc(-1 * (var(--space-8) + 1.75rem + 1.125rem * 1.25 + 0.0625rem)); background: var(--color-paper); }   /* the pane itself is the paper, up through the logo row (2 + 1.75rem) to the window top */
+  [data-variant="1"] .chk-top { padding-top: var(--space-4); }   /* divider → step bar = logo row → divider: the line sits midway */
+  [data-variant="1"] .chk-grid > .chk-side { grid-column: pane; margin-top: calc(-1 * (2 * var(--space-4) + 1.75rem + 0.0625rem)); background: var(--color-paper); }   /* the pane itself is the paper, up through the logo row (2 + 1.75rem) to the window top */
   [data-variant="1"] .chk-side::after { content: none; }   /* it already ends at the window edge */
   /* equal padding left and right: 3rem (≤ 75rem 2.5rem); bottom 2.5rem to the last badge's text (its 1.4 line adds 0.125rem) */
-  [data-variant="1"] .chk-side .chk-sum { max-width: var(--v1-pane); margin: 0; padding: var(--space-8) var(--v1-pad); }   /* 2rem to the title text above = 2rem under the last badge */
+  [data-variant="1"] .chk-side .chk-sum { max-width: var(--v1-pane); margin: 0; padding: calc(var(--space-4) + 0.125rem) var(--v1-pad) var(--space-8); }   /* 2rem to the title text above = 2rem under the last badge */
   /* title left on the summary's text edge like every other line of the pane (it was the only centred text there).
      Line 1.25 (its glyph box ≈ 1.1em sits 0.0625rem inside): pulled up by that, so the text starts 2.5rem under the pane top;
      1.25rem from the text to its hairline (padding 1.25rem less the same 0.0625rem) */
-  [data-variant="1"] .chk-side .chk-sum__title { display: block; height: auto; margin: -0.0625rem 0 var(--space-4); padding: 0 0 calc(var(--space-8) - 0.1875rem - 0.15625rem); font-size: 1.25rem; line-height: 1.25; text-align: left; }   /* the side cart's title: 1.25rem, on the text edge (user: centred „doesn't look professional“); its 0.15625rem taller line comes off the padding, so the hairline stays on the header divider */
+  [data-variant="1"] .chk-side .chk-sum__title { display: block; height: auto; margin: -0.0625rem 0 var(--space-4); padding: 0 0 calc(var(--space-4) + 0.0625rem); font-size: 1.25rem; line-height: 1.25; text-align: left; }   /* the side cart's title: 1.25rem, on the text edge (user: centred „doesn't look professional“); its 0.15625rem taller line comes off the padding, so the hairline stays on the header divider */
   /* its hairline meets the header divider (user: „gap between borders“): drawn from the pane's left edge to the window edge
      (the section clips it), on the title's own 1px border line, which stays transparent so nothing below moves */
   [data-variant="1"] .chk-side .chk-sum__title { position: relative; border-bottom-color: transparent; }
@@ -795,12 +798,8 @@ body { background: var(--color-white); }   /* white page (kit) — explicit, so 
   [data-variant="1"] .chk-side .chk-sum__edit:hover, [data-variant="1"] .chk-side .chk-sum__edit:focus-visible { outline: none; color: var(--color-teal-600); text-decoration-thickness: 0.125rem; }
   [data-variant="1"] .chk-side .chk-sum__head:has(> .chk-sum__edit) > .chk-sum__title { padding-right: 6rem; }   /* only while the link is there (removed on Adresse and Zahlungsart, user 2026-12-21) */
 }
-/* a narrow pane (22rem, 64–75rem windows) has no room for title + count + link in one line: the count takes a second line
-   under the title inside the same height (the padding gives it up), so the hairline still meets the header divider */
-@container (max-width: 26rem) {
-  [data-variant="1"] .chk-side .chk-sum__head > .chk-sum__title .ck-drawer__count { display: block; margin: 0.125rem 0 0; line-height: 1.25; }
-  [data-variant="1"] .chk-side .chk-sum__head > .chk-sum__title { padding-bottom: calc(var(--space-8) - 0.1875rem - 0.15625rem - 0.875rem * 1.25 - 0.125rem); }
-}
+/* the count stays on the title line at every desktop width (title 153px + count 148px fit the narrowest 351px pane; it
+   only moved under the title while „Bearbeiten“ shared the line, removed 2026-12-21) — one band height for every pane */
 
 /* ── the summary's foot: a plain wrapper in the pane (desktop). Phones: on Adresse / Zahlungsart the sticky bar holds only the step
    button (IKEA approach, user, 13 Dec 2026) and the band on top shows the total; on the last step (.is-last: Prüfen, Karte abgelehnt)
