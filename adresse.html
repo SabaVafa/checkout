@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="zahlungsart.css?v=70">
   <link rel="stylesheet" href="trust.css?v=21">
   <link rel="stylesheet" href="sidecart.css?v=8">
-  <link rel="stylesheet" href="adresse.css?v=24">
+  <link rel="stylesheet" href="adresse.css?v=25">
   <link rel="stylesheet" href="adresse2.css?v=9">
   <link rel="stylesheet" href="touch.css?v=5">
 </head>
@@ -85,23 +85,6 @@
                   sw.addEventListener('change', function () { set(sw.checked); });
                 })();
               </script>
-<!-- adr-express -->
-              <div class="form-switch" title="Express-Kasse: PayPal über dem Formular"><input class="form-switch-input" type="checkbox" role="switch" id="adr-xp"><label class="form-switch-label sr-only" for="adr-xp">Express-Kasse: PayPal über dem Formular</label></div>
-              <script>
-                /* prototype switch (16 Dec 2026): the PayPal express row above the form (html[data-express="1"]); for the visit
-                   (sessionStorage chk-express), ?express=1 / ?express=0 from a link — before the first paint */
-                (function () {
-                  var sw = document.getElementById('adr-xp'), on = false;
-                  function set(v) { document.documentElement.setAttribute('data-express', v ? '1' : '0'); try { sessionStorage.setItem('chk-express', v ? '1' : '0'); } catch (e) {} }
-                  try {
-                    var q = new URLSearchParams(location.search).get('express');
-                    on = q ? q === '1' : sessionStorage.getItem('chk-express') === '1';
-                  } catch (e) {}
-                  sw.checked = on; set(on);
-                  sw.addEventListener('change', function () { set(sw.checked); });
-                })();
-              </script>
-<!-- /adr-express -->
             </div>
 <!-- /adr-v2 -->
 <!-- adr-express-row -->
@@ -257,6 +240,6 @@
   </main>
   <script src="metzler/project/claude-code/bundle.js"></script>
   <script src="zahlungsart.js?v=52"></script>
-  <script src="adresse.js?v=15"></script>
+  <script src="adresse.js?v=16"></script>
 </body>
 </html>

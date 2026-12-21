@@ -50,7 +50,6 @@ paths. Use the source pages listed in the table.
   | Page | Switch | URL |
   |---|---|---|
   | Adresse | Variante 2: one continuous form | `?adresse=2` |
-  | Adresse | Express-Kasse: PayPal above the form | `?express=1` / `?express=0` |
   | Prüfen | Variante 2: details in one row | `?ansicht=reihe` / `?ansicht=karten` |
   | Prüfen | Demo: PayPal does not load | `?zahlung=paypal&paypal=fehler` |
   | Bestätigung | Demo: logged in („Bestellstatus ansehen“ shown) | `?konto=1` / `?konto=0` |

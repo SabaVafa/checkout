@@ -252,7 +252,7 @@
     if (window.chkToast) window.chkToast('Hier öffnet sich die Anmeldung mit E-Mail und Passwort; danach sind Ihre Adressen eingetragen.');
   });
 
-  /* Express-Kasse (prototype switch): in the live shop the PayPal window opens and PayPal returns name, address and e-mail —
+  /* Express-Kasse (always shown above the form): in the live shop the PayPal window opens and PayPal returns name, address and e-mail —
      the buyer skips the form and Zahlungsart and lands on „Prüfen“ with PayPal as the payment. Here a short busy state, then Prüfen */
   [].forEach.call(document.querySelectorAll('[data-xp]'), function (btn) {
     btn.addEventListener('click', function () {
