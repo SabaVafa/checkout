@@ -32,7 +32,8 @@
    „Versandkosten · DHL Paket“ in the same grey, worded like Zahlungsart's Versandart box („Versand: …“); the right column
    keeps only amounts. Phones (Prüfen): it moves into the order bar with the cost line */
 .chk-sum__ship > :first-child { min-width: 0; }
-.chk-sum__when { display: block; margin-top: 0.125rem; font-variant-numeric: tabular-nums; }
+.chk-sum__when { display: block; margin-top: 0.125rem; color: var(--color-graphite-700); font-variant-numeric: tabular-nums; }
+.chk-sum__when b { font-weight: 600; color: var(--color-digital-black); }   /* user: „not visible enough“ — the date itself in black, still under the total's weight (Gesamtsumme 700 / 1.125rem) */
 .chk-sum__carrier { color: var(--color-graphite-600); }
 
 /* list scrollbar = the side cart's (Cross-sell, 17 Dec 2026, user: „professional and unique“): no system arrows or grey slab — a 4px
