@@ -57,7 +57,8 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
 
 ## Prototype-only parts (not to build)
 
-- **Corner switches** (top left on Prüfen and Bestätigung) compare design variants and demo states. Adresse has none: its
+- **Corner switches** (a white pill in the bottom-left corner on Prüfen and Bestätigung, on every width; on phones it floats
+  above the Prüfen order bar) compare design variants and demo states. Adresse has none: its
   form is one continuous card (`adresse2.css` on top of `adresse.css`) with the PayPal Express-Kasse above it. The choice stays for the
   visit (sessionStorage) and can be set from the URL:
 

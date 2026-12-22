@@ -213,9 +213,9 @@ const k0 = h.indexOf('        <div class="kaufleiste chk-bar">'), k1 = h.indexOf
 check(k0 > 0 && k1 > k0, 'order bar bounds');
 h = h.slice(0, k0) + h.slice(k1);
 h = h.replace(/<title>[^<]*<\/title>/, '<title>Bestellbestätigung – Kasse | Metzler (Prototyp)</title>');
-h = h.replace(/(<link rel="stylesheet" href="sidecart\.css\?v=\d+">)/, '$1\n  <link rel="stylesheet" href="bestaetigung.css?v=75">');
+h = h.replace(/(<link rel="stylesheet" href="sidecart\.css\?v=\d+">)/, '$1\n  <link rel="stylesheet" href="bestaetigung.css?v=76">');
 h = h.replace(/(<script src="zahlungsart\.js\?v=\d+"><\/script>)/, '$1\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>\n  <script src="bestaetigung.js?v=34"></script>');
-check(h.includes('bestaetigung.css?v=75') && h.includes('bestaetigung.js?v=34') && h.includes('qrcode.min.js'), 'asset links');
+check(h.includes('bestaetigung.css?v=76') && h.includes('bestaetigung.js?v=34') && h.includes('qrcode.min.js'), 'asset links');
 check(!h.includes('chk-steps') && !h.includes('kaufleiste') && !h.includes('data-voucher'), 'shell parts removed');
 fs.writeFileSync(path.join(dir, 'bestaetigung.html'), h);
 console.log('bestaetigung.html built');

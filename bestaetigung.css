@@ -140,10 +140,10 @@
 .ok-info__row .ok-info__key { font-weight: 700; text-wrap: balance; }   /* the date range breaks after its dash, never mid-date */
 .ok-info__row .chk-kv__logo { gap: 0.25rem var(--space-2); }
 .ok-info [hidden] { display: none !important; }
-/* prototype switch „Demo: angemeldet“ — the corner switch of Adresse / Prüfen (no text, label for screen readers). This page has
-   the kit shop header (fixed, z-index 1000) with its teal trust bar at the top: the switch sits above it on a white pill so the
-   teal „on“ state stays visible */
-.chk-vswitch { position: absolute; top: 0.25rem; left: max(0.5rem, env(safe-area-inset-left, 0px)); z-index: 1001; display: flex; margin: 0; padding: 0.125rem 0.25rem; border-radius: 62.4375rem; background: var(--color-white); }
+/* prototype switch „Demo: angemeldet“ (not part of the design): the same white pill as Prüfen, floating in the bottom-left corner on
+   every width (user, 22 Dec 2026: „follow desktop“). Label for screen readers only. Above the kit shop header's layer (z-index 1000) */
+.chk-vswitch { position: fixed; bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); left: max(0.75rem, env(safe-area-inset-left, 0px));
+  z-index: 1001; display: flex; gap: 0.5rem; margin: 0; padding: 0.25rem 0.5rem; border-radius: 62.4375rem; background: var(--color-white); box-shadow: var(--shadow-card); }
 .chk-vswitch .form-switch { gap: 0; }
 /* the thank-you card: hidden parts (the account link for guests) stay out */
 .ok-thanks [hidden] { display: none !important; }
