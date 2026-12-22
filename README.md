@@ -89,6 +89,18 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
 - **Payment list** (Zahlungsart): PayPal, Später Bezahlen, card, Apple Pay, Google Pay, Klarna, Vorkasse — name and
   logo only, no explanation line (decided; the `pay-opt__sub` texts in the markup are hidden and are not to be built).
   Choosing the card opens its form. On the live shop Apple Pay only appears on Apple devices.
+- **No payment chosen** (Zahlungsart, Karte abgelehnt): nothing is preselected. „Weiter“ without a choice shows „Bitte
+  wählen Sie eine Zahlungsart.“ in a red kit alert right under the „Zahlungsart“ heading, above the options; every
+  option's radio turns red, the page scrolls to the heading and the first option gets the focus. Choosing one clears it.
+- **Card form** (opens inside the chosen „Kredit- und Debitkarte“ tile, in the order of the card itself):
+  - the 9 accepted card logos above the number; the recognised brand stays in colour with a tick, the others grey out;
+  - the number is grouped while typing (4-4-4-4, Amex 4-6-5, Diners 4-6-4); after 6 digits the bank and card type show
+    under it („Visa Debitkarte · Sparkasse“, from the payment provider's BIN lookup);
+  - Ablaufdatum gets its slash automatically („4“ becomes „04/“); the Sicherheitsnummer takes 3 digits, or 4 for Amex
+    with the hint „4 Ziffern auf der Vorderseite“;
+  - each field is checked when it is left: „Karte nicht akzeptiert“, „Unvollständige Eingabe“, „Nummer prüfen“ (check
+    digit), „Ungültig“, „Abgelaufen“; „Weiter“ marks all and focuses the first error;
+  - „Adresse des Karteninhabers gleicht Rechnungsadresse“ is ticked; unticked shows Straße und Hausnummer, PLZ, Ort, Land.
 - **PayPal does not load** (Prüfen): after a few seconds without PayPal's script, instead of an endless spinner, the
   order button area shows it — a short warning line above the button („PayPal lädt gerade nicht – es wurde nichts
   bezahlt.“), the button becomes „Erneut mit PayPal versuchen“, and a text link „Andere Zahlungsart wählen“ sits under it
