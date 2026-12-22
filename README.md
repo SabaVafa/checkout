@@ -111,7 +111,10 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
 - **Lieferadresse on Prüfen:** when it is the same as the Rechnungsadresse, its group starts closed and says so in one
   line („Lieferadresse entspricht der Rechnungsadresse“).
 - **Gutschein:** „Gutschein einlösen“ is offered in the cart and on Prüfen only, not on Adresse and Zahlungsart.
-- **Benefits box** (Trusted Shops, rating, Kundenservice, Versandkostenfrei): wording as on the live shop.
+- **Benefits box** (Trusted Shops, rating, Kundenservice, Versandkostenfrei): wording as on the live shop, except
+  „Versandkostenfrei“, which follows the shipping rules of the Zahlung & Versand page: free from 99,00 € to Germany and
+  Austria, Sperrgut always free, Spedition excluded. Same tone as the live box, but the live box says „innerhalb von
+  Deutschland“ and „ausgenommen Sperrgut“, which is not correct.
 
 ## Open decisions
 
