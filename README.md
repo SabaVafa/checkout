@@ -86,8 +86,9 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
   with a button to that country's shop and „Anderes Lieferland wählen“; the step does not continue while one of them is
   the delivery country. Only the delivery country counts — the billing country only when the delivery address is the
   same. Shop URLs and wording come from the live country dialog (see `SHOPS` in `adresse.js`).
-- **Payment list** (Zahlungsart): PayPal, Später Bezahlen, card, Apple Pay, Google Pay, Klarna, Vorkasse, each with a
-  one-line explanation. On the live shop Apple Pay only appears on Apple devices.
+- **Payment list** (Zahlungsart): PayPal, Später Bezahlen, card, Apple Pay, Google Pay, Klarna, Vorkasse — name and
+  logo only, no explanation line (decided; the `pay-opt__sub` texts in the markup are hidden and are not to be built).
+  Choosing the card opens its form. On the live shop Apple Pay only appears on Apple devices.
 - **PayPal does not load** (Prüfen): after a few seconds without PayPal's script, instead of an endless spinner, the
   order button area shows it — a short warning line above the button („PayPal lädt gerade nicht – es wurde nichts
   bezahlt.“), the button becomes „Erneut mit PayPal versuchen“, and a text link „Andere Zahlungsart wählen“ sits under it
