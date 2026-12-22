@@ -1,8 +1,9 @@
 # Metzler checkout — clickable prototype
 
 Prototype of the redesigned checkout for edelstahl-tuerklingel.de (JTL-Shop 5), built from the Metzler Design System.
-It is a design reference for the developer, not production code: plain HTML, CSS and JavaScript, no build step. It
-sends no data anywhere: everything a buyer enters stays in the page.
+It is a design reference for the developer, not production code: plain HTML, CSS and JavaScript, nothing to build
+before running it (one script regenerates the copied pages, see Generated files). It sends no data anywhere: everything
+a buyer enters stays in the page.
 
 The cart (Warenkorb) lives in its own prototype, not in this repository.
 
@@ -36,11 +37,23 @@ Shared files:
 
 Every CSS / JS link carries a `?v=` number; it was raised on each change to bust caches.
 
-### Files to ignore
+### Generated files
+
+`bestaetigung.html` is generated: its shell (header, summary, assets) comes from `zahlungsart.html`, its product list
+from `index.html`, and its own content from `tools/build-bestaetigung.js`. Change the script or the source pages, not
+`bestaetigung.html` itself.
 
 `checkout-adresse.html`, `checkout-zahlungsart.html`, `checkout-pruefen.html` and `checkout-abgelehnt.html` are
 generated copies of the pages above for the shared claude.ai prototype links. They differ only in their links and asset
 paths. Use the source pages listed in the table.
+
+After changing a source page, run:
+
+```
+node tools/build.js
+```
+
+It rewrites the generated pages and `_flow/` (the linked pages the shared prototype links carry; not in git).
 
 ## Prototype-only parts (not to build)
 
@@ -63,8 +76,8 @@ paths. Use the source pages listed in the table.
   | `bestaetigung.html?zahlung=PayPal` (any method name) | paid order instead of the Vorkasse transfer |
 
 - **Toasts** („Prototyp“ notes) stand in for things the shop does: login, opening PayPal, sending forms.
-- **Demo data:** order number 2026-104817, the cart of six items, the PLZ → Ort list in `adresse.js`, and the bank
-  details. The IBAN (DE12 3456 7890 1234 5678 90) and BIC (ABCDDEFFXXX) are placeholders: use Metzler's real account.
+- **Demo data:** order number 2026-104817, the cart (10 Artikel in 9 Positionen, one of them a set), the shipping
+  dates, the PLZ → Ort list in `adresse.js`, and the bank details. The IBAN (DE12 3456 7890 1234 5678 90) and BIC (ABCDDEFFXXX) are placeholders: use Metzler's real account.
 - Legal pages (AGB, Widerruf, Versand) open in a pop-up with a note, because the shop cannot be framed from here.
 
 ## Behaviour to build
@@ -86,6 +99,19 @@ paths. Use the source pages listed in the table.
   get no login or sign-up offer on this page.
 - **Phones:** on Adresse and Zahlungsart the step button sits in the page under the form; on Prüfen and Karte abgelehnt
   the order button is in a fixed bar at the bottom.
+- **Shipping line** (order summary on every step, and the phone order bar on Prüfen), the same as the cart: row 1
+  „Versandkosten“ (link to Zahlung & Versand) and the amount; row 2, full width, „DHL-Versand: Di., 01.12. – Do.,
+  03.12.2026“. „Versand“ because it is the shipping date, not a delivery date. The order ships when its last product is
+  ready, so the range runs from the latest start to the latest end of the products' shipping windows. The carrier is not
+  placed next to „Versandkosten“, where it read like part of the cost. Where the line is narrower than 17rem the year is
+  dropped so it stays on one line. On Bestätigung the shipping method and date are in „Ihre Angaben“.
+- **Set** (Metzler Set): one entry with the set's own product photo, the „−10 % im Set“ badge, the items inside it with
+  their set prices, and the set total with „Set-Vorteil“. In the side list of Adresse and Zahlungsart it is one grouped
+  block.
+- **Lieferadresse on Prüfen:** when it is the same as the Rechnungsadresse, its group starts closed and says so in one
+  line („Lieferadresse entspricht der Rechnungsadresse“).
+- **Gutschein:** „Gutschein einlösen“ is offered in the cart and on Prüfen only, not on Adresse and Zahlungsart.
+- **Benefits box** (Trusted Shops, rating, Kundenservice, Versandkostenfrei): wording as on the live shop.
 
 ## Open decisions
 
