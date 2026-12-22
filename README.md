@@ -113,11 +113,12 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
 - **Phones:** on Adresse and Zahlungsart the step button sits in the page under the form; on Prüfen and Karte abgelehnt
   the order button is in a fixed bar at the bottom.
 - **Shipping line** (order summary on every step, and the phone order bar on Prüfen), the same as the cart: row 1
-  „Versandkosten“ (link to Zahlung & Versand) and the amount; row 2, full width, „DHL-Versand: Di., 01.12. – Do.,
-  03.12.2026“. „Versand“ because it is the shipping date, not a delivery date. The order ships when its last product is
+  „Versandkosten“ (link to Zahlung & Versand) and the amount; row 2 a detail row like „inkl. 19 % USt.“: „DHL-Versand“
+  on the left in grey, the date „Di., 01.12. – Do., 03.12.“ on the right in the amounts column (black, regular weight,
+  no year). „Versand“ because it is the shipping date, not a delivery date. The order ships when its last product is
   ready, so the range runs from the latest start to the latest end of the products' shipping windows. The carrier is not
-  placed next to „Versandkosten“, where it read like part of the cost. Where the line is narrower than 17rem the year is
-  dropped so it stays on one line. On Bestätigung the shipping method and date are in „Ihre Angaben“.
+  placed next to „Versandkosten“, where it read like part of the cost. On Bestätigung the shipping method and date are
+  in „Ihre Angaben“.
 - **Set** (Metzler Set): one entry with the set's own product photo, the „−10 % im Set“ badge, the items inside it with
   their set prices, and the set total with „Set-Vorteil“. In the side list of Adresse and Zahlungsart it is one grouped
   block.
