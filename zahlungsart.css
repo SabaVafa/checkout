@@ -109,6 +109,7 @@ html[data-v="1"] .chk-hdr { padding: var(--space-4) 0; border-bottom: 0.0625rem 
 /* desktop = the live layout: content left on the logo line, the „Bestellübersicht“ is a full-height paper column at the far right
    of the window — from the header down to the footer, flush with the window edge (live: 400 px). The section's own top / bottom
    padding moves into the content column so the paper column touches header and footer; its contents stay sticky inside it */
+.chk-section.section--sm { padding-bottom: 0; }   /* the shop footer is the section's last child: no white band under it on any width */
 @media (min-width: 64rem) {
   .chk-section.section--sm { padding-top: 0; padding-bottom: 0; overflow-x: clip; container-type: inline-size; }   /* clip: the paper runs to the window edge, no sideways scroll; sticky still works · container: 100cqw = window width without the scrollbar */
   .chk-grid { grid-template-columns: minmax(0, 1fr) var(--chk-side); grid-template-rows: auto 1fr; column-gap: var(--chk-gap); }
@@ -557,7 +558,8 @@ html[data-v="1"] .chk-hdr { padding: var(--space-4) 0; border-bottom: 0.0625rem 
 @media (min-width: 64rem) {
   /* the drawer body: scrolls past ~3 products, so Gesamtsumme and the order button stay in view; the list itself spans the pane */
   .ck-drawer__list { max-height: clamp(17rem, 100vh - 27rem, 34rem); overflow-y: auto; overscroll-behavior: contain;
-    margin-inline: calc(-1 * var(--ck-bleed)); padding-inline: var(--ck-bleed); }
+    margin-inline: calc(-1 * var(--ck-bleed)); padding-inline: var(--ck-bleed);
+    position: relative; }   /* the containing block of its hidden sr-only price labels, so they scroll with the list instead of making the page taller */
   .ck-drawer__list:focus-visible { outline: none; box-shadow: inset 0 0 0 0.125rem var(--color-teal); }   /* keyboard scrolling */
   /* the fixed part is set off from the scrolling list (user: „the fixed section is not distinguishable“): a soft shadow shows the
      products running under the title (once scrolled) and under the fixed part (while more sit below) — a fade into the same
