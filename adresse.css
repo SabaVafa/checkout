@@ -141,3 +141,8 @@
    countries are possible — the note under the billing Land gives the reason, this line keeps it in view at the form itself */
 .adr-ship-hint { margin: calc(-1 * var(--space-1)) 0 var(--space-4); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .adr-ship-hint[hidden] { display: none; }
+/* the delivery-limit note has one action, the text link „Warenkorb bearbeiten“ (user 2026-12-23: no button — the delivery form
+   opens right below): it starts on the text's edge on every width (the shop note centres it under its full-width button on
+   phones), and its 44px touch target overlaps the note's padding so the link sits as close to the text as a line of copy */
+#b-ship-note .adr-land__act { margin-top: var(--space-1); margin-bottom: calc(-1 * var(--space-2)); }
+#b-ship-note .adr-land__other { align-self: flex-start; }

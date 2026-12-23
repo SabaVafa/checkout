@@ -93,7 +93,7 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
   Here, when the billing country is outside the item's countries:
   - a note under the billing „Land“ says why: „Lieferung nur nach Deutschland oder Österreich – Die Fahrradgarage liefern
     wir per Spedition nur nach Deutschland und Österreich. Bitte geben Sie unten eine Lieferadresse in einem dieser Länder
-    an.“, with „Zur Lieferadresse“ (focuses the first delivery field) and „Warenkorb bearbeiten“;
+    an.“, with the text link „Warenkorb bearbeiten“ (no button: the delivery form opens right below);
   - „Lieferadresse entspricht …“ is hidden and the delivery address opens, without moving the focus;
   - the delivery address has the line „Nur Deutschland oder Österreich möglich (Speditionsversand).“ under its heading;
     its „Land“ lists only those countries and starts at „Land wählen“ (no silent preset; „Bitte wählen“ if left empty);
