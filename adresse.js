@@ -251,7 +251,8 @@
       if (out === shipNote.hidden) slide(shipNote, out);
     };
     bLand.addEventListener('change', shipRule);
-    shipNote.querySelector('[data-ship-cart]').addEventListener('click', function () {
+    shipNote.querySelector('[data-ship-cart]').addEventListener('click', function (e) {   /* the shop: a link to the cart; here a demo note */
+      e.preventDefault();
       if (window.chkToast) window.chkToast('Führt zum Warenkorb. Dort können Sie den Artikel entfernen; mit „Zur Kasse“ geht es wieder hierher.');
     });
     shipRule();

@@ -141,11 +141,9 @@
    countries are possible — the note under the billing Land gives the reason, this line keeps it in view at the form itself */
 .adr-ship-hint { margin: calc(-1 * var(--space-1)) 0 var(--space-4); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .adr-ship-hint[hidden] { display: none; }
-/* the delivery-limit note has one action, the text link „Warenkorb bearbeiten“ (user 2026-12-23: no button — the delivery form
-   opens right below): it starts on the text's edge on every width (the shop note centres it under its full-width button on
-   phones), and its 44px touch target overlaps the note's padding so the link sits as close to the text as a line of copy */
-#b-ship-note .adr-land__act { margin-top: var(--space-1); margin-bottom: calc(-1 * var(--space-2)); }
-#b-ship-note .adr-land__other { align-self: flex-start; }
+/* the delivery-limit note is the kit's info alert (.alert-info .alert--flat, „Hauch“ look from touch.css) — user 2026-12-23: „the
+   color must be design system consistent“ (it had borrowed the shop note's teal base alert, a one-off). Its one action, „Warenkorb
+   bearbeiten“, is the kit's .alert__link at the end of the text (no button: the delivery form opens right below) */
 
 /* phones (< 30rem): the country notes (own shop, delivery limit) gave their text only ~150px at 320px — 3-line titles, 7-line
    text. The icon tile now sits on the title line and the text and actions use the note's full width; the body's own
