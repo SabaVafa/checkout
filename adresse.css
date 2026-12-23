@@ -146,3 +146,16 @@
    phones), and its 44px touch target overlaps the note's padding so the link sits as close to the text as a line of copy */
 #b-ship-note .adr-land__act { margin-top: var(--space-1); margin-bottom: calc(-1 * var(--space-2)); }
 #b-ship-note .adr-land__other { align-self: flex-start; }
+
+/* phones (< 30rem): the country notes (own shop, delivery limit) gave their text only ~150px at 320px — 3-line titles, 7-line
+   text. The icon tile now sits on the title line and the text and actions use the note's full width; the body's own
+   wrapper steps aside (display: contents) so title, text and actions are the grid's cells. Same order for screen readers */
+@media (max-width: 29.9375rem) {
+  .adr-land { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-3); padding: var(--space-3); }
+  .adr-land[hidden] { display: none; }
+  .adr-land .alert__body { display: contents; }
+  .adr-land .alert__icon { grid-row: 1; grid-column: 1; }
+  .adr-land .alert__title { grid-row: 1; grid-column: 2; min-width: 0; }
+  .adr-land .alert__text, .adr-land .adr-land__act { grid-column: 1 / -1; }
+  .adr-land .alert__text { margin-top: var(--space-3); }
+}
