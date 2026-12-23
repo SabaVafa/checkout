@@ -137,3 +137,7 @@
   .adr-land__act { flex-direction: column; align-items: stretch; gap: var(--space-1); }   /* phones: the shop full width, the other country centred under it */
   .adr-land__other { align-self: center; }
 }
+/* delivery limited by the cart (a Spedition item, adresse.js · RULES): one line under the „Lieferadresse“ heading says which
+   countries are possible — the note under the billing Land gives the reason, this line keeps it in view at the form itself */
+.adr-ship-hint { margin: calc(-1 * var(--space-1)) 0 var(--space-4); font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+.adr-ship-hint[hidden] { display: none; }

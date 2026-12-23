@@ -179,6 +179,89 @@
   same.addEventListener('change', landNotes);
   landNotes();
 
+  /* items that ship only to some countries (user 2026-12-23, live shop: a Spedition item and a billing address in, say, the UK
+     silently hides „Lieferadresse entspricht …“ and opens a delivery form set to Deutschland, with no reason given). Here the
+     reason is said where it happens: a note under the billing Land names the item and the countries, the Lieferadresse opens
+     with a hint line, its Land offers only those countries and starts empty (a deliberate choice, no silent preset). Back to a
+     country we deliver to with an empty delivery form: everything returns to „Lieferadresse entspricht …“. The cart item
+     carries data-versand (spedition | sperrgut; none = parcel); the most limited one decides. Demo: adresse.html?versand=spedition
+     puts a Fahrradgarage in the cart */
+  var RULES = {
+    spedition: { lands: ['DE', 'AT'], title: 'Lieferung nur nach Deutschland oder Österreich', wo: 'per Spedition nur nach Deutschland und Österreich',
+      hint: 'Nur Deutschland oder Österreich möglich (Speditionsversand).' }
+  };
+  var cartList = document.querySelector('.chk-sum .ck-drawer__list');
+  if ((/[?&]versand=spedition\b/.test(location.search) || location.hash === '#spedition') && cartList) {   /* prototype demo: the cart with a Spedition item (#spedition for the shared link, which passes only a plain anchor) */
+    cartList.insertAdjacentHTML('afterbegin', '<div class="ck-mini" id="v1-ci-spedition" tabindex="-1" data-versand="spedition" data-short="Die Fahrradgarage">' +
+      '<div class="ck-mini__media"><img src="products/fahrradgarage-160.webp" srcset="products/fahrradgarage-160.webp 160w, products/fahrradgarage-320.webp 320w" sizes="3.75rem" alt="" width="160" height="160"></div>' +
+      '<div class="ck-mini__main"><p class="ck-mini__name">Metzler Fahrradgarage | Fahrradbox für zwei Fahrräder mit Führungsschienen | Anthrazit</p>' +
+      '<p class="ck-mini__meta">Anzahl: 1 · Speditionsversand (DE + AT)</p><p class="ck-mini__price"><span>Preis</span><span><b>1.499,00&nbsp;€</b></span></p></div></div>');
+    var total = 3637.48 + 1499 + 120, eur = function (n) { return n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; };
+    [].forEach.call(document.querySelectorAll('[data-total]'), function (el) { el.textContent = eur(total); });
+    [].forEach.call(document.querySelectorAll('[data-tax]'), function (el) { el.textContent = eur(Math.round((total - total / 1.19) * 100) / 100); });
+    [].forEach.call(document.querySelectorAll('.chk-sum__ship > span:last-child'), function (el) { el.textContent = eur(120); });
+    [].forEach.call(document.querySelectorAll('.ck-drawer__count'), function (el) { el.innerHTML = '<span class="sr-only">, </span>11 Artikel · 10 Positionen'; });
+    window.dispatchEvent(new Event('resize'));   /* the list's scroll edge and fade follow the extra item */
+  }
+  var limited = cartList ? [].slice.call(cartList.querySelectorAll('[data-versand]')) : [];
+  var rule = null;
+  limited.forEach(function (it) { var r = RULES[it.getAttribute('data-versand')]; if (r && (!rule || r.lands.length < rule.lands.length)) rule = r; });
+  if (rule) {
+    var bLand = $('b-land'), sLand = $('s-land'), shipNote = $('b-ship-note'), hint = $('adr-ship-hint'),
+        sameRow = same.closest('.adr-same'), forced = false;
+    var names = limited.filter(function (it) { return RULES[it.getAttribute('data-versand')] === rule; }).map(function (it) { return it.getAttribute('data-short'); });
+    /* the delivery Land: only the countries the item goes to, empty until chosen */
+    [].slice.call(sLand.options).forEach(function (o) { if (rule.lands.indexOf(o.value) < 0) o.remove(); });
+    sLand.insertAdjacentHTML('afterbegin', '<option value="" disabled>Land wählen</option>');
+    sLand.required = true;
+    hint.textContent = rule.hint; hint.hidden = false;
+    sLand.setAttribute('aria-describedby', 's-land-e adr-ship-hint');
+    var empty = function () {
+      return ![].some.call($('s-block').querySelectorAll('.form-control'), function (el) { return el !== sLand && el.value.trim(); });
+    };
+    /* tick or untick „Lieferadresse entspricht …“ without its own change handler, which moves the focus into the form —
+       the buyer is still on the billing Land and keeps the focus there */
+    var setSame = function (on) {
+      same.checked = on;
+      same.nextElementSibling.classList.toggle('checked-filter', on);
+      slide($('s-block'), !on);
+      landNotes();
+    };
+    var shipRule = function () {
+      var out = rule.lands.indexOf(bLand.value) < 0;
+      if (out) {
+        shipNote.querySelector('[data-ship-t]').textContent = rule.title;
+        shipNote.querySelector('[data-ship-x]').textContent = (names.length === 1 ? names[0] : 'Diese Artikel') + ' liefern wir ' + rule.wo +
+          '. Bitte geben Sie unten eine Lieferadresse in einem dieser Länder an.';
+        if (same.checked) {   /* the delivery address is now required: open it, as the live shop does — but said */
+          forced = true;
+          sLand.selectedIndex = 0;   /* „Land wählen“: no silent Deutschland */
+          setSame(false);
+        }
+        sameRow.hidden = true;   /* „same as billing“ is not possible: the note says why */
+        bLand.setAttribute('aria-describedby', 'b-land-e b-ship-note');
+      } else {
+        sameRow.hidden = false;
+        bLand.setAttribute('aria-describedby', 'b-land-e');
+        if (forced && empty()) {   /* nothing typed into the delivery form yet: back to „Lieferadresse entspricht …“ */
+          forced = false;
+          setSame(true);
+        }
+      }
+      if (out === shipNote.hidden) slide(shipNote, out);
+    };
+    bLand.addEventListener('change', shipRule);
+    shipNote.querySelector('[data-ship-go]').addEventListener('click', function () {
+      var first = $('s-vn');
+      first.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      first.focus({ preventScroll: true });
+    });
+    shipNote.querySelector('[data-ship-cart]').addEventListener('click', function () {
+      if (window.chkToast) window.chkToast('Führt zum Warenkorb. Dort können Sie den Artikel entfernen; mit „Zur Kasse“ geht es wieder hierher.');
+    });
+    shipRule();
+  }
+
   /* e-mail typo help: a domain one or two letters off a common one */
   var DOMAINS = ['gmail.com', 'gmx.de', 'gmx.net', 'web.de', 't-online.de', 'yahoo.de', 'yahoo.com', 'outlook.de', 'outlook.com', 'hotmail.de', 'hotmail.com', 'icloud.com', 'freenet.de', 'posteo.de', 'aol.com', 'online.de'];
   function dist(a, b) {
@@ -215,7 +298,7 @@
     var v = el.value.trim();
     if (el.id === 'adr-tel' || el.id === 's-tel') return v && v.replace(/\D/g, '').length < 6 ? 'Nummer prüfen' : '';
     if (!el.required) return '';
-    if (!v) return 'Bitte eingeben';
+    if (!v) return el.tagName === 'SELECT' ? 'Bitte wählen' : 'Bitte eingeben';
     if (el.type === 'email') return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) ? '' : 'E-Mail prüfen';
     if (/-nr$/.test(el.id)) return /\d/.test(v) ? '' : 'Nummer prüfen';
     if (/-plz$/.test(el.id)) { var n = LEN[$(el.id.replace('plz', 'land')).value]; return (n ? new RegExp('^\\d{' + n + '}$').test(v) : v.length >= 3) ? '' : 'PLZ prüfen'; }

@@ -75,6 +75,7 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
   | `index.html?zahlung=paypal` or `?zahlung=paylater` | Prüfen with PayPal as the payment method |
   | `abgelehnt.html#abgelehnt` | the declined-card state at once (otherwise the first order click declines) |
   | `bestaetigung.html?zahlung=PayPal` (any method name) | paid order instead of the Vorkasse transfer |
+  | `adresse.html?versand=spedition` or `#spedition` | a Fahrradgarage (Speditionsversand) in the cart; pick e.g. Vereinigtes Königreich as billing country |
 
 - **Toasts** („Prototyp“ notes) stand in for things the shop does: login, opening PayPal, sending forms.
 - **Demo data:** order number 2026-104817, the cart (10 Artikel in 9 Positionen, one of them a set), the shipping
@@ -87,6 +88,20 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
   with a button to that country's shop and „Anderes Lieferland wählen“; the step does not continue while one of them is
   the delivery country. Only the delivery country counts — the billing country only when the delivery address is the
   same. Shop URLs and wording come from the live country dialog (see `SHOPS` in `adresse.js`).
+- **Items that ship only to some countries** (Adresse; demo `?versand=spedition`). The live shop silently hides
+  „Lieferadresse entspricht der Rechnungsadresse“ and opens a delivery form set to Deutschland, with no reason given.
+  Here, when the billing country is outside the item's countries:
+  - a note under the billing „Land“ says why: „Lieferung nur nach Deutschland oder Österreich – Die Fahrradgarage liefern
+    wir per Spedition nur nach Deutschland und Österreich. Bitte geben Sie unten eine Lieferadresse in einem dieser Länder
+    an.“, with „Zur Lieferadresse“ (focuses the first delivery field) and „Warenkorb bearbeiten“;
+  - „Lieferadresse entspricht …“ is hidden and the delivery address opens, without moving the focus;
+  - the delivery address has the line „Nur Deutschland oder Österreich möglich (Speditionsversand).“ under its heading;
+    its „Land“ lists only those countries and starts at „Land wählen“ (no silent preset; „Bitte wählen“ if left empty);
+  - back to a deliverable billing country with nothing typed into the delivery form: „Lieferadresse entspricht …“ is ticked
+    again and the form closes.
+  The cart item carries the rule (`data-versand`; `RULES` in `adresse.js`); the most limited item decides. Spedition: DE,
+  AT. Sperrgut follows the same pattern with its own list (DE, AT, BE, FR, IT, LU, NL). In the side list the item says
+  „Speditionsversand (DE + AT)“.
 - **Payment list** (Zahlungsart): PayPal, Später Bezahlen, card, Apple Pay, Google Pay, Klarna, Vorkasse — name and
   logo only, no explanation line (decided; the `pay-opt__sub` texts in the markup are hidden and are not to be built).
   Choosing the card opens its form. On the live shop Apple Pay only appears on Apple devices.
