@@ -187,7 +187,9 @@
      carries data-versand (spedition | sperrgut; none = parcel); the most limited one decides. Demo: adresse.html?versand=spedition
      puts a Fahrradgarage in the cart */
   var RULES = {
-    spedition: { lands: ['DE', 'AT'], title: 'Lieferung nur nach Deutschland oder Österreich', wo: 'per Spedition nur nach Deutschland und Österreich',
+    /* online only DE and AT; other countries on request (Zahlung & Versand: „Für Lieferungen in andere Länder kontaktieren Sie uns
+       bitte.“) — so no „nur“ in the note, and its text ends with the contact link (adresse.html) */
+    spedition: { lands: ['DE', 'AT'], title: 'Lieferung nach Deutschland oder Österreich', wo: 'per Spedition nach Deutschland und Österreich',
       hint: 'Nur Deutschland oder Österreich möglich (Speditionsversand).' }
   };
   var cartList = document.querySelector('.chk-sum .ck-drawer__list');

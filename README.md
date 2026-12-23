@@ -91,10 +91,12 @@ It rewrites the generated pages and `_flow/` (the linked pages the shared protot
 - **Items that ship only to some countries** (Adresse; demo `?versand=spedition`). The live shop silently hides
   „Lieferadresse entspricht der Rechnungsadresse“ and opens a delivery form set to Deutschland, with no reason given.
   Here, when the billing country is outside the item's countries:
-  - a note under the billing „Land“ says why: „Lieferung nur nach Deutschland oder Österreich – Die Fahrradgarage liefern
-    wir per Spedition nur nach Deutschland und Österreich. Bitte geben Sie unten eine Lieferadresse in einem dieser Länder
-    an.“, ending with the link „Warenkorb bearbeiten“ (no button: the delivery form opens right below). It is the kit's
-    info alert (`.alert-info .alert--flat`, the checkout's light „Hauch“ look) with an `.alert__link`;
+  - a note under the billing „Land“ says why: „Lieferung nach Deutschland oder Österreich – Die Fahrradgarage liefern
+    wir per Spedition nach Deutschland und Österreich. Bitte geben Sie unten eine Lieferadresse in einem dieser Länder an.
+    Für eine Lieferung in andere Länder kontaktieren Sie uns bitte.“ „kontaktieren Sie uns“ links to the shop's contact
+    page (new tab), as on the Zahlung & Versand page — other countries are possible on request, so the note never says
+    „nur“; then the link „Warenkorb bearbeiten“ (no button: the delivery form opens right below). It is the kit's info
+    alert (`.alert-info .alert--flat`, the checkout's light „Hauch“ look) with `.alert__link`s;
   - „Lieferadresse entspricht …“ is hidden and the delivery address opens, without moving the focus;
   - the delivery address has the line „Nur Deutschland oder Österreich möglich (Speditionsversand).“ under its heading;
     its „Land“ lists only those countries and starts at „Land wählen“ (no silent preset; „Bitte wählen“ if left empty);
